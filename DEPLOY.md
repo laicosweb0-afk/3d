@@ -111,3 +111,12 @@ push su `main` è online a
     https://laicosweb0-afk.github.io/3d/spicchiodoro/
 
 Serate, menù e foto: `SPICCHIODORO.md`.
+
+## Wave Fun (`/wavefit/`)
+
+Dentro `public/wavefit/` c'è la demo del nuovo sito di Wave Fun: HTML puro come
+Car.G, che l'export copia senza toccare. Dopo un push su `main` è online a
+
+    https://laicosweb0-afk.github.io/3d/wavefit/
+
+Orari, fonti e cose da confermare: `WAVEFIT.md`.
