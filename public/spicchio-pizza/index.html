@@ -7,6 +7,8 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
 <title>Spicchio d'Oro · Componi la pizza</title>
+<meta property="og:title" content="Spicchio d'Oro — Componi la tua pizza">
+<meta property="og:image" content="https://laicosweb0-afk.github.io/3d/spicchiodoro/img/logo.jpg">
 <meta name="description" content="Componi la tua pizza dal forno a legna di Spicchio d'Oro e ordinala su WhatsApp: ritiro o al tavolo.">
 <link rel="icon" href="../spicchiodoro/img/icona.jpg">
 <link rel="apple-touch-icon" href="../spicchiodoro/img/icona.jpg">
@@ -42,7 +44,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; background: var(--nero); }
 body {
-  background: var(--nero); color: var(--panna); font-family: var(--sans);
+  background: radial-gradient(120% 60% at 50% 0%, rgba(140,92,40,.38), rgba(70,42,18,.18) 45%, transparent 75%) no-repeat, var(--nero); color: var(--panna); font-family: var(--sans);
   font-size: 16px; line-height: 1.4; letter-spacing: -.011em;
   -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
@@ -60,7 +62,7 @@ button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-col
   padding: calc(var(--st) + 10px) 0 calc(var(--sb) + 12px);
 }
 .testata { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
-.testata .logo { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(211,174,99,.35); flex: none; }
+.testata .logo { width: 44px; height: 44px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(211,174,99,.45), 0 6px 22px rgba(211,174,99,.28); flex: none; }
 .testata .t { flex: 1; min-width: 0; }
 .testata .marchio { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
 .testata h1 { font: 500 24px/1.15 var(--serif); margin-top: 4px; white-space: nowrap; }
@@ -329,6 +331,10 @@ a.btn { text-decoration: none; }
 .scontrino div span:first-child { color: var(--grigio); }
 .scontrino hr { border: 0; border-top: 1px dashed rgba(211,174,99,.25); margin: 8px 0; }
 .scontrino .tot span { color: var(--panna) !important; font-weight: 600; }
+.social { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 18px; }
+.social a { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 18px; background: var(--elevata); color: var(--panna); text-decoration: none; font-size: 13.5px; font-weight: 500; }
+.social svg { width: 16px; height: 16px; color: var(--oro); }
+.dove { font-size: 12.5px; color: var(--grigio-tenue); margin-top: 12px; }
 
 @media (max-height: 700px) {
   .testata h1 { font-size: 21px; }
@@ -460,6 +466,12 @@ a.btn { text-decoration: none; }
         <h3 data-fatto-titolo>Ordine pronto</h3>
         <p data-fatto-testo>Invialo su WhatsApp: il locale te lo conferma lì.</p>
         <div class="scontrino num" data-scontrino></div>
+        <div class="social">
+          <a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@spicchiodoro</a>
+          <a href="https://www.spicchiodoro.it" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>spicchiodoro.it</a>
+          <a href="https://maps.google.com/?q=Spicchio+d%27Oro+Via+San+Savino+50+Fusignano" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Indicazioni</a>
+        </div>
+        <p class="dove">Via San Savino 50, Fusignano · mer–dom 19–24 · 327 555 4423</p>
       </div>
     </div>
   </div>
@@ -494,7 +506,7 @@ const PERSONE = ['1', '2', '3', '4', '5', '6', '7+'];
 const ANTICIPO_MIN = 30;                          // minuti minimi tra ordine e ritiro
 
 const IMPASTI = [
-  { id: 'classica', nome: 'Classica', extra: 0, scala: .86, crosta: 16 },
+  { id: 'classica', nome: 'Biga', extra: 0, scala: .86, crosta: 16 },
   { id: 'multicereale', nome: 'Multicereale', breve: 'Multi', extra: 2, scala: .86, crosta: 16 },
   { id: 'stesa', nome: 'Stesa', extra: 2.5, scala: .93, crosta: 9 },
   { id: 'ruota', nome: 'Ruota di carro', breve: 'Ruota', extra: 3.5, scala: 1, crosta: 8 },

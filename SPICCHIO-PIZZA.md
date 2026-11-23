@@ -13,7 +13,7 @@ locale e l'oro su nero della card NFC.
 | Riferimento | Idea | Nella nostra pagina |
 |---|---|---|
 | Reel «Carte · Build your pizza» (mobile) | La pizza vista dall'alto, gli ingredienti in fila sotto: tocchi e **cadono sulla pizza** | Sì: ogni ingrediente cade a pezzi, con un rimbalzo; secondo tocco = doppio, terzo = via |
-| | Taglie S / M / L in alto a destra | Diventano gli **impasti del menù**: Classica, Multicereale (+€2), Stesa (+€2,50), Ruota di carro (+€3,50, la pizza si allarga) |
+| | Taglie S / M / L in alto a destra | Diventano gli **impasti del menù**: Biga (l'impasto di casa, dal post Instagram «Viva la… Biga!»), Multicereale (+€2), Stesa (+€2,50), Ruota di carro (+€3,50, la pizza si allarga) |
 | | «Wood fire, 90 seconds»: la pizza nel forno | La bocca del forno a legna si accende, conto alla rovescia 90″, il cornicione si **leopardà** e il fiordilatte si scioglie |
 | | Barra in basso col prezzo che cambia | «Inforna · €8,50», sempre visibile |
 | | Pizza che vola nel carrello, «Make another» | Sì; poi si riparte da una Margherita |
@@ -43,6 +43,14 @@ locale e l'oro su nero della card NFC.
   quando il locale risponde, e la pagina lo dice.
 - Giorni e orari seguono l'apertura (mer–dom, 19–24); gli orari di oggi
   troppo vicini (meno di 30 minuti) non si possono scegliere.
+
+## Dal profilo Instagram
+
+Logo (lo stesso di `spicchiodoro/img/logo.jpg`) e il suo bagliore bronzo
+dietro la testata; l'impasto di casa chiamato **Biga**; nella conferma
+Instagram @spicchiodoro, spicchiodoro.it, indicazioni per Via San Savino 50,
+orari mer–dom 19–24 e il numero 327 555 4423. Facebook manca: il profilo lo
+mostra ma l'indirizzo della pagina non lo conosciamo ancora.
 
 ## Da decidere col locale
 
