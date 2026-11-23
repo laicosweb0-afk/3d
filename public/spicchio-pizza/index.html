@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120F0C">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Spicchio d'Oro · Componi la pizza</title>
+<meta name="description" content="Componi la tua pizza dal forno a legna di Spicchio d'Oro e ordinala su WhatsApp: ritiro o al tavolo.">
+<link rel="icon" href="../spicchiodoro/img/icona.jpg">
+<link rel="apple-touch-icon" href="../spicchiodoro/img/icona.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --nero: #120F0C;
+  --superficie: #1B1713;
+  --elevata: #241F1A;
+  --elevata2: #2E2721;
+  --linea: rgba(244, 238, 227, .08);
+  --vetro: rgba(27, 23, 19, .72);
+  --vetro-bordo: rgba(244, 238, 227, .10);
+  --oro: #D3AE63;
+  --oro-chiaro: #E9CD8E;
+  --oro-scuro: #9C7E43;
+  --panna: #F4EEE3;
+  --grigio: #B4ABA0;
+  --grigio-tenue: #8C847A;
+  --verde: #6FCF8E;
+  --wa: #30D158;
+  --rosso: #FF6B5A;
+  --ios: cubic-bezier(.32, .72, 0, 1);
+  --molla: cubic-bezier(.3, 1.35, .5, 1);
+  --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --st: env(safe-area-inset-top, 0px);
+  --sb: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--nero); }
+body {
+  background: var(--nero); color: var(--panna); font-family: var(--sans);
+  font-size: 16px; line-height: 1.4; letter-spacing: -.011em;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--oro-chiaro); outline-offset: 2px; border-radius: 12px; }
+[hidden] { display: none !important; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- impaginazione: tutto in uno schermo ---------- */
+.app {
+  max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh;
+  height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: calc(var(--st) + 10px) 0 calc(var(--sb) + 12px);
+}
+.testata { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.testata .logo { width: 38px; height: 38px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(211,174,99,.35); flex: none; }
+.testata .t { flex: 1; min-width: 0; }
+.testata .marchio { font: 600 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
+.testata h1 { font: 500 24px/1.15 var(--serif); margin-top: 4px; white-space: nowrap; }
+.carrello {
+  position: relative; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--elevata); display: grid; place-items: center; flex: none;
+  transition: transform .3s var(--molla);
+}
+.carrello svg { width: 21px; height: 21px; }
+.carrello .n {
+  position: absolute; top: -2px; right: -2px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--oro); color: var(--nero);
+  font: 700 12px/20px var(--sans); text-align: center;
+}
+.carrello.colpo { transform: scale(1.18); }
+
+.chi { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 0; }
+.nome-pizza { min-width: 0; }
+.nome-pizza b { display: block; font: 600 17px/1.2 var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nome-pizza span { display: block; font-size: 13px; color: var(--grigio-tenue); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nome-pizza .cuore { color: var(--oro); }
+
+.impasti { display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: var(--superficie); flex: none; }
+.impasti button {
+  padding: 6px 9px; border-radius: 9px; font: 500 12.5px/1.2 var(--sans); color: var(--grigio);
+  transition: background .2s, color .2s;
+}
+.impasti button[aria-pressed="true"] { background: var(--elevata2); color: var(--panna); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+
+/* ---------- il banco: la pizza ---------- */
+.banco { flex: 1; min-height: 200px; position: relative; display: grid; place-items: center; }
+.palco { position: relative; height: 100%; max-height: 380px; aspect-ratio: 1; max-width: calc(100% - 24px); }
+.palco::before { /* piano di marmo nero con un filo di farina */
+  content: ''; position: absolute; inset: -6%; border-radius: 50%;
+  background:
+    radial-gradient(closest-side, rgba(244,238,227,.07), transparent 70%),
+    radial-gradient(closest-side at 30% 70%, rgba(211,174,99,.06), transparent 70%);
+  transition: opacity .6s;
+}
+.bocca { /* la bocca del forno, compare mentre cuoce */
+  position: absolute; inset: -12% -8% -2%; border-radius: 50% 50% 14% 14% / 62% 62% 14% 14%;
+  background:
+    radial-gradient(60% 45% at 50% 78%, rgba(255,170,60,.95), rgba(230,90,20,.55) 45%, rgba(120,30,5,.15) 75%, transparent 85%),
+    radial-gradient(90% 70% at 50% 100%, #3a1606, #0d0705 70%);
+  box-shadow: inset 0 0 40px rgba(0,0,0,.9);
+  opacity: 0; transform: scale(.9); transition: opacity .5s, transform .6s var(--ios);
+  pointer-events: none;
+}
+.bocca::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  background: radial-gradient(50% 35% at 50% 82%, rgba(255,210,120,.7), transparent 70%);
+  animation: fiamma .35s infinite alternate ease-in-out;
+}
+@keyframes fiamma { from { opacity: .45; transform: scaleY(.96); } to { opacity: 1; transform: scaleY(1.04); } }
+.forno .bocca { opacity: 1; transform: none; }
+.forno::before { opacity: 0; }
+.braci { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.braci i {
+  position: absolute; bottom: 10%; width: 4px; height: 4px; border-radius: 50%;
+  background: #FFC46B; box-shadow: 0 0 6px #FF9A3C; opacity: 0;
+}
+.forno .braci i { animation: brace 1.4s infinite ease-out; }
+@keyframes brace {
+  0% { opacity: 0; transform: translate(0,0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx), -260px); }
+}
+#pizza { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; touch-action: manipulation; }
+#pizza .disco { transition: transform .55s var(--molla); transform-origin: 0 0; }
+#pizza .cottura, #pizza .leopardo { opacity: 0; transition: opacity 2.2s ease-in; }
+#pizza.cotta .cottura, #pizza.cotta .leopardo { opacity: 1; }
+#pizza .mozz { transition: fill 2.2s ease-in; }
+#pizza.cotta .mozz, .cotta-m .mozz { fill: #F5E6BF; }
+#pizza .uscita { transition: opacity .3s; }
+.forno #pizza .uscita { opacity: 0; }
+.drop { transform-box: view-box; }
+
+.timer {
+  position: absolute; left: 50%; bottom: -4px; transform: translate(-50%, 8px);
+  padding: 7px 14px; border-radius: 20px; background: rgba(18,15,12,.78);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font: 600 13px/1 var(--sans); color: var(--oro-chiaro); white-space: nowrap;
+  opacity: 0; transition: opacity .3s, transform .4s var(--ios); pointer-events: none;
+}
+.forno .timer, .timer.su { opacity: 1; transform: translate(-50%, 0); }
+.suggerimento {
+  position: absolute; left: 0; right: 0; bottom: -2px; text-align: center;
+  font-size: 12.5px; color: var(--grigio-tenue); transition: opacity .3s; pointer-events: none;
+}
+.forno .suggerimento, .suggerimento.via { opacity: 0; }
+
+/* ---------- gli ingredienti ---------- */
+.schede {
+  display: flex; gap: 6px; padding: 12px 16px 0; overflow-x: auto; scrollbar-width: none;
+}
+.schede::-webkit-scrollbar, .fila::-webkit-scrollbar { display: none; }
+.schede button {
+  flex: none; padding: 8px 13px; border-radius: 18px; font: 500 14px/1 var(--sans);
+  color: var(--grigio); background: var(--superficie); transition: background .2s, color .2s;
+}
+.schede button[aria-selected="true"] { background: var(--panna); color: var(--nero); }
+.fila {
+  display: flex; gap: 4px; padding: 12px 12px 4px; overflow-x: auto; scroll-snap-type: x proximity;
+  scrollbar-width: none; min-height: 108px;
+}
+.ing {
+  flex: none; width: 74px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 2px 0 0; position: relative;
+}
+.ing .tondo {
+  width: 58px; height: 58px; border-radius: 50%; background: var(--superficie);
+  display: grid; place-items: center; position: relative;
+  box-shadow: inset 0 0 0 1px var(--linea);
+  transition: box-shadow .2s, background .2s, transform .25s var(--molla);
+}
+.ing .tondo svg { width: 38px; height: 38px; overflow: visible; }
+.ing:active .tondo { transform: scale(.92); }
+.ing[data-q="1"] .tondo, .ing[data-q="2"] .tondo, .ing[aria-pressed="true"] .tondo {
+  background: var(--elevata); box-shadow: inset 0 0 0 1.5px var(--oro);
+}
+.ing .nm { font-size: 11.5px; line-height: 1.15; color: var(--grigio); text-align: center; max-width: 72px; }
+.ing[data-q="1"] .nm, .ing[data-q="2"] .nm, .ing[aria-pressed="true"] .nm { color: var(--panna); }
+.ing .bd {
+  position: absolute; top: -3px; right: -4px; min-width: 22px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--oro); color: var(--nero); font: 700 11px/20px var(--sans);
+  text-align: center; transform: scale(0); transition: transform .3s var(--molla);
+}
+.ing[data-q="1"] .bd, .ing[data-q="2"] .bd { transform: scale(1); }
+.ing .pr { font-size: 10.5px; color: var(--grigio-tenue); margin-top: -4px; }
+.ing.classica { width: 92px; }
+.ing.classica .tondo { width: 72px; height: 72px; background: none; box-shadow: none; }
+.ing.classica .tondo svg { width: 72px; height: 72px; }
+.ing.classica[aria-pressed="true"] .tondo { box-shadow: 0 0 0 2px var(--oro); background: none; }
+
+/* ---------- barra in basso ---------- */
+.barra { display: flex; gap: 10px; padding: 8px 16px 0; }
+.btn {
+  flex: 1; height: 54px; border-radius: 27px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  font: 600 16px/1 var(--sans); transition: transform .2s var(--molla), opacity .2s, background .3s;
+}
+.btn:active { transform: scale(.97); }
+.btn-oro { background: linear-gradient(180deg, #E9CD8E, #D3AE63); color: #1A1408; box-shadow: 0 8px 24px rgba(211,174,99,.25); }
+.btn-oro .prezzo { padding-left: 12px; border-left: 1px solid rgba(26,20,8,.25); }
+.btn-oro.fatto { background: var(--verde); box-shadow: 0 8px 24px rgba(111,207,142,.25); }
+.btn-scuro { background: var(--elevata); color: var(--panna); }
+.btn-wa { background: var(--wa); color: #06210F; }
+.btn[disabled] { opacity: .45; pointer-events: none; }
+[data-inforna][disabled] { opacity: 1; }
+a.btn { text-decoration: none; }
+#pizza.netto * { transition: none !important; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.ripeti { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--elevata); display: grid; place-items: center; }
+.ripeti svg { width: 20px; height: 20px; }
+
+/* ---------- toast ---------- */
+.toast {
+  position: fixed; left: 50%; top: calc(var(--st) + 12px); z-index: 50;
+  transform: translate(-50%, -140%); transition: transform .5s var(--ios);
+  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-radius: 22px;
+  background: var(--vetro); border: 1px solid var(--vetro-bordo);
+  -webkit-backdrop-filter: saturate(160%) blur(20px); backdrop-filter: saturate(160%) blur(20px);
+  font-size: 14px; white-space: nowrap; box-shadow: 0 12px 40px rgba(0,0,0,.5);
+}
+.toast.su { transform: translate(-50%, 0); }
+.toast button { padding: 8px 12px; border-radius: 14px; background: var(--oro); color: var(--nero); font-weight: 600; font-size: 13.5px; }
+
+/* ---------- foglio dell'ordine ---------- */
+.velo {
+  position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.55);
+  opacity: 0; pointer-events: none; transition: opacity .35s;
+}
+.velo.su { opacity: 1; pointer-events: auto; }
+.foglio {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; max-width: 520px; margin: 0 auto;
+  max-height: calc(100dvh - var(--st) - 24px); max-height: calc(100vh - var(--st) - 24px);
+  display: flex; flex-direction: column;
+  background: var(--superficie); border-radius: 26px 26px 0 0; border-top: 1px solid var(--linea);
+  transform: translateY(105%); transition: transform .5s var(--ios);
+  box-shadow: 0 -20px 60px rgba(0,0,0,.5);
+}
+@supports (max-height: 100dvh) { .foglio { max-height: calc(100dvh - var(--st) - 24px); } }
+.foglio.su { transform: none; }
+.foglio .maniglia { width: 38px; height: 5px; border-radius: 3px; background: rgba(244,238,227,.2); margin: 8px auto 0; flex: none; }
+.foglio .capo { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px 6px; flex: none; }
+.foglio .capo h2 { font: 500 24px/1.2 var(--serif); }
+.chiudi { width: 34px; height: 34px; border-radius: 50%; background: var(--elevata); display: grid; place-items: center; }
+.chiudi svg { width: 16px; height: 16px; }
+.foglio .scorri { overflow-y: auto; padding: 4px 20px 16px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.foglio .piede { padding: 12px 20px calc(var(--sb) + 14px); border-top: 1px solid var(--linea); flex: none; }
+
+.righe { list-style: none; display: grid; gap: 4px; }
+.riga { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--linea); }
+.riga svg { width: 54px; height: 54px; flex: none; }
+.riga .info { flex: 1; min-width: 0; }
+.riga .info b { display: block; font-weight: 600; font-size: 15.5px; }
+.riga .info span { display: block; font-size: 12.5px; color: var(--grigio-tenue); line-height: 1.35; margin-top: 2px; }
+.riga .info .p { color: var(--oro-chiaro); font-size: 14px; margin-top: 4px; }
+.qta { display: flex; align-items: center; gap: 2px; background: var(--elevata); border-radius: 18px; padding: 2px; flex: none; }
+.qta button { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: var(--panna); }
+.qta output { min-width: 18px; text-align: center; font-weight: 600; font-size: 14.5px; }
+.vuoto { text-align: center; color: var(--grigio-tenue); padding: 28px 0 8px; font-size: 15px; }
+
+.sez { margin-top: 22px; }
+.sez > .et { font: 600 12px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--grigio-tenue); margin-bottom: 10px; }
+.seg { display: flex; padding: 2px; gap: 2px; border-radius: 12px; background: var(--nero); }
+.seg button { flex: 1; padding: 10px 8px; border-radius: 10px; font-weight: 500; font-size: 14.5px; color: var(--grigio); }
+.seg button[aria-pressed="true"] { background: var(--elevata2); color: var(--panna); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.nota-mod { font-size: 13px; color: var(--grigio-tenue); margin-top: 8px; line-height: 1.45; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 20px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips.a-capo { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+.chip {
+  flex: none; padding: 10px 14px; border-radius: 14px; background: var(--elevata);
+  font-size: 14.5px; font-weight: 500; text-align: center; line-height: 1.15;
+  box-shadow: inset 0 0 0 1px transparent; transition: background .2s, box-shadow .2s, color .2s;
+}
+.chip small { display: block; font-size: 11.5px; color: var(--grigio-tenue); font-weight: 500; margin-bottom: 3px; text-transform: capitalize; }
+.chip[aria-pressed="true"] { background: rgba(211,174,99,.14); box-shadow: inset 0 0 0 1.5px var(--oro); color: var(--oro-chiaro); }
+.chip[disabled] { opacity: .3; pointer-events: none; }
+.campo { width: 100%; padding: 13px 15px; border-radius: 14px; border: 0; background: var(--elevata); font-size: 16px; resize: none; }
+.campo::placeholder { color: var(--grigio-tenue); }
+.campo + .campo { margin-top: 8px; }
+.campo.errore { box-shadow: inset 0 0 0 1.5px var(--rosso); }
+.totale { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+.totale span { color: var(--grigio); font-size: 14.5px; }
+.totale b { font: 600 22px/1 var(--sans); }
+.manca { font-size: 13px; color: var(--rosso); text-align: center; margin: -4px 0 10px; }
+
+/* ---------- conferma: la scatola che si chiude ---------- */
+.conferma { text-align: center; padding: 8px 0 4px; }
+.scena { width: 200px; height: 200px; margin: 6px auto 0; perspective: 700px; position: relative; }
+.scatola {
+  position: absolute; inset: 0; border-radius: 10px; background: #1C1813;
+  box-shadow: inset 0 0 0 2px #2c261f, 0 20px 40px rgba(0,0,0,.55);
+  display: grid; place-items: center;
+}
+.scatola svg { width: 84%; height: 84%; }
+.coperchio {
+  position: absolute; inset: 0; border-radius: 10px; transform-origin: 50% 0;
+  background: linear-gradient(160deg, #221D17, #14110D);
+  box-shadow: inset 0 0 0 2px #3a3128;
+  transform: rotateX(-118deg); opacity: .0;
+  display: grid; place-items: center;
+  transition: transform 1s var(--ios) .25s, opacity .15s .25s;
+  backface-visibility: hidden;
+}
+.coperchio img { width: 46%; border-radius: 50%; box-shadow: 0 0 0 1px rgba(211,174,99,.4); }
+.coperchio .filo { position: absolute; inset: 9px; border: 1px solid rgba(211,174,99,.35); border-radius: 6px; }
+.chiusa .coperchio { transform: rotateX(0deg); opacity: 1; }
+.bollino {
+  position: absolute; right: -14px; bottom: 18px; width: 78px; height: 78px; border-radius: 50%;
+  background: var(--oro); color: #1A1408; display: grid; place-content: center; line-height: 1;
+  transform: rotate(-14deg) scale(0); transition: transform .45s var(--molla) 1.25s;
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+}
+.bollino small { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.bollino b { font: 600 26px/1.05 var(--serif); }
+.chiusa .bollino { transform: rotate(-14deg) scale(1); }
+.conferma h3 { font: 500 26px/1.2 var(--serif); margin-top: 22px; }
+.conferma p { color: var(--grigio); font-size: 14.5px; margin-top: 6px; line-height: 1.5; }
+.scontrino {
+  text-align: left; margin-top: 18px; padding: 16px 18px; border-radius: 16px; background: var(--nero);
+  font-size: 14px; line-height: 1.6; border: 1px dashed rgba(211,174,99,.3);
+}
+.scontrino div { display: flex; justify-content: space-between; gap: 12px; }
+.scontrino div span:first-child { color: var(--grigio); }
+.scontrino hr { border: 0; border-top: 1px dashed rgba(211,174,99,.25); margin: 8px 0; }
+.scontrino .tot span { color: var(--panna) !important; font-weight: 600; }
+
+@media (max-height: 700px) {
+  .testata h1 { font-size: 21px; }
+  .fila { min-height: 98px; padding-top: 8px; }
+  .ing .tondo { width: 52px; height: 52px; }
+  .ing.classica .tondo, .ing.classica .tondo svg { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="testata">
+    <img class="logo" src="../spicchiodoro/img/logo.jpg" alt="Spicchio d'Oro">
+    <div class="t">
+      <div class="marchio">Spicchio d'Oro</div>
+      <h1>Componi la tua pizza</h1>
+    </div>
+    <button class="carrello" type="button" data-apri-ordine aria-label="Il tuo ordine">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="n num" data-conta hidden>0</span>
+    </button>
+  </header>
+
+  <div class="chi">
+    <div class="nome-pizza" aria-live="polite"><b data-nome>Margherita</b><span data-sotto>Come da menù</span></div>
+    <div class="impasti" role="group" aria-label="Impasto" data-impasti></div>
+  </div>
+
+  <div class="banco">
+    <div class="palco" data-palco>
+      <div class="bocca"></div>
+      <div class="braci" aria-hidden="true"></div>
+      <svg id="pizza" viewBox="-170 -170 340 340" role="img" aria-label="La tua pizza">
+        <defs>
+          <radialGradient id="g-classica">
+            <stop offset="0" stop-color="#F2D7A4"/><stop offset=".78" stop-color="#EBC587"/>
+            <stop offset=".9" stop-color="#E0AD68"/><stop offset="1" stop-color="#C2833F"/>
+          </radialGradient>
+          <radialGradient id="g-multicereale">
+            <stop offset="0" stop-color="#D9B98A"/><stop offset=".78" stop-color="#CBA06A"/>
+            <stop offset=".9" stop-color="#B48352"/><stop offset="1" stop-color="#8E5C30"/>
+          </radialGradient>
+          <radialGradient id="g-cottura">
+            <stop offset=".72" stop-color="#7A3E0E" stop-opacity="0"/>
+            <stop offset=".9" stop-color="#8A4A14" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#5A2A08" stop-opacity=".55"/>
+          </radialGradient>
+          <radialGradient id="g-sugo">
+            <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".0"/>
+            <stop offset="1" stop-color="#400" stop-opacity=".3"/>
+          </radialGradient>
+          <filter id="ombra" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="1.6" stdDeviation="1.1" flood-color="#2a0e02" flood-opacity=".4"/>
+          </filter>
+          <filter id="sfuma"><feGaussianBlur stdDeviation="2.2"/></filter>
+          <filter id="ombra-disco" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".55"/>
+          </filter>
+        </defs>
+        <g class="disco" data-disco>
+          <g data-impasto filter="url(#ombra-disco)"></g>
+          <circle class="cottura" r="150" fill="url(#g-cottura)"/>
+          <g class="leopardo" data-leopardo filter="url(#sfuma)"></g>
+          <g data-sugo></g>
+          <g data-strato="0" filter="url(#ombra)"></g>
+          <g data-strato="1" filter="url(#ombra)"></g>
+          <g class="uscita" data-strato="2" filter="url(#ombra)"></g>
+        </g>
+      </svg>
+      <div class="timer num" data-timer>Forno a legna · 90″</div>
+      <div class="suggerimento" data-sugg>Tocca un ingrediente per aggiungerlo</div>
+    </div>
+  </div>
+
+  <div class="schede" role="tablist" aria-label="Ingredienti" data-schede></div>
+  <div class="fila" role="tabpanel" data-fila></div>
+
+  <div class="barra">
+    <button class="ripeti" type="button" data-svuota aria-label="Ricomincia da pizza vuota">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
+    </button>
+    <button class="btn btn-oro" type="button" data-inforna>
+      <span data-inforna-t>Inforna</span><span class="prezzo num" data-prezzo>€6</span>
+    </button>
+  </div>
+</div>
+
+<div class="toast" role="status" data-toast><span data-toast-t>Aggiunta all'ordine</span><button type="button" data-apri-ordine>Vedi ordine</button></div>
+
+<div class="velo" data-velo></div>
+<section class="foglio" role="dialog" aria-modal="true" aria-labelledby="t-ordine" data-foglio>
+  <div class="maniglia"></div>
+  <div class="capo"><h2 id="t-ordine" data-titolo-foglio>Il tuo ordine</h2>
+    <button class="chiudi" type="button" data-chiudi aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="scorri" data-scorri>
+    <div data-passo="ordine">
+      <ul class="righe" data-righe></ul>
+      <div class="vuoto" data-vuoto>Nessuna pizza, per ora.<br>Componila e mettila in forno.</div>
+      <div data-dettagli>
+        <div class="sez">
+          <div class="et">Come la vuoi</div>
+          <div class="seg" role="group" data-modi>
+            <button type="button" data-modo="ritiro" aria-pressed="true">Ritiro</button>
+            <button type="button" data-modo="tavolo" aria-pressed="false">Al tavolo</button>
+          </div>
+          <p class="nota-mod" data-nota-modo></p>
+        </div>
+        <div class="sez"><div class="et">Giorno</div><div class="chips" data-giorni></div></div>
+        <div class="sez"><div class="et" data-et-ora>Orario di ritiro</div><div class="chips a-capo" data-ore></div></div>
+        <div class="sez" data-sez-persone hidden><div class="et">Persone</div><div class="chips" data-persone></div></div>
+        <div class="sez">
+          <div class="et">I tuoi dati</div>
+          <input class="campo" data-nome-cliente type="text" autocomplete="given-name" placeholder="Il tuo nome" maxlength="40">
+          <textarea class="campo" data-note rows="2" placeholder="Note: allergie, taglio a spicchi, …" maxlength="200"></textarea>
+        </div>
+      </div>
+    </div>
+    <div data-passo="fatto" hidden>
+      <div class="conferma">
+        <div class="scena" data-scena>
+          <div class="scatola" data-scatola></div>
+          <div class="coperchio"><span class="filo"></span><img src="../spicchiodoro/img/logo.jpg" alt=""></div>
+          <div class="bollino"><small>Ordine</small><b class="num" data-numero>—</b></div>
+        </div>
+        <h3 data-fatto-titolo>Ordine pronto</h3>
+        <p data-fatto-testo>Invialo su WhatsApp: il locale te lo conferma lì.</p>
+        <div class="scontrino num" data-scontrino></div>
+      </div>
+    </div>
+  </div>
+  <div class="piede">
+    <div data-piede="ordine">
+      <div class="manca" data-manca hidden></div>
+      <div class="totale"><span>Totale</span><b class="num" data-totale>€0</b></div>
+      <button class="btn btn-oro" type="button" style="width:100%" data-conferma disabled>Conferma l'ordine</button>
+    </div>
+    <div data-piede="fatto" hidden style="display:grid;gap:8px">
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Invia su WhatsApp
+      </a>
+      <button class="btn btn-scuro" type="button" data-modifica>Modifica l'ordine</button>
+    </div>
+  </div>
+</section>
+
+<script>
+/* =====================================================================
+   Spicchio d'Oro · Componi la tua pizza
+   Dati in cima: impasti, basi, ingredienti, pizze del menù, orari.
+   I PREZZI DELLE AGGIUNTE SONO DA CONFERMARE COL LOCALE: quelli delle
+   pizze classiche e degli impasti vengono dal menù.
+   ===================================================================== */
+const WHATSAPP = '393275554423';
+const GIORNI_APERTI = [3, 4, 5, 6, 0];            // mer, gio, ven, sab, dom
+const ORARI_RITIRO = ['19:00', '19:15', '19:30', '19:45', '20:00', '20:15', '20:30', '20:45', '21:00', '21:15', '21:30', '21:45', '22:00', '22:15', '22:30'];
+const ORARI_TAVOLO = ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
+const PERSONE = ['1', '2', '3', '4', '5', '6', '7+'];
+const ANTICIPO_MIN = 30;                          // minuti minimi tra ordine e ritiro
+
+const IMPASTI = [
+  { id: 'classica', nome: 'Classica', extra: 0, scala: .86, crosta: 16 },
+  { id: 'multicereale', nome: 'Multicereale', breve: 'Multi', extra: 2, scala: .86, crosta: 16 },
+  { id: 'stesa', nome: 'Stesa', extra: 2.5, scala: .93, crosta: 9 },
+  { id: 'ruota', nome: 'Ruota di carro', breve: 'Ruota', extra: 3.5, scala: 1, crosta: 8 },
+];
+const BASI = [
+  { id: 'pomodoro', nome: 'Pomodoro Cirio', breve: 'Pomodoro', prezzo: 0 },
+  { id: 'datterini', nome: 'Datterini', prezzo: 1 },
+  { id: 'bianca', nome: 'Bianca', prezzo: 0 },
+];
+const PREZZO_BASE = 5;                            // la Marinara: impasto + base
+
+/* strato: 0 formaggi (sotto), 1 condimenti, 2 in uscita (dopo il forno)
+   n: pezzi per porzione · r: distanza minima tra due pezzi uguali */
+const INGREDIENTI = [
+  { id: 'fiordilatte', nome: 'Fiordilatte', cat: 'formaggi', strato: 0, prezzo: 1, n: 12, r: 18 },
+  { id: 'bufala', nome: 'Bufala DOP', cat: 'formaggi', strato: 0, prezzo: 3.5, n: 6, r: 34 },
+  { id: 'gorgonzola', nome: 'Gorgonzola', cat: 'formaggi', strato: 0, prezzo: 1.5, n: 8, r: 20 },
+  { id: 'scamorza', nome: 'Scamorza', cat: 'formaggi', strato: 0, prezzo: 1.5, n: 8, r: 22 },
+  { id: 'grana', nome: 'Grana a scaglie', cat: 'formaggi', strato: 1, prezzo: 1, n: 12, r: 14 },
+  { id: 'salame', nome: 'Salame piccante', cat: 'salumi', strato: 1, prezzo: 2.5, n: 10, r: 24 },
+  { id: 'cotto', nome: 'Cotto', cat: 'salumi', strato: 1, prezzo: 2, n: 6, r: 32 },
+  { id: 'salsiccia', nome: 'Salsiccia', cat: 'salumi', strato: 1, prezzo: 2, n: 10, r: 18 },
+  { id: 'pancetta', nome: 'Pancetta', cat: 'salumi', strato: 1, prezzo: 2, n: 9, r: 20 },
+  { id: 'speck', nome: 'Speck', cat: 'salumi', strato: 1, prezzo: 2.5, n: 7, r: 24 },
+  { id: 'porchetta', nome: 'Porchetta', cat: 'salumi', strato: 1, prezzo: 3, n: 6, r: 28 },
+  { id: 'wurstel', nome: 'Wurstel', cat: 'salumi', strato: 1, prezzo: 1.5, n: 12, r: 15 },
+  { id: 'acciughe', nome: 'Acciughe', cat: 'salumi', strato: 1, prezzo: 2, n: 7, r: 20 },
+  { id: 'funghi', nome: 'Funghi freschi', cat: 'verdure', strato: 1, prezzo: 1, n: 9, r: 22 },
+  { id: 'porcini', nome: 'Porcini', cat: 'verdure', strato: 1, prezzo: 2.5, n: 8, r: 20 },
+  { id: 'carciofi', nome: 'Carciofi', cat: 'verdure', strato: 1, prezzo: 1.5, n: 7, r: 22 },
+  { id: 'olive', nome: 'Olive nere', cat: 'verdure', strato: 1, prezzo: 1, n: 10, r: 16 },
+  { id: 'cipolla', nome: 'Cipolla', cat: 'verdure', strato: 1, prezzo: 1, n: 10, r: 18 },
+  { id: 'patate', nome: 'Patate al forno', cat: 'verdure', strato: 1, prezzo: 1.5, n: 14, r: 14 },
+  { id: 'radicchio', nome: 'Radicchio', cat: 'verdure', strato: 1, prezzo: 1.5, n: 7, r: 22 },
+  { id: 'capperi', nome: 'Capperi', cat: 'verdure', strato: 1, prezzo: .5, n: 16, r: 10 },
+  { id: 'crudo', nome: 'Crudo di Parma', cat: 'uscita', strato: 2, prezzo: 3, n: 5, r: 40 },
+  { id: 'burrata', nome: 'Burrata', cat: 'uscita', strato: 2, prezzo: 4, n: 1, r: 60, centro: true },
+  { id: 'rucola', nome: 'Rucola', cat: 'uscita', strato: 2, prezzo: 1, n: 14, r: 14 },
+  { id: 'pomodorini', nome: 'Pomodorini', cat: 'uscita', strato: 2, prezzo: 1, n: 8, r: 20 },
+  { id: 'basilico', nome: 'Basilico', cat: 'uscita', strato: 2, prezzo: 0, n: 5, r: 30 },
+  { id: 'mortadella', nome: 'Mortadella Favola', breve: 'Mortadella', cat: 'uscita', strato: 2, prezzo: 2.5, n: 5, r: 40 },
+  { id: 'pistacchi', nome: 'Granella di pistacchi', breve: 'Pistacchi', cat: 'uscita', strato: 2, prezzo: 1.5, n: 9, r: 16 },
+  { id: 'squacquerone', nome: 'Squacquerone', cat: 'uscita', strato: 2, prezzo: 1.5, n: 6, r: 24 },
+];
+const ING = Object.fromEntries(INGREDIENTI.map((i) => [i.id, i]));
+
+/* Dal menù del locale: le pizze che si possono comporre con gli ingredienti qui sopra. */
+const CLASSICHE = [
+  { nome: 'Margherita', prezzo: 6, base: 'pomodoro', top: ['fiordilatte', 'basilico'] },
+  { nome: 'Marinara', prezzo: 5, base: 'pomodoro', top: [], nota: 'aglio, origano, olio' },
+  { nome: 'Diavola', prezzo: 8.5, base: 'pomodoro', top: ['fiordilatte', 'salame'] },
+  { nome: 'Spicchio d’oro', prezzo: 11, base: 'pomodoro', top: ['fiordilatte', 'cotto', 'patate', 'salsiccia', 'grana'], cuore: true },
+  { nome: 'Capricciosa', prezzo: 10, base: 'pomodoro', top: ['fiordilatte', 'cotto', 'funghi', 'carciofi', 'salsiccia'] },
+  { nome: 'Quattro stagioni', prezzo: 10, base: 'pomodoro', top: ['fiordilatte', 'cotto', 'funghi', 'carciofi', 'olive'] },
+  { nome: 'Romana', prezzo: 9, base: 'pomodoro', top: ['fiordilatte', 'acciughe', 'capperi'] },
+  { nome: 'Crudo', prezzo: 9, base: 'pomodoro', top: ['fiordilatte', 'crudo'] },
+  { nome: 'Pataca', prezzo: 9, base: 'pomodoro', top: ['fiordilatte', 'salsiccia', 'patate'] },
+  { nome: 'Trevigiana', prezzo: 9, base: 'pomodoro', top: ['fiordilatte', 'radicchio', 'pancetta'] },
+  { nome: 'Affumicata', prezzo: 10, base: 'pomodoro', top: ['fiordilatte', 'pancetta', 'scamorza'] },
+  { nome: 'Speck e gorgonzola', prezzo: 10, base: 'pomodoro', top: ['fiordilatte', 'speck', 'gorgonzola'] },
+  { nome: 'Manara caibo', prezzo: 11, base: 'pomodoro', top: ['fiordilatte', 'salame', 'cipolla', 'gorgonzola', 'olive'] },
+  { nome: 'Speciale', prezzo: 9.5, base: 'pomodoro', top: ['bufala', 'pomodorini', 'basilico'] },
+  { nome: 'Sogno di Parma', prezzo: 12, base: 'pomodoro', top: ['fiordilatte', 'crudo', 'burrata', 'rucola'] },
+  { nome: 'Regina', prezzo: 10, base: 'datterini', top: ['fiordilatte', 'burrata', 'basilico'] },
+  { nome: 'Delizia', prezzo: 12, base: 'datterini', top: ['fiordilatte', 'mortadella', 'burrata', 'pistacchi'] },
+  { nome: 'Calorosa', prezzo: 14, base: 'bianca', top: ['fiordilatte', 'patate', 'scamorza', 'porchetta'] },
+];
+
+const SCHEDE = [
+  { id: 'classiche', nome: 'Le classiche' },
+  { id: 'base', nome: 'Base' },
+  { id: 'formaggi', nome: 'Formaggi' },
+  { id: 'salumi', nome: 'Salumi' },
+  { id: 'verdure', nome: 'Verdure' },
+  { id: 'uscita', nome: 'In uscita' },
+];
+
+/* ---------------------------------------------------------------- utilità */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const euro = (n) => '€' + (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
+const attendi = (ms) => new Promise((r) => setTimeout(r, ms));
+const RIDOTTO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const GIORNI_BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+function hash(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) {
+  let a = seed >>> 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const tra = (R, a, b) => a + (b - a) * R();
+
+/* Una macchia morbida e irregolare: la base di quasi tutti gli ingredienti. */
+function macchia(R, raggio, punti = 8, irr = .3) {
+  const p = [];
+  for (let i = 0; i < punti; i++) {
+    const a = (i / punti) * Math.PI * 2, r = raggio * (1 - irr / 2 + R() * irr);
+    p.push([Math.cos(a) * r, Math.sin(a) * r]);
+  }
+  const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  let d = `M${m(p[p.length - 1], p[0]).map((v) => v.toFixed(1))}`;
+  p.forEach((q, i) => { const n = p[(i + 1) % p.length]; d += `Q${q[0].toFixed(1)},${q[1].toFixed(1)} ${m(q, n).map((v) => v.toFixed(1))}`; });
+  return d + 'Z';
+}
+const P = (d, fill, extra = '') => `<path d="${d}" fill="${fill}" ${extra}/>`;
+const C = (x, y, r, fill, extra = '') => `<circle cx="${x.toFixed ? x.toFixed(1) : x}" cy="${y.toFixed ? y.toFixed(1) : y}" r="${r}" fill="${fill}" ${extra}/>`;
+
+/* ----------------------------------------------- il disegno degli ingredienti */
+const DISEGNO = {
+  fiordilatte: (R) => P(macchia(R, 13, 9, .35), '#FAF5EA', 'class="mozz"') + P(macchia(R, 5, 6), '#fff', 'opacity=".55" transform="translate(-3 -3)"'),
+  bufala: (R) => P(macchia(R, 19, 10, .25), '#FCFAF3', 'class="mozz"') + P(macchia(R, 8, 7), '#fff', 'opacity=".7" transform="translate(-5 -5)"'),
+  gorgonzola: (R) => P(macchia(R, 10, 7, .4), '#EFE6C6', 'class="mozz"') + [0, 1, 2, 3].map(() => C(tra(R, -5, 5), tra(R, -5, 5), 1.4, '#5F7E62')).join(''),
+  scamorza: (R) => P(macchia(R, 12, 8, .3), '#EBCB8E', 'stroke="#B4783A" stroke-width="2.2"'),
+  grana: (R) => P(`M-8,-2 L5,-5.5 L9,0.5 L-4,4.5Z`, '#F3E1A2', 'stroke="#D6BC6E" stroke-width=".8"'),
+  salame: (R) => C(0, 0, 11, '#A92A1F') + C(0, 0, 10.2, 'none', 'stroke="#7C1810" stroke-width="1.6"') + [0, 1, 2, 3, 4, 5].map(() => C(tra(R, -6.5, 6.5), tra(R, -6.5, 6.5), tra(R, 1, 1.7), '#EDBFAE')).join(''),
+  cotto: (R) => P(macchia(R, 16, 9, .35), '#EBA6A0', 'stroke="#F7D5CD" stroke-width="2.4"'),
+  salsiccia: (R) => [[-4, -2], [3, -3], [0, 3.5]].map(([x, y]) => `<g transform="translate(${x} ${y})">${P(macchia(R, 4.6, 6, .5), '#8B4A2A')}${C(-1, -1, 1.3, '#B06A42')}</g>`).join(''),
+  pancetta: () => `<rect x="-10" y="-3.6" width="20" height="7.2" rx="3" fill="#E9A49A"/><rect x="-10" y="-1" width="20" height="2" fill="#F8E6DD"/>`,
+  speck: () => `<rect x="-11" y="-4" width="22" height="8" rx="2.5" fill="#9C3B2E" stroke="#F1D3C6" stroke-width="1.3"/>`,
+  porchetta: (R) => P(macchia(R, 12, 8, .3), '#C78A5D') + `<path d="M-6,0a6,5 0 1 0 6,-5a3.5,3 0 1 0 2,5" fill="none" stroke="#EDC9A3" stroke-width="1.6" stroke-linecap="round"/>`,
+  wurstel: () => C(0, 0, 6.4, '#D7826A', 'stroke="#B25E47" stroke-width="1.6"') + C(0, 0, 3.4, '#E8A68C'),
+  acciughe: () => `<ellipse rx="11" ry="2.4" fill="#7A6455"/><path d="M-9,0H9" stroke="#C3B19D" stroke-width=".8"/>`,
+  funghi: () => P('M-10,1a10,8.5 0 0 1 20,0h-4.5v8.5h-11v-8.5z', '#E8D5B6', 'stroke="#9C7A52" stroke-width="1.5" stroke-linejoin="round"'),
+  porcini: (R) => P(macchia(R, 9, 7, .35), '#8A5631') + P(macchia(R, 5, 6), '#C99D6C', 'transform="translate(1 1)"'),
+  carciofi: () => P('M0,-11Q9.5,-4 6,9Q0,12 -6,9Q-9.5,-4 0,-11Z', '#9AA55A', 'stroke="#6C7737" stroke-width="1.4"') + '<path d="M0,-8V8M-3,-4L0,2L3,-4" stroke="#C7CE8D" stroke-width="1" fill="none"/>',
+  olive: () => C(0, 0, 6, 'none', 'stroke="#1E1A1A" stroke-width="4"') + C(-1.5, -2, 1.2, '#5A5050'),
+  cipolla: () => '<path d="M-10,4Q0,-11 10,4" fill="none" stroke="#A95F9F" stroke-width="3.2" stroke-linecap="round"/><path d="M-6.5,3.5Q0,-6 6.5,3.5" fill="none" stroke="#E7CDE3" stroke-width="1.4" stroke-linecap="round"/>',
+  patate: (R) => `<rect x="-5" y="-5" width="10" height="10" rx="2.6" fill="#E6BE62" transform="rotate(${(R() * 40).toFixed(0)})"/><rect x="-3" y="-3.5" width="4" height="3" rx="1" fill="#F6DD95"/>`,
+  radicchio: (R) => P(macchia(R, 12, 9, .45), '#8C2347') + '<path d="M-7,4Q0,-2 7,-6M-2,1L-4,-6M3,-2L5,4" stroke="#F3D5E1" stroke-width="1.1" fill="none" stroke-linecap="round"/>',
+  capperi: () => C(0, 0, 2.9, '#6D7E3B') + C(-.8, -.9, .9, '#A9B97A'),
+  crudo: () => P('M-17,-3C-9,-11 -2,4 8,-4S17,1 17,1L17,7C8,1 0,14 -8,4S-17,5 -17,5Z', '#D86F79', 'stroke="#F5D6CF" stroke-width="1.6" stroke-linejoin="round"'),
+  burrata: (R) => P(macchia(R, 30, 12, .2), '#FDFBF4') + [0, 1, 2, 3, 4, 5].map((i) => { const a = i * 1.05 + R(); return `<g transform="translate(${(Math.cos(a) * 34).toFixed(1)} ${(Math.sin(a) * 34).toFixed(1)})">${P(macchia(R, 6, 6, .5), '#FBF7EE')}</g>`; }).join('') + P(macchia(R, 12, 7), '#fff', 'opacity=".8" transform="translate(-8 -9)"'),
+  rucola: () => P('M0,-11L3,-7L6,-8L5,-3L8,-1L4,2L5,7L1,5L0,11L-1,5L-5,7L-4,2L-8,-1L-5,-3L-6,-8L-3,-7Z', '#4F7C2F', 'stroke="#3A5F1F" stroke-width=".8"'),
+  pomodorini: (R) => C(0, 0, 7.5, '#D63A2A') + C(0, 0, 5.4, '#F0785C') + [0, 1, 2].map((i) => C(Math.cos(i * 2.1) * 2.6, Math.sin(i * 2.1) * 2.6, 1.1, '#F7DA8C')).join(''),
+  basilico: () => P('M0,-12Q9,0 0,12Q-9,0 0,-12Z', '#3E8A39') + '<path d="M0,-10V10" stroke="#7FBD6C" stroke-width="1"/>',
+  mortadella: (R) => C(0, 0, 16, '#F1B3B5', 'stroke="#F8D3D3" stroke-width="1.4"') + [0, 1, 2, 3, 4].map(() => C(tra(R, -10, 10), tra(R, -10, 10), tra(R, 1.2, 2), '#FBE7E6')).join(''),
+  pistacchi: (R) => [0, 1, 2].map(() => `<rect x="${tra(R, -4, 2).toFixed(1)}" y="${tra(R, -4, 2).toFixed(1)}" width="2.8" height="2.4" rx=".6" fill="#9DBF56"/>`).join(''),
+  squacquerone: (R) => P(macchia(R, 10, 9, .45), '#FFFFFF', 'opacity=".96"'),
+};
+
+/* Le posizioni dei pezzi: stabili (stesso ingrediente → stessi punti), dentro il sugo, distanziate. */
+const POSIZIONI = {};
+function posizioni(id) {
+  if (POSIZIONI[id]) return POSIZIONI[id];
+  const ing = ING[id], R = rng(hash(id)), out = [], max = ing.centro ? 34 : 108;
+  for (let k = 0; out.length < ing.n * 2 && k < 4000; k++) {
+    const raggio = max * Math.sqrt(R()), a = R() * Math.PI * 2;
+    const x = Math.cos(a) * raggio, y = Math.sin(a) * raggio;
+    const min = ing.r * (k > 2500 ? .5 : 1) * (out.length >= ing.n ? .7 : 1);
+    if (out.every((p) => Math.hypot(p.x - x, p.y - y) >= min)) out.push({ x, y, rot: Math.round(R() * 360), seme: Math.floor(R() * 1e9) });
+  }
+  return (POSIZIONI[id] = out);
+}
+function pezzo(id, i) {
+  const p = posizioni(id)[i];
+  if (!p) return '';
+  return `<g data-id="${id}" transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})"><g class="drop"><g transform="rotate(${p.rot})">${DISEGNO[id](rng(p.seme))}</g></g></g>`;
+}
+
+/* La pasta: disco, cornicione gonfio, e (dopo il forno) la leopardatura. */
+function impastoSVG(imp) {
+  const I = IMPASTI.find((x) => x.id === imp);
+  const grad = imp === 'multicereale' ? 'g-multicereale' : 'g-classica';
+  let s = `<circle r="150" fill="url(#${grad})"/>`;
+  s += `<circle r="${150 - I.crosta / 2}" fill="none" stroke="#F6DEAE" stroke-opacity=".35" stroke-width="${I.crosta * .45}"/>`;
+  if (imp === 'multicereale') {
+    const R = rng(7);
+    for (let i = 0; i < 60; i++) { const a = R() * 6.283, r = 134 + R() * 13; s += C(Math.cos(a) * r, Math.sin(a) * r, 1.1, R() > .5 ? '#5B3A1C' : '#F1DEB4'); }
+  }
+  return s;
+}
+function leopardoSVG(imp) {
+  const I = IMPASTI.find((x) => x.id === imp), R = rng(99);
+  let s = '';
+  for (let i = 0; i < 34; i++) {
+    const a = R() * 6.283, r = 150 - I.crosta * .55 + tra(R, -4, 4);
+    s += C(Math.cos(a) * r, Math.sin(a) * r, tra(R, 2, 5.5), '#3A2010', `opacity="${tra(R, .45, .85).toFixed(2)}"`);
+  }
+  return s;
+}
+function sugoSVG(base) {
+  if (base === 'bianca') return `<circle r="128" fill="#F3DDA8" opacity=".35"/>`;
+  const R = rng(base === 'datterini' ? 21 : 11);
+  const col = base === 'datterini' ? '#D9472A' : '#C0361F';
+  let s = P(macchia(R, 128, 22, .07), col) + `<circle r="130" fill="url(#g-sugo)"/>`;
+  const fl = base === 'datterini' ? '#F28A5E' : '#D9573A';
+  for (let i = 0; i < (base === 'datterini' ? 26 : 14); i++) { const a = R() * 6.283, r = 118 * Math.sqrt(R()); s += C(Math.cos(a) * r, Math.sin(a) * r, tra(R, 1.5, base === 'datterini' ? 5 : 3), fl, 'opacity=".7"'); }
+  return s;
+}
+/* Pizza intera, ferma (miniature e scatola). */
+function pizzaFerma(st, { cotta = true } = {}) {
+  const I = IMPASTI.find((x) => x.id === st.impasto);
+  const strati = [[], [], []];
+  for (const [id, q] of Object.entries(st.top)) for (let i = 0; i < ING[id].n * q; i++) strati[ING[id].strato].push(pezzo(id, i));
+  const cuoci = cotta ? `<circle r="150" fill="url(#g-cottura)"/>${leopardoSVG(st.impasto).replace(/<circle/g, '<circle filter="url(#sfuma)"')}` : '';
+  return `<svg viewBox="-160 -160 320 320" aria-hidden="true"><g transform="scale(${I.scala / .86 * .95})"><circle r="150" fill="#000" opacity=".35" transform="translate(0 8)" filter="url(#sfuma)"/>${impastoSVG(st.impasto)}${cuoci}${sugoSVG(st.base)}<g ${cotta ? 'class="cotta-m"' : ''}>${strati[0].join('')}</g>${strati[1].join('')}${strati[2].join('')}</g></svg>`;
+}
+
+/* ---------------------------------------------------------------- stato */
+const S = { impasto: 'classica', base: 'pomodoro', top: { fiordilatte: 1, basilico: 1 } };
+let scheda = 'classiche';
+let occupato = false;
+const ORDINE = [];                                  // { st, nome, desc, prezzo, q }
+const DATI = { modo: 'ritiro', giorno: null, ora: null, persone: '2' };
+
+function chiave(top) { return Object.entries(top).filter(([, q]) => q).map(([id, q]) => id + (q > 1 ? 'x2' : '')).sort().join(','); }
+function riconosci(st) {
+  const k = chiave(st.top);
+  return CLASSICHE.find((c) => c.base === st.base && chiave(Object.fromEntries(c.top.map((t) => [t, 1]))) === k) || null;
+}
+function prezzo(st) {
+  const imp = IMPASTI.find((x) => x.id === st.impasto).extra;
+  const c = riconosci(st);
+  if (c) return c.prezzo + imp;
+  let p = PREZZO_BASE + BASI.find((b) => b.id === st.base).prezzo + imp;
+  for (const [id, q] of Object.entries(st.top)) p += ING[id].prezzo * q;
+  return p;
+}
+function elenco(st) {
+  const prima = [], dopo = [];
+  for (const [id, q] of Object.entries(st.top)) {
+    if (!q) continue;
+    const t = ING[id].nome.toLowerCase() + (q > 1 ? ' doppio' : '');
+    (ING[id].strato === 2 ? dopo : prima).push(t);
+  }
+  const base = BASI.find((b) => b.id === st.base).nome;
+  let s = [st.base === 'bianca' ? 'bianca' : base.charAt(0).toLowerCase() + base.slice(1), ...prima].join(', ');
+  if (dopo.length) s += '; in uscita: ' + dopo.join(', ');
+  return s;
+}
+function nomeDi(st) {
+  const c = riconosci(st);
+  return c ? c.nome : 'La tua pizza';
+}
+
+/* ---------------------------------------------------------------- il palco */
+const svg = $('#pizza'), palco = $('[data-palco]');
+const strato = (n) => $(`[data-strato="${n}"]`, svg);
+
+function cadi(el, ritardo = 0, alto = 240) {
+  if (RIDOTTO) return;
+  el.animate([
+    { transform: `translate(0px, ${-alto}px) scale(1.35)`, opacity: 0 },
+    { opacity: 1, offset: .35 },
+    { transform: 'translate(0px, 0px) scale(1)', opacity: 1 },
+  ], { duration: 560, delay: ritardo, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'backwards' });
+}
+function disegnaImpasto(anima) {
+  const I = IMPASTI.find((x) => x.id === S.impasto);
+  $('[data-impasto]', svg).innerHTML = impastoSVG(S.impasto);
+  $('[data-leopardo]', svg).innerHTML = leopardoSVG(S.impasto);
+  $('[data-disco]', svg).style.transform = `scale(${I.scala})`;
+  if (anima && !RIDOTTO) $('[data-disco]', svg).animate([{ transform: `scale(${I.scala * .9})` }, { transform: `scale(${I.scala})` }], { duration: 500, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+}
+function disegnaSugo(anima) {
+  const g = $('[data-sugo]', svg);
+  g.innerHTML = sugoSVG(S.base);
+  if (anima && !RIDOTTO) g.animate([{ transform: 'scale(.15) rotate(-160deg)', opacity: .4 }, { transform: 'scale(1) rotate(0deg)', opacity: 1 }], { duration: 750, easing: 'cubic-bezier(.22,1,.36,1)' });
+}
+function aggiungiPezzi(id, da, a, ritardoBase = 0) {
+  const g = strato(ING[id].strato);
+  const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  for (let i = da; i < a; i++) tmp.insertAdjacentHTML('beforeend', pezzo(id, i));
+  const nuovi = [...tmp.children];
+  nuovi.forEach((n, k) => { g.appendChild(n); cadi(n.firstElementChild, ritardoBase + k * 38); });
+}
+function togliPezzi(id) {
+  $$(`[data-id="${id}"]`, svg).forEach((n) => {
+    if (RIDOTTO) return n.remove();
+    n.firstElementChild.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(0)', opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' }).onfinish = () => n.remove();
+  });
+}
+function ridisegnaTutto(anima = true) {
+  svg.classList.add('netto'); svg.classList.remove('cotta'); svg.getBoundingClientRect(); svg.classList.remove('netto');
+  disegnaImpasto(false);
+  disegnaSugo(anima);
+  [0, 1, 2].forEach((n) => { strato(n).innerHTML = ''; });
+  let r = anima ? 380 : 0;
+  for (const [id, q] of Object.entries(S.top)) {
+    if (!q) continue;
+    if (anima) { aggiungiPezzi(id, 0, ING[id].n * q, r); r += 120; }
+    else strato(ING[id].strato).insertAdjacentHTML('beforeend', Array.from({ length: ING[id].n * q }, (_, i) => pezzo(id, i)).join(''));
+  }
+}
+
+/* ---------------------------------------------------------------- comandi */
+function tocca(id) {
+  if (occupato) return;
+  const q = S.top[id] || 0, nq = (q + 1) % 3;
+  if (nq === 0) { delete S.top[id]; togliPezzi(id); }
+  else { S.top[id] = nq; aggiungiPezzi(id, ING[id].n * q, ING[id].n * nq); }
+  svg.classList.remove('cotta');
+  $('[data-sugg]').classList.add('via');
+  if (navigator.vibrate) navigator.vibrate(8);
+  aggiorna();
+}
+function scegliBase(id) {
+  if (occupato || S.base === id) return;
+  S.base = id; disegnaSugo(true); aggiorna();
+}
+function scegliImpasto(id) {
+  if (occupato || S.impasto === id) return;
+  S.impasto = id; disegnaImpasto(true); aggiorna();
+}
+function caricaClassica(i) {
+  if (occupato) return;
+  const c = CLASSICHE[i];
+  S.base = c.base; S.top = Object.fromEntries(c.top.map((t) => [t, 1]));
+  ridisegnaTutto(true); aggiorna();
+}
+
+/* ---------------------------------------------------------------- interfaccia */
+function disegnaImpasti() {
+  $('[data-impasti]').innerHTML = IMPASTI.map((x) =>
+    `<button type="button" data-impasto-id="${x.id}" aria-pressed="${x.id === S.impasto}" title="${esc(x.nome)}${x.extra ? ' +' + euro(x.extra) : ''}">${esc(x.breve || x.nome)}</button>`).join('');
+}
+function disegnaSchede() {
+  $('[data-schede]').innerHTML = SCHEDE.map((s) =>
+    `<button type="button" role="tab" data-scheda="${s.id}" aria-selected="${s.id === scheda}">${s.nome}</button>`).join('');
+}
+function icona(id) {
+  return `<svg viewBox="-20 -20 40 40" data-icona="${id}">${DISEGNO[id](rng(hash(id) + 5))}</svg>`;
+}
+function disegnaFila() {
+  const f = $('[data-fila]');
+  if (scheda === 'classiche') {
+    f.innerHTML = CLASSICHE.map((c, i) => {
+      const st = { impasto: 'classica', base: c.base, top: Object.fromEntries(c.top.map((t) => [t, 1])) };
+      return `<button type="button" class="ing classica" data-classica="${i}" aria-pressed="false">
+        <span class="tondo">${pizzaFerma(st)}</span><span class="nm">${c.cuore ? '♥ ' : ''}${esc(c.nome)}</span><span class="pr num">${euro(c.prezzo)}</span></button>`;
+    }).join('');
+  } else if (scheda === 'base') {
+    f.innerHTML = BASI.map((b) =>
+      `<button type="button" class="ing" data-base="${b.id}" aria-pressed="false">
+        <span class="tondo"><svg viewBox="-150 -150 300 300">${sugoSVG(b.id).replace('fill="#F3DDA8" opacity=".35"', 'fill="#F3DDA8" opacity=".8"')}</svg></span>
+        <span class="nm">${esc(b.nome)}</span>${b.prezzo ? `<span class="pr num">+${euro(b.prezzo)}</span>` : ''}</button>`).join('');
+  } else {
+    f.innerHTML = INGREDIENTI.filter((x) => x.cat === scheda).map((x) =>
+      `<button type="button" class="ing" data-ing="${x.id}" data-q="0" aria-label="${esc(x.nome)}">
+        <span class="tondo">${icona(x.id)}<span class="bd num"></span></span>
+        <span class="nm">${esc(x.breve || x.nome)}</span></button>`).join('');
+    $$('[data-icona]', f).forEach((s) => {                  // ogni icona riempie il suo tondo
+      try { const b = s.getBBox(); const m = Math.max(b.width, b.height) * .12; s.setAttribute('viewBox', `${b.x - m} ${b.y - m} ${b.width + 2 * m} ${b.height + 2 * m}`); } catch (e) {}
+    });
+  }
+  f.scrollLeft = 0;
+  aggiorna();
+}
+function aggiorna() {
+  const c = riconosci(S), I = IMPASTI.find((x) => x.id === S.impasto);
+  $('[data-nome]').innerHTML = c ? `${c.cuore ? '<span class="cuore">♥</span> ' : ''}${esc(c.nome)}` : 'La tua pizza';
+  const n = Object.values(S.top).filter(Boolean).length;
+  $('[data-sotto]').textContent = (c ? (c.nota ? `Come da menù · ${c.nota}` : 'Come da menù') : `${n} ingredient${n === 1 ? 'e' : 'i'} · ${BASI.find((b) => b.id === S.base).breve || BASI.find((b) => b.id === S.base).nome}`)
+    + (I.extra ? ` · ${I.nome.toLowerCase()} +${euro(I.extra)}` : '');
+  $('[data-prezzo]').textContent = euro(prezzo(S));
+  $$('[data-impasto-id]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.impastoId === S.impasto));
+  $$('[data-ing]').forEach((b) => {
+    const q = S.top[b.dataset.ing] || 0;
+    b.dataset.q = q;
+    $('.bd', b).textContent = q === 2 ? '×2' : '✓';
+    b.setAttribute('aria-pressed', q > 0);
+    b.setAttribute('aria-label', `${ING[b.dataset.ing].nome}${q ? (q === 2 ? ', doppio' : ', aggiunto') : ''}`);
+  });
+  $$('[data-base]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.base === S.base));
+  $$('[data-classica]').forEach((b) => b.setAttribute('aria-pressed', c ? CLASSICHE[b.dataset.classica] === c : false));
+}
+
+/* ---------------------------------------------------------------- il forno */
+async function inforna() {
+  if (occupato) return;
+  occupato = true;
+  const btn = $('[data-inforna]'), t = $('[data-inforna-t]'), timer = $('[data-timer]');
+  btn.disabled = true;
+  const st = JSON.parse(JSON.stringify(S));
+  palco.classList.add('forno');
+  const durata = RIDOTTO ? 300 : 2600;
+  requestAnimationFrame(() => svg.classList.add('cotta'));
+  const inizio = performance.now();
+  await new Promise((fine) => {
+    (function giro(ora) {
+      const k = Math.min(1, (ora - inizio) / durata);
+      timer.textContent = `Forno a legna · ${Math.ceil(90 * (1 - k))}″`;
+      t.textContent = 'In forno…';
+      if (k < 1) requestAnimationFrame(giro); else fine();
+    })(inizio);
+  });
+  palco.classList.remove('forno');
+  timer.textContent = 'Sfornata';
+  timer.classList.add('su');
+  // gli ingredienti "in uscita" arrivano adesso, sulla pizza calda
+  const uscita = $$('[data-strato="2"] > g', svg);
+  uscita.forEach((n, k) => cadi(n.firstElementChild, 150 + k * 40));
+  await attendi(RIDOTTO ? 100 : 650 + uscita.length * 40);
+  btn.classList.add('fatto'); t.textContent = 'Aggiunta all’ordine';
+  // la pizza vola nel sacchetto
+  const cr = $('.carrello').getBoundingClientRect(), pr = svg.getBoundingClientRect();
+  const dx = cr.left + cr.width / 2 - (pr.left + pr.width / 2), dy = cr.top + cr.height / 2 - (pr.top + pr.height / 2);
+  if (!RIDOTTO) await svg.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.08)`, opacity: .6 }],
+    { duration: 650, easing: 'cubic-bezier(.55,0,.75,.3)', fill: 'forwards' }).finished;
+  mettiInOrdine(st);
+  timer.classList.remove('su');
+  // pronta per la prossima: si riparte dalla margherita
+  S.top = { fiordilatte: 1, basilico: 1 }; S.base = 'pomodoro';
+  svg.getAnimations().forEach((a) => a.cancel());
+  ridisegnaTutto(true);
+  if (!RIDOTTO) svg.animate([{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 350 });
+  aggiorna();
+  await attendi(500);
+  btn.classList.remove('fatto'); btn.disabled = false; t.textContent = 'Inforna';
+  occupato = false;
+}
+
+/* ---------------------------------------------------------------- l'ordine */
+let toastT;
+function mettiInOrdine(st) {
+  const nome = nomeDi(st), desc = elenco(st), p = prezzo(st);
+  const uguale = ORDINE.find((r) => JSON.stringify(r.st) === JSON.stringify(st));
+  if (uguale) uguale.q++;
+  else ORDINE.push({ st, nome, desc, prezzo: p, q: 1 });
+  contaCarrello(true);
+  $('[data-toast-t]').textContent = `${nome} nell’ordine`;
+  const toast = $('[data-toast]'); toast.classList.add('su');
+  clearTimeout(toastT); toastT = setTimeout(() => toast.classList.remove('su'), 3200);
+}
+function contaCarrello(colpo) {
+  const n = ORDINE.reduce((a, r) => a + r.q, 0), el = $('[data-conta]');
+  el.textContent = n; el.hidden = !n;
+  if (colpo) { const c = $('.carrello'); c.classList.add('colpo'); setTimeout(() => c.classList.remove('colpo'), 260); }
+}
+const totale = () => ORDINE.reduce((a, r) => a + r.prezzo * r.q, 0);
+
+function prossimiGiorni() {
+  const out = [], ora = new Date();
+  for (let i = 0; out.length < 6 && i < 14; i++) {
+    const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i);
+    if (!GIORNI_APERTI.includes(d.getDay())) continue;
+    if (i === 0 && slotLiberi(d).length === 0) continue;
+    out.push(d);
+  }
+  return out;
+}
+function slotLiberi(d) {
+  const orari = DATI.modo === 'ritiro' ? ORARI_RITIRO : ORARI_TAVOLO, ora = new Date();
+  return orari.filter((h) => {
+    const [hh, mm] = h.split(':').map(Number), t = new Date(d); t.setHours(hh, mm, 0, 0);
+    return t - ora >= ANTICIPO_MIN * 60000;
+  });
+}
+function etichettaGiorno(d) {
+  const oggi = new Date(); oggi.setHours(0, 0, 0, 0);
+  const diff = Math.round((d - oggi) / 864e5);
+  return diff === 0 ? 'Oggi' : diff === 1 ? 'Domani' : `${d.getDate()} ${MESI[d.getMonth()].slice(0, 3)}`;
+}
+function disegnaOrdine() {
+  const ul = $('[data-righe]');
+  ul.innerHTML = ORDINE.map((r, i) => `<li class="riga">${pizzaFerma(r.st)}
+    <div class="info"><b>${esc(r.nome)}</b><span>${esc(r.desc)}${r.st.impasto !== 'classica' ? ' · impasto ' + IMPASTI.find((x) => x.id === r.st.impasto).nome.toLowerCase() : ''}</span><div class="p num">${euro(r.prezzo * r.q)}</div></div>
+    <div class="qta"><button type="button" data-meno="${i}" aria-label="Una in meno">−</button><output class="num">${r.q}</output><button type="button" data-piu="${i}" aria-label="Una in più">+</button></div></li>`).join('');
+  $('[data-vuoto]').hidden = ORDINE.length > 0;
+  $('[data-dettagli]').hidden = ORDINE.length === 0;
+  $('[data-totale]').textContent = euro(totale());
+
+  $$('[data-modo]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.modo === DATI.modo));
+  $('[data-nota-modo]').textContent = DATI.modo === 'ritiro'
+    ? 'Passi a prenderla in Via San Savino 50, Fusignano: la trovi calda all’orario scelto.'
+    : 'Prenoti il tavolo e trovi le pizze già ordinate: escono dal forno quando arrivi.';
+  $('[data-et-ora]').textContent = DATI.modo === 'ritiro' ? 'Orario di ritiro' : 'Orario';
+  $('[data-sez-persone]').hidden = DATI.modo !== 'tavolo';
+
+  const giorni = prossimiGiorni();
+  if (!DATI.giorno || !giorni.some((d) => d.getTime() === DATI.giorno.getTime())) DATI.giorno = giorni[0] || null;
+  $('[data-giorni]').innerHTML = giorni.map((d) =>
+    `<button type="button" class="chip" data-giorno="${d.getTime()}" aria-pressed="${DATI.giorno && d.getTime() === DATI.giorno.getTime()}"><small>${GIORNI_BREVI[d.getDay()]}</small>${etichettaGiorno(d)}</button>`).join('');
+  const liberi = DATI.giorno ? slotLiberi(DATI.giorno) : [];
+  const orari = DATI.modo === 'ritiro' ? ORARI_RITIRO : ORARI_TAVOLO;
+  if (DATI.ora && !liberi.includes(DATI.ora)) DATI.ora = null;
+  $('[data-ore]').innerHTML = orari.map((h) =>
+    `<button type="button" class="chip num" data-ora="${h}" aria-pressed="${h === DATI.ora}" ${liberi.includes(h) ? '' : 'disabled'}>${h}</button>`).join('');
+  $('[data-persone]').innerHTML = PERSONE.map((p) =>
+    `<button type="button" class="chip num" data-pers="${p}" aria-pressed="${p === DATI.persone}" style="min-width:48px">${p}</button>`).join('');
+  $('[data-conferma]').disabled = ORDINE.length === 0;
+  $('[data-manca]').hidden = true;
+}
+function apriFoglio() {
+  mostraPasso('ordine');
+  disegnaOrdine();
+  $('[data-velo]').classList.add('su'); $('[data-foglio]').classList.add('su');
+  $('[data-toast]').classList.remove('su');
+  history.pushState({ foglio: 1 }, '');
+}
+function chiudiFoglio(daStoria) {
+  $('[data-velo]').classList.remove('su'); $('[data-foglio]').classList.remove('su');
+  if (!daStoria && history.state && history.state.foglio) history.back();
+}
+function mostraPasso(p) {
+  $$('[data-passo]').forEach((el) => { el.hidden = el.dataset.passo !== p; });
+  $$('[data-piede]').forEach((el) => { el.hidden = el.dataset.piede !== p; });
+  $('[data-titolo-foglio]').textContent = p === 'fatto' ? 'Quasi fatto' : 'Il tuo ordine';
+  $('[data-scorri]').scrollTop = 0;
+}
+function messaggio(nome, note, numero) {
+  const g = DATI.giorno, quando = `${GIORNI[g.getDay()]} ${g.getDate()} ${MESI[g.getMonth()]}`;
+  const righe = ORDINE.map((r) => {
+    const imp = r.st.impasto !== 'classica' ? ` (impasto ${IMPASTI.find((x) => x.id === r.st.impasto).nome.toLowerCase()})` : '';
+    const det = riconosci(r.st) ? '' : `: ${r.desc}`;
+    return `• ${r.q}× ${r.nome}${imp}${det} — ${euro(r.prezzo * r.q)}`;
+  }).join('\n');
+  let t = DATI.modo === 'ritiro'
+    ? `Ciao Spicchio d'Oro! Vorrei ordinare da asporto per ${quando}, ritiro alle ${DATI.ora}:\n`
+    : `Ciao Spicchio d'Oro! Vorrei prenotare un tavolo per ${DATI.persone} ${DATI.persone === '1' ? 'persona' : 'persone'}, ${quando} alle ${DATI.ora}, con le pizze già ordinate:\n`;
+  t += `${righe}\nTotale ${euro(totale())}.\nNome: ${nome} · ordine n. ${numero}.`;
+  if (note) t += `\nNote: ${note}`;
+  return t + '\nGrazie!';
+}
+function conferma() {
+  const nomeEl = $('[data-nome-cliente]'), nome = nomeEl.value.trim(), note = $('[data-note]').value.trim();
+  const manca = [];
+  if (!DATI.giorno) manca.push('il giorno');
+  if (!DATI.ora) manca.push('l’orario');
+  if (!nome) manca.push('il tuo nome');
+  nomeEl.classList.toggle('errore', !nome);
+  if (manca.length) {
+    const m = $('[data-manca]'); m.textContent = 'Manca ' + manca.join(', ').replace(/, ([^,]*)$/, ' e $1') + '.'; m.hidden = false;
+    if (!nome && DATI.ora) nomeEl.focus();
+    return;
+  }
+  const numero = String(100 + (hash(nome + Date.now()) % 900));
+  $('[data-numero]').textContent = numero;
+  const prima = ORDINE[0];
+  $('[data-scatola]').innerHTML = pizzaFerma(prima.st);
+  const g = DATI.giorno;
+  const quando = `${etichettaGiorno(g) === 'Oggi' || etichettaGiorno(g) === 'Domani' ? etichettaGiorno(g) : GIORNI[g.getDay()] + ' ' + g.getDate() + ' ' + MESI[g.getMonth()]} alle ${DATI.ora}`;
+  $('[data-fatto-titolo]').textContent = DATI.modo === 'ritiro' ? `Ritiro ${quando.charAt(0).toLowerCase() + quando.slice(1)}` : `Tavolo ${quando.charAt(0).toLowerCase() + quando.slice(1)}`;
+  $('[data-fatto-testo]').textContent = 'Manca un tocco: invia l’ordine su WhatsApp. Il locale ti conferma lì, ed è da quel momento che vale.';
+  $('[data-scontrino]').innerHTML = ORDINE.map((r) => `<div><span>${r.q}× ${esc(r.nome)}</span><span>${euro(r.prezzo * r.q)}</span></div>`).join('')
+    + `<hr><div class="tot"><span>Totale</span><span>${euro(totale())}</span></div>`
+    + `<div><span>${DATI.modo === 'ritiro' ? 'Ritiro' : 'Tavolo per ' + DATI.persone}</span><span>${esc(nome)}</span></div>`;
+  $('[data-wa]').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(messaggio(nome, note, numero))}`;
+  const scena = $('[data-scena]'); scena.classList.remove('chiusa');
+  mostraPasso('fatto');
+  requestAnimationFrame(() => requestAnimationFrame(() => scena.classList.add('chiusa')));
+}
+
+/* ---------------------------------------------------------------- eventi */
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.ing) tocca(d.ing);
+  else if (d.base) scegliBase(d.base);
+  else if (d.classica) caricaClassica(+d.classica);
+  else if (d.impastoId) scegliImpasto(d.impastoId);
+  else if (d.scheda) { scheda = d.scheda; disegnaSchede(); disegnaFila(); }
+  else if ('inforna' in d) inforna();
+  else if ('svuota' in d) { if (!occupato) { S.top = {}; S.base = 'pomodoro'; ridisegnaTutto(true); aggiorna(); } }
+  else if ('apriOrdine' in d) apriFoglio();
+  else if ('chiudi' in d) chiudiFoglio();
+  else if (d.meno) { const r = ORDINE[+d.meno]; if (--r.q <= 0) ORDINE.splice(+d.meno, 1); contaCarrello(); disegnaOrdine(); }
+  else if (d.piu) { ORDINE[+d.piu].q++; contaCarrello(); disegnaOrdine(); }
+  else if (d.modo) { DATI.modo = d.modo; disegnaOrdine(); }
+  else if (d.giorno) { DATI.giorno = new Date(+d.giorno); disegnaOrdine(); }
+  else if (d.ora) { DATI.ora = d.ora; $$('[data-ora]').forEach((b) => b.setAttribute('aria-pressed', b === t)); $('[data-manca]').hidden = true; }
+  else if (d.pers) { DATI.persone = d.pers; $$('[data-pers]').forEach((b) => b.setAttribute('aria-pressed', b === t)); }
+  else if ('conferma' in d) conferma();
+  else if ('modifica' in d) { mostraPasso('ordine'); disegnaOrdine(); }
+});
+$('[data-velo]').addEventListener('click', () => chiudiFoglio());
+$('[data-nome-cliente]').addEventListener('input', (e) => e.target.classList.remove('errore'));
+addEventListener('popstate', () => { if ($('[data-foglio]').classList.contains('su')) chiudiFoglio(true); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') chiudiFoglio(); });
+// trascina giù il foglio per chiuderlo
+(() => {
+  const f = $('[data-foglio]'); let y0 = null, dy = 0;
+  f.addEventListener('touchstart', (e) => { if ($('[data-scorri]').scrollTop > 0 && !e.target.closest('.capo, .maniglia')) return; y0 = e.touches[0].clientY; dy = 0; }, { passive: true });
+  f.addEventListener('touchmove', (e) => { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); f.style.transition = 'none'; f.style.transform = `translateY(${dy}px)`; }, { passive: true });
+  f.addEventListener('touchend', () => { if (y0 === null) return; f.style.transition = ''; f.style.transform = ''; if (dy > 110) chiudiFoglio(); y0 = null; });
+})();
+
+/* le braci */
+$('.braci').innerHTML = Array.from({ length: 14 }, (_, i) => `<i style="left:${18 + (i * 37) % 64}%;--dx:${((i * 53) % 60) - 30}px;animation-delay:${(i * .11).toFixed(2)}s"></i>`).join('');
+
+/* avvio */
+disegnaImpasti(); disegnaSchede(); disegnaFila();
+ridisegnaTutto(true);
+</script>
+</body>
+</html>
