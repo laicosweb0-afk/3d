@@ -102,7 +102,7 @@
   // pillola in basso resta su tutte le pagine per tornare alla novità.
   const pop = $('[data-promo]'), fab = $('[data-promo-fab]');
   if (pop && fab) {
-    const VISTO = 'bm.promo.nuovi';
+    const VISTO = 'bm.promo.tavoli-consolle';
     let visto = false;
     try { visto = sessionStorage.getItem(VISTO) === '1'; } catch { /* niente */ }
     const mostraFab = () => fab.classList.add('is-on');

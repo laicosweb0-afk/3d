@@ -905,11 +905,12 @@ details.acc .acc-body { padding: 0 0 1.25rem; font-size: var(--t-small); color: 
 .promo-pop__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; padding: .25rem 1.25rem; }
 .promo-pop__list a { display: flex; flex-direction: column; gap: .45rem; font-size: .8125rem; font-weight: 500; line-height: 1.25; text-align: center; color: #F5F2EC; }
 .promo-pop__thumb { display: block; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #F3EFE8; }
-.promo-pop__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.promo-pop__thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease); }
 .promo-pop__list a:hover img { transform: scale(1.05); }
 .promo-pop__extra { display: block; margin-top: 1.1rem; font-size: .875rem; color: #D9BC85; }
 .promo-pop__extra:hover { text-decoration: underline; text-underline-offset: .2em; }
-@media (max-width: 480px) { .promo-pop__list { grid-template-columns: repeat(2, 1fr); gap: .75rem; } }
+@media (max-width: 480px) { .promo-pop__list { grid-template-columns: repeat(3, 1fr); gap: .6rem .5rem; } .promo-pop__list a { font-size: .75rem; } }
+.promo-pop__thumb { aspect-ratio: 4 / 3; }
 
 @media (max-width: 760px) {
   /* su iPhone il salotto segue subito le pillole, senza vuoto */

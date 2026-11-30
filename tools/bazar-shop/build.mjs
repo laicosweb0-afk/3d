@@ -75,10 +75,10 @@ function promo(root) {
     <button class="promo-pop__x" type="button" data-promo-chiudi aria-label="Chiudi">×</button>
     <div class="promo-pop__copy">
       <p class="promo-pop__eyebrow">Nuovi arrivi</p>
-      <h2 class="promo-pop__title" id="promo-titolo">È arrivata la nuova merce.</h2>
-      <p class="promo-pop__sub">Nuovi salotti, tavoli da pranzo e consolle: scoprili online o vieni a vederli a Lugo.</p>
+      <h2 class="promo-pop__title" id="promo-titolo">Tavoli e consolle nuovi.</h2>
+      <p class="promo-pop__sub">Sei tavoli da pranzo e sei consolle in marmo, oro e acciaio. Scoprili online o vieni a vederli a Lugo.</p>
     </div>
-    <ul class="promo-pop__list">${['salotto-crema', 'tavolo-greca-oro', 'consolle-ventaglio-oro', 'tavolo-colonne-nero-oro'].map((k) => { const x = SET.find((y) => y.slug === k); const f = prodImg(x.copertina || x.foto[0]); return `<li><a href="${root}salotti/${k}/"><span class="promo-pop__thumb"><img src="${root}img/${f.file}.webp" alt="" decoding="async"></span>${esc(x.nome)}</a></li>`; }).join('')}</ul>
+    <ul class="promo-pop__list">${SET.filter((x) => x.stato === 'disponibile' && /^(tavolo|consolle)-/.test(x.slug)).map((x) => x.slug).map((k) => { const x = SET.find((y) => y.slug === k); return `<li><a href="${root}salotti/${k}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${k}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}</a></li>`; }).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
       <div class="pills"><a class="pill" href="${root}#salotti" data-promo-chiudi-link>Scopri i nuovi arrivi</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
     </div>
