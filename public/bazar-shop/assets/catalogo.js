@@ -5,12 +5,14 @@ window.BM = {
     "email": "bazarmarrakech.snc@hotmail.com",
     "telefoni": [
       {
-        "nome": "Fatima Zahra",
-        "numero": "328 785 3098"
+        "nome": "Salah",
+        "numero": "389 012 7054",
+        "chiama": "Chiama Salah"
       },
       {
-        "nome": "Salah",
-        "numero": "389 012 7054"
+        "nome": "Secondo numero",
+        "numero": "328 785 3098",
+        "chiama": "Secondo numero"
       }
     ],
     "indirizzo": "Via Fratelli Zucchini 5, 48022 Lugo (RA)"

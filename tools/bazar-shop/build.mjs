@@ -699,7 +699,7 @@ page('contatti/', layout({
     <h2 class="cblock__title" id="c-scrivi">Scrivici o chiamaci</h2>
     <div class="cgrid2">
       ${WHATSAPP ? ccard(waLink(WHATSAPP_MESSAGGIO), IC.wa, 'WhatsApp', `Scrivi a ${SALAH.nome}`, ' ccard--wa', true) : ''}
-      ${NEGOZIO.telefoni.map((t) => ccard(tel(t.numero), IC.tel, `Chiama ${t.nome}`, t.numero)).join('\n      ')}
+      ${NEGOZIO.telefoni.map((t) => ccard(tel(t.numero), IC.tel, t.chiama || `Chiama ${t.nome}`, t.numero)).join('\n      ')}
       ${ccard(`mailto:${NEGOZIO.email}`, IC.mail, 'Email', NEGOZIO.email)}
     </div>
   </section>

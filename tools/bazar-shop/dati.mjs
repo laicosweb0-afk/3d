@@ -22,8 +22,8 @@ export const NEGOZIO = {
   /** Dal biglietto da visita. I numeri del cartello sulla porta
    *  (347 570 5464, 327 652 6025) non sono inseriti: da confermare. */
   telefoni: [
-    { nome: 'Fatima Zahra', numero: '328 785 3098' },
-    { nome: 'Salah', numero: '389 012 7054' },
+    { nome: 'Salah', numero: '389 012 7054', chiama: 'Chiama Salah' },
+    { nome: 'Secondo numero', numero: '328 785 3098', chiama: 'Secondo numero' },
   ],
   email: 'bazarmarrakech.snc@hotmail.com',
   instagram: 'bazar.marrakech9',
