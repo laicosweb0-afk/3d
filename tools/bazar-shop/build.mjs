@@ -262,7 +262,7 @@ const CATEGORIE = [
   ['profumi', 'profumi/', 'Profumi', 'Fragranze orientali'],
 ];
 function catGrid(root) {
-  return `<div class="cgrid">${CATEGORIE.map(([k, h, n, d], i) => `<a class="ctile${i === 0 ? ' ctile--main' : ''}" href="${root}${h}"><span class="ctile__img"><img src="${root}img/cat/${k}.webp" width="600" height="400" alt="" loading="lazy" decoding="async"></span><span class="ctile__txt"><span class="ctile__name">${n}</span><span class="ctile__desc">${d}</span></span></a>`).join('')}</div>`;
+  return `<div class="cgrid">${CATEGORIE.map(([k, h, n, d], i) => `<a class="ctile${i === 0 ? ' ctile--main' : ''}" href="${root}${h}"><span class="ctile__img"><img src="${root}img/cat/${k}.webp" width="900" height="600" alt="" loading="lazy" decoding="async"></span><span class="ctile__txt"><span class="ctile__name">${n}</span><span class="ctile__desc">${d}</span></span></a>`).join('')}</div>`;
 }
 const categoriaDi = (s) => (s.tipo === 'pranzo' ? ['collezioni/sale-da-pranzo/', 'Sale da pranzo'] : s.tipo === 'complemento' ? ['collezioni/complementi/', 'Complementi'] : ['collezioni/', 'Salotti']);
 

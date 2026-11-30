@@ -1049,8 +1049,8 @@ details.acc .acc-body { padding: 0 0 1.25rem; font-size: var(--t-small); color: 
 .cgrid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
 .ctile { display: flex; flex-direction: column; border-radius: 18px; background: #F3EFE8; color: var(--text); overflow: hidden; transition: background-color .3s; }
 .ctile:hover { background: #EDE7DC; }
-.ctile__img { display: block; aspect-ratio: 3 / 2; padding: 10% 10% 0; }
-.ctile__img img { width: 100%; height: 100%; object-fit: contain; transition: transform .5s var(--ease); }
+.ctile__img { display: block; aspect-ratio: 3 / 2; overflow: hidden; }
+.ctile__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .ctile:hover .ctile__img img { transform: scale(1.04); }
 .ctile__txt { display: flex; flex-direction: column; gap: .15rem; padding: .9rem 1.1rem 1.1rem; }
 .ctile__name { font-size: 1.0625rem; font-weight: 600; letter-spacing: -.015em; }
@@ -1058,7 +1058,7 @@ details.acc .acc-body { padding: 0 0 1.25rem; font-size: var(--t-small); color: 
 @media (max-width: 900px) {
   .cgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
   .ctile--main { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-  .ctile--main .ctile__img { flex: 1.3; padding: 5% 0 5% 5%; }
+  .ctile--main .ctile__img { flex: 1.3; align-self: stretch; aspect-ratio: auto; min-height: 9rem; }
   .ctile--main .ctile__txt { flex: 1; }
   .ctile--main .ctile__name { font-size: 1.25rem; }
   .ctile__txt { padding: .75rem .9rem .9rem; }
