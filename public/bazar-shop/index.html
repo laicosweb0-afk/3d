@@ -50,20 +50,14 @@
 <main id="main">
 
 <script>(function(){var h=location.hash,m=h.match(/^#\/(p|negozio|borsa|showroom)(?:\/([\w-]+))?/);if(!m)return;var t={borsa:'borsa/',showroom:'showroom/',negozio:'collezioni/'}[m[1]];if(m[1]==='p')t=/^salotto-(tortora|beige)$/.test(m[2])?'salotti/'+m[2]+'/':'collezioni/';location.replace(t)})()</script>
-<!-- HERO, alla maniera di Apple: il marchio, un titolo, due pillole e il
-     salotto nuovo in scena sul nero caldo, con una luce calda dall'alto. -->
-<section class="hero-logo" data-hero aria-labelledby="hero-titolo">
-  <img class="hero-logo__mark" src="img/logo.webp" width="884" height="258" alt="Bazar Marrakech" fetchpriority="high">
-  <p class="hero-logo__eyebrow">Nuovi arrivi · Disponibili ora</p>
-  <h1 class="hero-logo__title" id="hero-titolo">Il tuo salotto ti aspetta.</h1>
-  <p class="hero-logo__sub">Salotti, sale da pranzo e complementi in velluto e oro. Showroom a Lugo, consegne in tutta Italia.</p>
-  <div class="pills hero-logo__pills"><a class="pill" href="#salotti">Vedi i disponibili</a><a class="pill pill--line" href="showroom/">Vieni in showroom</a></div>
-  <div class="hero-logo__stage" data-hero-slides>
-    <a class="hero-slide is-on" href="salotti/salotto-crema/" aria-label="Scopri il Salotto Crema"><img src="img/studio/salotto-crema-camino-png.webp" alt="Salotto Crema" fetchpriority="high" decoding="async"><span class="hero-slide__name">Salotto Crema</span></a>
-    <a class="hero-slide" href="salotti/salotto-grigio/" aria-label="Scopri il Salotto Grigio"><img src="img/studio/salotto-grigio-png.webp" alt="Salotto Grigio" loading="lazy" decoding="async"><span class="hero-slide__name">Salotto Grigio</span></a>
-    <a class="hero-slide" href="salotti/salotto-antracite/" aria-label="Scopri il Salotto Antracite"><img src="img/studio/salotto-antracite-png.webp" alt="Salotto Antracite" loading="lazy" decoding="async"><span class="hero-slide__name">Salotto Antracite</span></a>
-    <a class="hero-slide" href="salotti/salotto-grafite/" aria-label="Scopri il Salotto Grafite"><img src="img/studio/salotto-grafite-png.webp" alt="Salotto Grafite" loading="lazy" decoding="async"><span class="hero-slide__name">Salotto Grafite</span></a>
-    <a class="hero-slide" href="salotti/salotto-sabbia/" aria-label="Scopri il Salotto Sabbia"><img src="img/studio/salotto-sabbia-png.webp" alt="Salotto Sabbia" loading="lazy" decoding="async"><span class="hero-slide__name">Salotto Sabbia</span></a>
+<!-- HERO: la grafica del negozio così com'è (solo ingrandita), con i due
+     pulsanti disegnati resi cliccabili sopra l'immagine. -->
+<section class="hero-poster" data-hero aria-labelledby="hero-titolo">
+  <div class="hero-poster__frame">
+    <img class="hero-poster__img" src="img/hero-poster-1200.webp" srcset="img/hero-poster-1200.webp 1200w, img/hero-poster.webp 1882w" sizes="(min-width: 700px) 600px, 100vw" width="1882" height="3124" alt="" fetchpriority="high" decoding="async">
+    <h1 class="sr-only" id="hero-titolo">Bazar Marrakech — L’eleganza che arreda casa. Salotti, sale da pranzo e complementi: acquista online o vieni nello showroom di Lugo. Consegna in tutta Italia.</h1>
+    <a class="hero-poster__hit hero-poster__hit--shop" href="#salotti" aria-label="Acquista online"></a>
+    <a class="hero-poster__hit hero-poster__hit--showroom" href="showroom/" aria-label="Visita lo showroom"></a>
   </div>
 </section>
 

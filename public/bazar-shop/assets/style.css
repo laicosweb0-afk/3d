@@ -1085,3 +1085,14 @@ a.ccard:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--l
 .ccard--fb .ccard__ic { background: #1877F2; }
 .ccard--static { align-items: flex-start; }
 @media (max-width: 720px) { .cgrid2 { grid-template-columns: 1fr; } .cblock { margin-top: var(--s-4); } }
+
+/* ---- HERO a poster: la grafica del negozio, pulsanti cliccabili sopra ---- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero-poster { background: #141109; padding-top: calc(var(--header) + env(safe-area-inset-top)); display: flex; justify-content: center; }
+.hero-poster__frame { position: relative; width: min(100%, 600px); }
+.hero-poster__img { display: block; width: 100%; height: auto; }
+.hero-poster__hit { position: absolute; top: 46.6%; height: 6%; border-radius: 999px; }
+.hero-poster__hit--shop { left: 8.4%; width: 39.8%; }
+.hero-poster__hit--showroom { left: 50.4%; width: 41.4%; }
+.hero-poster__hit:focus-visible { outline: 2px solid #D9BC85; outline-offset: 3px; }
+@media (min-width: 700px) { .hero-poster__frame { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } }
