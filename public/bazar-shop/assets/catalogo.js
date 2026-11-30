@@ -232,6 +232,198 @@ window.BM = {
       "configurazioni": []
     },
     {
+      "slug": "tavolo-raggi-nero-oro",
+      "nome": "Tavolo Raggi Nero e Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-raggi-nero-oro",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Raggi: piano effetto marmo nero e basi a lame color oro"
+      },
+      "composizione": [
+        "Tavolo rettangolare con angoli arrotondati"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-raggi-bianco-argento",
+      "nome": "Tavolo Raggi Bianco e Argento",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-raggi-bianco-argento",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Raggi: piano effetto marmo bianco e basi a lame in acciaio lucido"
+      },
+      "composizione": [
+        "Tavolo rettangolare con angoli arrotondati"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-greca-oro",
+      "nome": "Tavolo Greca Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-greca-oro",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Greca: piano ovale avorio con greca, fascia e basi intrecciate color oro"
+      },
+      "composizione": [
+        "Tavolo ovale"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-greca-argento",
+      "nome": "Tavolo Greca Argento",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-greca-argento",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Greca: piano ovale avorio con greca, fascia e basi intrecciate in acciaio"
+      },
+      "composizione": [
+        "Tavolo ovale"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-colonne-nero-oro",
+      "nome": "Tavolo Colonne Nero e Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-colonne-nero-oro",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Colonne: piano effetto marmo nero e due colonne a canne color oro"
+      },
+      "composizione": [
+        "Tavolo rettangolare"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-colonne-bianco-argento",
+      "nome": "Tavolo Colonne Bianco e Argento",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-colonne-bianco-argento",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Colonne: piano effetto marmo bianco e due colonne a canne in acciaio"
+      },
+      "composizione": [
+        "Tavolo rettangolare"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "consolle-clessidra-nero-oro",
+      "nome": "Consolle Clessidra Nero e Oro",
+      "collezione": "Complementi d’arredo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/consolle-clessidra-nero-oro",
+        "w": 905,
+        "h": 1600,
+        "alt": "Consolle Clessidra: piano effetto marmo nero e base a clessidra color oro"
+      },
+      "composizione": [
+        "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "consolle-onda-crema",
+      "nome": "Consolle Onda",
+      "collezione": "Complementi d’arredo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/consolle-onda-crema",
+        "w": 905,
+        "h": 1600,
+        "alt": "Consolle Onda: piano crema e base a onda in acciaio lucido"
+      },
+      "composizione": [
+        "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "consolle-ovale-martellata",
+      "nome": "Consolle Ovale Martellata",
+      "collezione": "Complementi d’arredo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/consolle-ovale-martellata",
+        "w": 905,
+        "h": 1600,
+        "alt": "Consolle Ovale: piano effetto marmo bianco e base ovale con inserti martellati"
+      },
+      "composizione": [
+        "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "consolle-ventaglio-argento",
+      "nome": "Consolle Ventaglio Argento",
+      "collezione": "Complementi d’arredo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/consolle-ventaglio-argento",
+        "w": 905,
+        "h": 1600,
+        "alt": "Consolle Ventaglio: piano crema e base a ventaglio in acciaio lucido"
+      },
+      "composizione": [
+        "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "consolle-ventaglio-oro",
+      "nome": "Consolle Ventaglio Oro",
+      "collezione": "Complementi d’arredo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/consolle-ventaglio-oro",
+        "w": 905,
+        "h": 1600,
+        "alt": "Consolle Ventaglio: piano bianco e base a ventaglio color oro"
+      },
+      "composizione": [
+        "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "consolle-sfere",
+      "nome": "Consolle Sfere",
+      "collezione": "Complementi d’arredo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/consolle-sfere",
+        "w": 905,
+        "h": 1600,
+        "alt": "Consolle Sfere: piano crema e base in acciaio con tre sfere"
+      },
+      "composizione": [
+        "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
       "slug": "salotto-tortora",
       "nome": "Salotto Tortora",
       "collezione": "Capitonné",

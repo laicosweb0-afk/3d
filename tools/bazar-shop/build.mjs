@@ -257,7 +257,7 @@ const waArticolo = (nome, pagina) => waLink(`Ciao Salah! Vorrei informazioni e u
 const CATEGORIE = [
   ['salotti', 'collezioni/', 'Salotti', 'Divani, poltrone e composizioni'],
   ['sale-da-pranzo', 'collezioni/sale-da-pranzo/', 'Sale da pranzo', 'Tavoli e sedie'],
-  ['complementi', 'collezioni/complementi/', 'Complementi', 'Mobili TV, tavolini, poltrone'],
+  ['complementi', 'collezioni/complementi/', 'Complementi', 'Consolle, mobili TV, tavolini, poltrone'],
   ['decorazioni', 'decorazioni/', 'Decorazioni', 'Sculture, vasi, lampade'],
   ['profumi', 'profumi/', 'Profumi', 'Fragranze orientali'],
 ];
@@ -424,7 +424,7 @@ for (const c of COLLEZIONI) {
     root: '../../', path: `collezioni/${c.stile}/`, nav: 'collezioni',
     title: c.pranzo ? 'Sale da pranzo — Tavoli e sedie | Bazar Marrakech' : c.complemento ? 'Complementi d’arredo | Bazar Marrakech' : `Collezione ${c.nome} — Salotti | Bazar Marrakech`,
     h1: c.pranzo ? 'Sale da pranzo' : c.complemento ? 'Complementi' : `Collezione ${c.nome}`,
-    lead: c.pranzo ? 'Tavoli effetto marmo e sedie in velluto, con i dettagli color oro.' : c.complemento ? 'Mobili TV, tavolini e poltrone che completano il salotto.' : `I salotti della collezione ${c.nome}.`,
+    lead: c.pranzo ? 'Tavoli effetto marmo e sedie in velluto, con i dettagli color oro e acciaio.' : c.complemento ? 'Consolle, mobili TV, tavolini e poltrone che completano la casa.' : `I salotti della collezione ${c.nome}.`,
     lista: SET.filter((s) => s.stile === c.stile), cat: c.stile, extra: c.complemento ? ARTICOLI.complementi : [],
     crumbs: c.pranzo || c.complemento ? `<li><a href="../../">Home</a></li><li aria-current="page">${c.pranzo ? 'Sale da pranzo' : 'Complementi'}</li>` : `<li><a href="../../">Home</a></li><li><a href="../">Salotti</a></li><li aria-current="page">${c.nome}</li>`,
   }));
