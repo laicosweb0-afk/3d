@@ -62,7 +62,7 @@ const jsonLdNegozio = (root) => ({
   telephone: '+39 ' + NEGOZIO.telefoni[0].numero,
   address: { '@type': 'PostalAddress', streetAddress: NEGOZIO.via, postalCode: NEGOZIO.cap, addressLocality: NEGOZIO.citta, addressRegion: NEGOZIO.provincia, addressCountry: 'IT' },
   openingHoursSpecification: ORARI.flatMap((o) => o.fasce.map(([a, b]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: o.giorni.map((g) => giorniSchema[g]), opens: a, closes: b }))),
-  sameAs: ['https://instagram.com/' + NEGOZIO.instagram],
+  sameAs: ['https://instagram.com/' + NEGOZIO.instagram, NEGOZIO.tiktok, NEGOZIO.facebook].filter(Boolean),
 });
 
 /* ---- layout ----------------------------------------------------------- */
@@ -327,6 +327,15 @@ const ARTICOLI = {
 const pages = [];
 const page = (path, html) => pages.push({ path, html });
 
+const IC = {
+  wa: ICON_WA,
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 5.7 5.7l1.4-2.2 4 1.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M13.5 3.5c.4 2.6 2.2 4.4 5 4.7"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 20.5v-7h2.6l.4-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.7a19 19 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2H8.5v3h2.4v7"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+};
 const handle = (url) => '@' + url.replace(/\/+$/, '').split('/').pop().replace(/^@/, '');
 // SCHEDA «VIENI A TROVARCI»: stile Mappe di Apple, si apre dalla hero
 const MAPPA_Q = encodeURIComponent(`${NEGOZIO.via}, ${NEGOZIO.cap} ${NEGOZIO.citta} ${NEGOZIO.provincia}`);
@@ -364,8 +373,8 @@ function mappaSheet() {
       ${SEC ? riga(tel(SEC.numero), ICO.tel, SEC.chiama || SEC.nome, SEC.numero) : ''}
       ${riga(`mailto:${NEGOZIO.email}`, ICO.mail, 'Email', NEGOZIO.email)}
       ${riga(`https://instagram.com/${NEGOZIO.instagram}`, ICO.ig, 'Instagram', '@' + NEGOZIO.instagram, true)}
-      ${NEGOZIO.tiktok ? riga(NEGOZIO.tiktok, '<b class="ms-tt">♪</b>', 'TikTok', handle(NEGOZIO.tiktok), true) : ''}
-      ${NEGOZIO.facebook ? riga(NEGOZIO.facebook, '<b class="ms-fb">f</b>', 'Facebook', 'Bazar Marrakech', true) : ''}
+      ${NEGOZIO.tiktok ? riga(NEGOZIO.tiktok, IC.tt, 'TikTok', handle(NEGOZIO.tiktok), true) : ''}
+      ${NEGOZIO.facebook ? riga(NEGOZIO.facebook, IC.fb, 'Facebook', 'Bazar Marrakech', true) : ''}
     </div>
     <button class="ms-shop" type="button" data-entra>Guarda i prodotti online</button>
   </div>
@@ -712,15 +721,6 @@ page('showroom/', layout({
 }));
 
 // CONTATTI: tutti i modi per raggiungere il negozio, grandi e da toccare
-const IC = {
-  wa: ICON_WA,
-  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 5.7 5.7l1.4-2.2 4 1.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
-  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
-  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
-  tt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M13.5 3.5c.4 2.6 2.2 4.4 5 4.7"/></svg>',
-  fb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 20.5v-7h2.6l.4-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.7a19 19 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2H8.5v3h2.4v7"/></svg>',
-  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
-};
 const ccard = (href, ic, k, v, cls = '', ext = false) => `<a class="ccard${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ccard__ic">${ic}</span><span class="ccard__txt"><span class="ccard__k">${k}</span><span class="ccard__v">${v}</span></span><span class="ccard__go" aria-hidden="true">›</span></a>`;
 page('contatti/', layout({
   path: 'contatti/', root: '../', nav: 'contatti',

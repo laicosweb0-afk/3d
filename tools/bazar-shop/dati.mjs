@@ -26,9 +26,9 @@ export const NEGOZIO = {
     { nome: 'Secondo numero', numero: '328 785 3098', chiama: 'Secondo numero' },
   ],
   email: 'bazarmarrakech.snc@hotmail.com',
-  instagram: 'bazar.marrakech9',
+  instagram: 'bazar.marrakech.lugo',
   /** Link completi dei profili. Vuoto = la voce non compare. [DA INSERIRE] */
-  tiktok: '',
+  tiktok: 'https://www.tiktok.com/@bazarmarrakech9',
   facebook: '',
   /** P.IVA: da inserire (obbligatoria nel piè di pagina di un sito commerciale). */
   piva: '',
