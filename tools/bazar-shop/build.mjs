@@ -327,6 +327,51 @@ const ARTICOLI = {
 const pages = [];
 const page = (path, html) => pages.push({ path, html });
 
+const handle = (url) => '@' + url.replace(/\/+$/, '').split('/').pop().replace(/^@/, '');
+// SCHEDA «VIENI A TROVARCI»: stile Mappe di Apple, si apre dalla hero
+const MAPPA_Q = encodeURIComponent(`${NEGOZIO.via}, ${NEGOZIO.cap} ${NEGOZIO.citta} ${NEGOZIO.provincia}`);
+const ICO = {
+  frecce: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5z"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
+  ora: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+};
+function mappaSheet() {
+  const riga = (href, ic, k, v, ext) => `<a class="ms-row" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ms-row__ic">${ic}</span><span class="ms-row__t"><span class="ms-row__k">${k}</span><span class="ms-row__v">${v}</span></span><span class="ms-row__go" aria-hidden="true">›</span></a>`;
+  const SEC = NEGOZIO.telefoni.find((t) => t !== SALAH);
+  return `<div class="msheet" data-mappa hidden role="dialog" aria-modal="true" aria-labelledby="ms-titolo">
+  <div class="msheet__map" data-mappa-frame data-src="https://maps.google.com/maps?q=${MAPPA_Q}&z=16&output=embed"></div>
+  <button class="msheet__x" type="button" data-mappa-chiudi aria-label="Chiudi">×</button>
+  <div class="msheet__card">
+    <span class="msheet__grab" aria-hidden="true"></span>
+    <h2 class="msheet__title" id="ms-titolo">Vieni a trovarci</h2>
+    <p class="msheet__sub">Bazar Marrakech · Showroom di arredamento · ${esc(NEGOZIO.citta)}</p>
+    <p class="status msheet__status" data-status hidden></p>
+    <div class="msheet__acts">
+      <a class="ms-act ms-act--main" href="https://maps.apple.com/?daddr=${MAPPA_Q}" data-indicazioni target="_blank" rel="noopener">${ICO.frecce}<span>Indicazioni</span></a>
+      <a class="ms-act" href="${tel(SALAH.numero)}">${ICO.tel}<span>Chiama</span></a>
+      ${WHATSAPP ? `<a class="ms-act" href="${waLink(WHATSAPP_MESSAGGIO)}" target="_blank" rel="noopener">${ICON_WA}<span>WhatsApp</span></a>` : ''}
+    </div>
+    <div class="ms-group">
+      ${riga(`https://www.google.com/maps/search/?api=1&query=${MAPPA_Q}`, ICO.pin, 'Indirizzo', esc(indirizzo), true)}
+      <div class="ms-row ms-row--static"><span class="ms-row__ic">${ICO.ora}</span><span class="ms-row__t"><span class="ms-row__k">Orari</span>${ORARI.map((o) => `<span class="ms-row__v"><b>${o.etichetta}</b> · ${fasce(o)}</span>`).join('')}</span></div>
+    </div>
+    <h3 class="ms-label">Contatti</h3>
+    <div class="ms-group">
+      ${riga(tel(SALAH.numero), ICO.tel, SALAH.chiama || 'Chiama Salah', SALAH.numero)}
+      ${SEC ? riga(tel(SEC.numero), ICO.tel, SEC.chiama || SEC.nome, SEC.numero) : ''}
+      ${riga(`mailto:${NEGOZIO.email}`, ICO.mail, 'Email', NEGOZIO.email)}
+      ${riga(`https://instagram.com/${NEGOZIO.instagram}`, ICO.ig, 'Instagram', '@' + NEGOZIO.instagram, true)}
+      ${NEGOZIO.tiktok ? riga(NEGOZIO.tiktok, '<b class="ms-tt">♪</b>', 'TikTok', handle(NEGOZIO.tiktok), true) : ''}
+      ${NEGOZIO.facebook ? riga(NEGOZIO.facebook, '<b class="ms-fb">f</b>', 'Facebook', 'Bazar Marrakech', true) : ''}
+    </div>
+    <button class="ms-shop" type="button" data-entra>Guarda i prodotti online</button>
+  </div>
+</div>`;
+}
+
 // HOME
 {
   const root = '';
@@ -341,14 +386,16 @@ const page = (path, html) => pages.push({ path, html });
 <script>(function(){var h=location.hash,m=h.match(/^#\\/(p|negozio|borsa|showroom)(?:\\/([\\w-]+))?/);if(!m)return;var t={borsa:'borsa/',showroom:'showroom/',negozio:'collezioni/'}[m[1]];if(m[1]==='p')t=/^salotto-(tortora|beige)$/.test(m[2])?'salotti/'+m[2]+'/':'collezioni/';location.replace(t)})()</script>
 <!-- HERO: la grafica del negozio così com'è (solo ingrandita), con i due
      pulsanti disegnati resi cliccabili sopra l'immagine. -->
+<script>(function(){try{if(!location.hash&&sessionStorage.getItem('bm.entrato')!=='1')document.documentElement.classList.add('intro')}catch(e){}})()</script>
 <section class="hero-poster" data-hero aria-labelledby="hero-titolo">
   <div class="hero-poster__frame">
     <img class="hero-poster__img" src="img/hero-poster-1200.webp" srcset="img/hero-poster-1200.webp 1200w, img/hero-poster.webp 1882w" sizes="(min-width: 700px) 600px, 100vw" width="1882" height="3124" alt="" fetchpriority="high" decoding="async">
     <h1 class="sr-only" id="hero-titolo">Bazar Marrakech — L’eleganza che arreda casa. Salotti, sale da pranzo e complementi: acquista online o vieni nello showroom di Lugo. Consegna in tutta Italia.</h1>
-    <a class="hero-poster__hit hero-poster__hit--shop" href="#salotti" aria-label="Acquista online"></a>
-    <a class="hero-poster__hit hero-poster__hit--showroom" href="showroom/" aria-label="Visita lo showroom"></a>
+    <a class="hero-poster__hit hero-poster__hit--shop" href="#categorie" data-entra aria-label="Acquista online"></a>
+    <a class="hero-poster__hit hero-poster__hit--showroom" href="showroom/" data-mappa-apri aria-label="Visita lo showroom"></a>
   </div>
 </section>
+${mappaSheet()}
 
 <!-- Fascia sotto la hero -->
 <p class="promo">Showroom a Lugo, consegne in tutta Italia. <a href="showroom/">Orari e indicazioni ›</a></p>
@@ -675,7 +722,6 @@ const IC = {
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
 };
 const ccard = (href, ic, k, v, cls = '', ext = false) => `<a class="ccard${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ccard__ic">${ic}</span><span class="ccard__txt"><span class="ccard__k">${k}</span><span class="ccard__v">${v}</span></span><span class="ccard__go" aria-hidden="true">›</span></a>`;
-const handle = (url) => '@' + url.replace(/\/+$/, '').split('/').pop().replace(/^@/, '');
 page('contatti/', layout({
   path: 'contatti/', root: '../', nav: 'contatti',
   title: 'Contatti — Bazar Marrakech',

@@ -124,8 +124,10 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) chiudi(); });
     // chi va alla novità dal popup non lo rivede in questa visita
     $$('a', pop).forEach((l) => l.addEventListener('click', () => { try { sessionStorage.setItem(VISTO, '1'); } catch { /* niente */ } if (l.hasAttribute('data-promo-chiudi-link')) chiudi(); }));
-    if (visto) mostraFab();
-    else setTimeout(apri, 900);
+    // in home il popup aspetta che si entri nel negozio («Acquista online»)
+    const parti = () => { if (visto) mostraFab(); else setTimeout(apri, 900); };
+    if (document.documentElement.classList.contains('intro')) addEventListener('bm:entra', parti, { once: true });
+    else parti();
   }
 
   /* ---- aperto / chiuso (ora di Roma) ---------------------------------- */
