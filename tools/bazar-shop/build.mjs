@@ -670,41 +670,56 @@ page('showroom/', layout({
 </section>`,
 }));
 
-// CONTATTI
+// CONTATTI: tutti i modi per raggiungere il negozio, grandi e da toccare
+const IC = {
+  wa: ICON_WA,
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.6 4-2.2 1.4a11 11 0 0 0 5.7 5.7l1.4-2.2 4 1.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>',
+  tt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M13.5 3.5v11.2a3.3 3.3 0 1 1-3.3-3.3"/><path d="M13.5 3.5c.4 2.6 2.2 4.4 5 4.7"/></svg>',
+  fb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M14 20.5v-7h2.6l.4-3H14V8.8c0-.9.3-1.5 1.6-1.5H17V4.7a19 19 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2H8.5v3h2.4v7"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>',
+};
+const ccard = (href, ic, k, v, cls = '', ext = false) => `<a class="ccard${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="ccard__ic">${ic}</span><span class="ccard__txt"><span class="ccard__k">${k}</span><span class="ccard__v">${v}</span></span><span class="ccard__go" aria-hidden="true">›</span></a>`;
+const handle = (url) => '@' + url.replace(/\/+$/, '').split('/').pop().replace(/^@/, '');
 page('contatti/', layout({
   path: 'contatti/', root: '../', nav: 'contatti',
   title: 'Contatti — Bazar Marrakech',
-  description: `Contatta Bazar Marrakech: telefono, email, Instagram. Showroom in ${indirizzo}.`,
+  description: `Contatta Bazar Marrakech: WhatsApp, telefono, email, Instagram${NEGOZIO.tiktok ? ', TikTok' : ''}${NEGOZIO.facebook ? ', Facebook' : ''}. Showroom in ${indirizzo}.`,
   jsonLd: jsonLdNegozio('../'),
   body: `
-<div class="wrap">
+<div class="wrap contatti">
   <header class="page-head">
     <span class="eyebrow">Contatti</span>
-    <h1 class="h1">Parliamo del tuo salotto.</h1>
-    <p class="lead">Per informazioni su composizioni, prezzi e consegne puoi chiamarci, scriverci o passare in showroom.</p>
+    <h1 class="h1">Contattaci.</h1>
+    <p class="lead">Scrivici su WhatsApp, chiamaci o seguici sui social. Lo showroom è a Lugo.</p>
   </header>
-  <div class="contact-grid" style="align-items:start">
-    <div class="contact-grid__media reveal"><img src="../img/divano-ambientato.webp" width="640" height="800" alt="Divano capitonné tortora in un soggiorno con vista sulla città" loading="lazy" decoding="async"></div>
-    <div class="contact-grid__info">
-      <div class="reveal">
-        <h2>Telefono</h2>
-        <div class="info-list">${NEGOZIO.telefoni.map((t) => `<a href="${tel(t.numero)}"><span class="k">${t.nome}</span><span class="v">${t.numero}</span></a>`).join('')}</div>
-      </div>
-      <div class="reveal">
-        <h2>Scrivici</h2>
-        <div class="info-list">
-          <a href="mailto:${NEGOZIO.email}"><span class="k">Email</span><span class="v">${NEGOZIO.email}</span></a>
-          <a href="https://instagram.com/${NEGOZIO.instagram}" target="_blank" rel="noopener"><span class="k">Instagram</span><span class="v">@${NEGOZIO.instagram}</span></a>
-          ${WHATSAPP ? `<a href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener"><span class="k">WhatsApp</span><span class="v">Scrivici</span></a>` : ''}
-        </div>
-      </div>
-      <div class="reveal">
-        <h2>Showroom</h2>
-        <dl class="info-list"><div><dt>Indirizzo</dt><dd>${esc(indirizzo)}</dd></div>${ORARI.map((o) => `<div><dt>${o.etichetta}</dt><dd>${fasce(o)}</dd></div>`).join('')}</dl>
-        <p style="margin-top:var(--s-3)"><a class="link" href="../showroom/">Scopri lo showroom</a></p>
-      </div>
+
+  <section class="cblock" aria-labelledby="c-scrivi">
+    <h2 class="cblock__title" id="c-scrivi">Scrivici o chiamaci</h2>
+    <div class="cgrid2">
+      ${WHATSAPP ? ccard(waLink(WHATSAPP_MESSAGGIO), IC.wa, 'WhatsApp', `Scrivi a ${SALAH.nome}`, ' ccard--wa', true) : ''}
+      ${NEGOZIO.telefoni.map((t) => ccard(tel(t.numero), IC.tel, `Chiama ${t.nome}`, t.numero)).join('\n      ')}
+      ${ccard(`mailto:${NEGOZIO.email}`, IC.mail, 'Email', NEGOZIO.email)}
     </div>
-  </div>
+  </section>
+
+  <section class="cblock" aria-labelledby="c-social">
+    <h2 class="cblock__title" id="c-social">Seguici</h2>
+    <div class="cgrid2">
+      ${ccard(`https://instagram.com/${NEGOZIO.instagram}`, IC.ig, 'Instagram', `@${NEGOZIO.instagram}`, ' ccard--ig', true)}
+      ${NEGOZIO.tiktok ? ccard(NEGOZIO.tiktok, IC.tt, 'TikTok', handle(NEGOZIO.tiktok), ' ccard--tt', true) : ''}
+      ${NEGOZIO.facebook ? ccard(NEGOZIO.facebook, IC.fb, 'Facebook', 'Bazar Marrakech', ' ccard--fb', true) : ''}
+    </div>
+  </section>
+
+  <section class="cblock" aria-labelledby="c-showroom">
+    <h2 class="cblock__title" id="c-showroom">Vieni in showroom</h2>
+    <div class="cgrid2">
+      ${ccard(NEGOZIO.mappa, IC.pin, 'Indirizzo · apri le indicazioni', esc(indirizzo), '', true)}
+      <div class="ccard ccard--static"><span class="ccard__txt"><span class="ccard__k">Orari</span>${ORARI.map((o) => `<span class="ccard__v ccard__v--sm"><b>${o.etichetta}</b> ${fasce(o)}</span>`).join('')}</span></div>
+    </div>
+  </section>
 </div>`,
 }));
 

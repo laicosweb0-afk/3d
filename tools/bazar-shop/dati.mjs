@@ -27,6 +27,9 @@ export const NEGOZIO = {
   ],
   email: 'bazarmarrakech.snc@hotmail.com',
   instagram: 'bazar.marrakech9',
+  /** Link completi dei profili. Vuoto = la voce non compare. [DA INSERIRE] */
+  tiktok: '',
+  facebook: '',
   /** P.IVA: da inserire (obbligatoria nel piè di pagina di un sito commerciale). */
   piva: '',
 };

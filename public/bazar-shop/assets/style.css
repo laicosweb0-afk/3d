@@ -1064,3 +1064,24 @@ details.acc .acc-body { padding: 0 0 1.25rem; font-size: var(--t-small); color: 
   .ctile__txt { padding: .75rem .9rem .9rem; }
   .ctile__name { font-size: 1rem; }
 }
+
+/* ---- CONTATTI: schede grandi da toccare ---- */
+.contatti { padding-bottom: var(--section); }
+.cblock { margin-top: var(--s-5); }
+.cblock__title { font-family: var(--font); font-size: var(--t-h3); font-weight: 600; letter-spacing: -.02em; margin-bottom: var(--s-2); }
+.cgrid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.ccard { display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: 1rem 1.25rem; border-radius: 18px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); color: var(--text); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+a.ccard:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px rgba(23, 22, 20, .08); }
+.ccard__ic { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: #171614; color: #F5F2EC; }
+.ccard__ic svg { width: 1.5rem; height: 1.5rem; }
+.ccard__txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; }
+.ccard__k { font-size: .9375rem; font-weight: 500; color: #6e6e73; }
+.ccard__v { font-size: 1.1875rem; font-weight: 600; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.ccard__v--sm { font-size: 1.0625rem; font-weight: 500; } .ccard__v--sm b { font-weight: 600; }
+.ccard__go { font-size: 1.75rem; line-height: 1; color: #a1a1a6; }
+.ccard--wa { background: #1E8C4E; color: #fff; box-shadow: none; } .ccard--wa .ccard__k { color: rgba(255,255,255,.85); } .ccard--wa .ccard__ic { background: rgba(255,255,255,.18); } .ccard--wa .ccard__go { color: rgba(255,255,255,.8); }
+.ccard--ig .ccard__ic { background: linear-gradient(45deg, #F5A623, #E1306C 50%, #8E3BC9); }
+.ccard--tt .ccard__ic { background: #000; }
+.ccard--fb .ccard__ic { background: #1877F2; }
+.ccard--static { align-items: flex-start; }
+@media (max-width: 720px) { .cgrid2 { grid-template-columns: 1fr; } .cblock { margin-top: var(--s-4); } }
