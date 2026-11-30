@@ -76,9 +76,9 @@ function promo(root) {
     <div class="promo-pop__copy">
       <p class="promo-pop__eyebrow">Nuovi arrivi</p>
       <h2 class="promo-pop__title" id="promo-titolo">È arrivata la nuova merce.</h2>
-      <p class="promo-pop__sub">Cinque nuovi salotti e il mobile TV con il camino: scoprili online o vieni a vederli a Lugo.</p>
+      <p class="promo-pop__sub">Nuovi salotti, tavoli da pranzo e consolle: scoprili online o vieni a vederli a Lugo.</p>
     </div>
-    <ul class="promo-pop__list"><li><a href="${root}salotti/salotto-crema/"><span class="promo-pop__thumb"><img src="${root}img/${SET.find((x) => x.slug === 'salotto-crema').copertina.file}.webp" alt="" decoding="async"></span>Salotto Crema</a></li><li><a href="${root}salotti/salotto-grigio/"><span class="promo-pop__thumb"><img src="${root}img/${SET.find((x) => x.slug === 'salotto-grigio').copertina.file}.webp" alt="" decoding="async"></span>Salotto Grigio</a></li><li><a href="${root}salotti/salotto-antracite/"><span class="promo-pop__thumb"><img src="${root}img/${SET.find((x) => x.slug === 'salotto-antracite').copertina.file}.webp" alt="" decoding="async"></span>Salotto Antracite</a></li><li><a href="${root}salotti/mobile-tv-camino/"><span class="promo-pop__thumb"><img src="${root}img/${SET.find((x) => x.slug === 'mobile-tv-camino').copertina.file}.webp" alt="" decoding="async"></span>Mobile TV con camino</a></li></ul>
+    <ul class="promo-pop__list">${['salotto-crema', 'tavolo-greca-oro', 'consolle-ventaglio-oro', 'tavolo-colonne-nero-oro'].map((k) => { const x = SET.find((y) => y.slug === k); const f = prodImg(x.copertina || x.foto[0]); return `<li><a href="${root}salotti/${k}/"><span class="promo-pop__thumb"><img src="${root}img/${f.file}.webp" alt="" decoding="async"></span>${esc(x.nome)}</a></li>`; }).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
       <div class="pills"><a class="pill" href="${root}#salotti" data-promo-chiudi-link>Scopri i nuovi arrivi</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
     </div>

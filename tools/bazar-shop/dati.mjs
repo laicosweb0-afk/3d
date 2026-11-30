@@ -257,6 +257,7 @@ export const SET = [
   },
   {
     slug: 'tavolo-raggi-nero-oro',
+    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Raggi Nero e Oro',
     collezione: 'Sale da pranzo',
@@ -276,6 +277,7 @@ export const SET = [
   },
   {
     slug: 'tavolo-raggi-bianco-argento',
+    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Raggi Bianco e Argento',
     collezione: 'Sale da pranzo',
@@ -296,6 +298,7 @@ export const SET = [
   },
   {
     slug: 'tavolo-greca-oro',
+    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Greca Oro',
     collezione: 'Sale da pranzo',
@@ -316,6 +319,7 @@ export const SET = [
   },
   {
     slug: 'tavolo-greca-argento',
+    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Greca Argento',
     collezione: 'Sale da pranzo',
@@ -336,6 +340,7 @@ export const SET = [
   },
   {
     slug: 'tavolo-colonne-nero-oro',
+    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Colonne Nero e Oro',
     collezione: 'Sale da pranzo',
@@ -356,6 +361,7 @@ export const SET = [
   },
   {
     slug: 'tavolo-colonne-bianco-argento',
+    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Colonne Bianco e Argento',
     collezione: 'Sale da pranzo',
@@ -524,6 +530,7 @@ export const SET = [
   },
   {
     slug: 'consolle-clessidra-nero-oro',
+    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Clessidra Nero e Oro',
     collezione: 'Complementi d’arredo',
@@ -544,6 +551,7 @@ export const SET = [
   },
   {
     slug: 'consolle-onda-crema',
+    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Onda',
     collezione: 'Complementi d’arredo',
@@ -563,6 +571,7 @@ export const SET = [
   },
   {
     slug: 'consolle-ovale-martellata',
+    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Ovale Martellata',
     collezione: 'Complementi d’arredo',
@@ -582,6 +591,7 @@ export const SET = [
   },
   {
     slug: 'consolle-ventaglio-argento',
+    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Ventaglio Argento',
     collezione: 'Complementi d’arredo',
@@ -601,6 +611,7 @@ export const SET = [
   },
   {
     slug: 'consolle-ventaglio-oro',
+    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Ventaglio Oro',
     collezione: 'Complementi d’arredo',
@@ -620,6 +631,7 @@ export const SET = [
   },
   {
     slug: 'consolle-sfere',
+    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Sfere',
     collezione: 'Complementi d’arredo',

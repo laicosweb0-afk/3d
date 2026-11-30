@@ -54,6 +54,102 @@ window.BM = {
   "whatsapp": "393890127054",
   "set": [
     {
+      "slug": "tavolo-raggi-nero-oro",
+      "nome": "Tavolo Raggi Nero e Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-raggi-nero-oro",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Raggi: piano effetto marmo nero e basi a lame color oro"
+      },
+      "composizione": [
+        "Tavolo rettangolare con angoli arrotondati"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-raggi-bianco-argento",
+      "nome": "Tavolo Raggi Bianco e Argento",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-raggi-bianco-argento",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Raggi: piano effetto marmo bianco e basi a lame in acciaio lucido"
+      },
+      "composizione": [
+        "Tavolo rettangolare con angoli arrotondati"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-greca-oro",
+      "nome": "Tavolo Greca Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-greca-oro",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Greca: piano ovale avorio con greca, fascia e basi intrecciate color oro"
+      },
+      "composizione": [
+        "Tavolo ovale"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-greca-argento",
+      "nome": "Tavolo Greca Argento",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-greca-argento",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Greca: piano ovale avorio con greca, fascia e basi intrecciate in acciaio"
+      },
+      "composizione": [
+        "Tavolo ovale"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-colonne-nero-oro",
+      "nome": "Tavolo Colonne Nero e Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-colonne-nero-oro",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Colonne: piano effetto marmo nero e due colonne a canne color oro"
+      },
+      "composizione": [
+        "Tavolo rettangolare"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "tavolo-colonne-bianco-argento",
+      "nome": "Tavolo Colonne Bianco e Argento",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/tavolo-colonne-bianco-argento",
+        "w": 1600,
+        "h": 905,
+        "alt": "Tavolo Colonne: piano effetto marmo bianco e due colonne a canne in acciaio"
+      },
+      "composizione": [
+        "Tavolo rettangolare"
+      ],
+      "configurazioni": []
+    },
+    {
       "slug": "salotto-crema",
       "nome": "Salotto Crema",
       "collezione": "Contemporanea",
@@ -164,170 +260,6 @@ window.BM = {
       "configurazioni": []
     },
     {
-      "slug": "sala-pranzo-avorio",
-      "nome": "Sala da pranzo Avorio",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "pranzo-avorio",
-        "w": 1000,
-        "h": 1333,
-        "alt": "Tavolo con piano avorio, greca e centro effetto marmo nero, con le sedie imbottite"
-      },
-      "composizione": [
-        "Tavolo con piano avorio e greca",
-        "Sedie imbottite trapuntate"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-nero-oro",
-      "nome": "Sala da pranzo Nero e Oro",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "pranzo-nero-oro",
-        "w": 1000,
-        "h": 1667,
-        "alt": "Tavolo effetto marmo nero apparecchiato, con le sedie in velluto nero"
-      },
-      "composizione": [
-        "Tavolo effetto marmo nero con base a canne color oro",
-        "Sedie in velluto nero"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-ovale-blu",
-      "nome": "Sala da pranzo Ovale Blu",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/pranzo-ovale-blu",
-        "w": 1600,
-        "h": 1200,
-        "alt": "Sala da pranzo Ovale Blu: tavolo ovale effetto marmo nero e sedie in velluto blu"
-      },
-      "composizione": [
-        "Tavolo ovale effetto marmo nero",
-        "Sedie in velluto blu"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-greca",
-      "nome": "Sala da pranzo Greca",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/sedia-moka",
-        "w": 1600,
-        "h": 2000,
-        "alt": "La sedia trapuntata moka e avorio della Sala da pranzo Greca"
-      },
-      "composizione": [
-        "Tavolo rettangolare avorio con greca e centro effetto marmo nero",
-        "Sei sedie trapuntate moka e avorio"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "tavolo-raggi-nero-oro",
-      "nome": "Tavolo Raggi Nero e Oro",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/tavolo-raggi-nero-oro",
-        "w": 1600,
-        "h": 905,
-        "alt": "Tavolo Raggi: piano effetto marmo nero e basi a lame color oro"
-      },
-      "composizione": [
-        "Tavolo rettangolare con angoli arrotondati"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "tavolo-raggi-bianco-argento",
-      "nome": "Tavolo Raggi Bianco e Argento",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/tavolo-raggi-bianco-argento",
-        "w": 1600,
-        "h": 905,
-        "alt": "Tavolo Raggi: piano effetto marmo bianco e basi a lame in acciaio lucido"
-      },
-      "composizione": [
-        "Tavolo rettangolare con angoli arrotondati"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "tavolo-greca-oro",
-      "nome": "Tavolo Greca Oro",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/tavolo-greca-oro",
-        "w": 1600,
-        "h": 905,
-        "alt": "Tavolo Greca: piano ovale avorio con greca, fascia e basi intrecciate color oro"
-      },
-      "composizione": [
-        "Tavolo ovale"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "tavolo-greca-argento",
-      "nome": "Tavolo Greca Argento",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/tavolo-greca-argento",
-        "w": 1600,
-        "h": 905,
-        "alt": "Tavolo Greca: piano ovale avorio con greca, fascia e basi intrecciate in acciaio"
-      },
-      "composizione": [
-        "Tavolo ovale"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "tavolo-colonne-nero-oro",
-      "nome": "Tavolo Colonne Nero e Oro",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/tavolo-colonne-nero-oro",
-        "w": 1600,
-        "h": 905,
-        "alt": "Tavolo Colonne: piano effetto marmo nero e due colonne a canne color oro"
-      },
-      "composizione": [
-        "Tavolo rettangolare"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "tavolo-colonne-bianco-argento",
-      "nome": "Tavolo Colonne Bianco e Argento",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/tavolo-colonne-bianco-argento",
-        "w": 1600,
-        "h": 905,
-        "alt": "Tavolo Colonne: piano effetto marmo bianco e due colonne a canne in acciaio"
-      },
-      "composizione": [
-        "Tavolo rettangolare"
-      ],
-      "configurazioni": []
-    },
-    {
       "slug": "consolle-clessidra-nero-oro",
       "nome": "Consolle Clessidra Nero e Oro",
       "collezione": "Complementi d’arredo",
@@ -420,6 +352,74 @@ window.BM = {
       },
       "composizione": [
         "Consolle"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-avorio",
+      "nome": "Sala da pranzo Avorio",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "pranzo-avorio",
+        "w": 1000,
+        "h": 1333,
+        "alt": "Tavolo con piano avorio, greca e centro effetto marmo nero, con le sedie imbottite"
+      },
+      "composizione": [
+        "Tavolo con piano avorio e greca",
+        "Sedie imbottite trapuntate"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-nero-oro",
+      "nome": "Sala da pranzo Nero e Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "pranzo-nero-oro",
+        "w": 1000,
+        "h": 1667,
+        "alt": "Tavolo effetto marmo nero apparecchiato, con le sedie in velluto nero"
+      },
+      "composizione": [
+        "Tavolo effetto marmo nero con base a canne color oro",
+        "Sedie in velluto nero"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-ovale-blu",
+      "nome": "Sala da pranzo Ovale Blu",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/pranzo-ovale-blu",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Sala da pranzo Ovale Blu: tavolo ovale effetto marmo nero e sedie in velluto blu"
+      },
+      "composizione": [
+        "Tavolo ovale effetto marmo nero",
+        "Sedie in velluto blu"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-greca",
+      "nome": "Sala da pranzo Greca",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/sedia-moka",
+        "w": 1600,
+        "h": 2000,
+        "alt": "La sedia trapuntata moka e avorio della Sala da pranzo Greca"
+      },
+      "composizione": [
+        "Tavolo rettangolare avorio con greca e centro effetto marmo nero",
+        "Sei sedie trapuntate moka e avorio"
       ],
       "configurazioni": []
     },
