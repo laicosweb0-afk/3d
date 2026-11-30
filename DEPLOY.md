@@ -111,3 +111,9 @@ push su `main` è online a
     https://laicosweb0-afk.github.io/3d/spicchiodoro/
 
 Serate, menù e foto: `SPICCHIODORO.md`.
+
+Il sito vetrina completo sta in `public/spicchiodoro-sito/` ed è online a
+
+    https://laicosweb0-afk.github.io/3d/spicchiodoro-sito/
+
+Sezioni e cosa manca: `SPICCHIODORO-SITO.md`.

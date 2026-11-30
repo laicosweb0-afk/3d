@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="it" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120F0C">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex, nofollow">
+<title>Spicchio d'Oro — Pizza · Pub · Cucina a Fusignano</title>
+<meta name="description" content="Pizza dal forno a legna, cucina romagnola, burger e pub a San Savino di Fusignano (RA). Menù, serate e prenotazioni su WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Spicchio d'Oro — Pizza · Pub · Cucina">
+<meta property="og:description" content="Pizza dal forno a legna, cucina e pub a San Savino di Fusignano. Menù, serate e prenotazioni su WhatsApp.">
+<meta property="og:image" content="https://laicosweb0-afk.github.io/3d/spicchiodoro-sito/img/forno.jpg">
+<meta property="og:url" content="https://laicosweb0-afk.github.io/3d/spicchiodoro-sito/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/jpeg" href="img/icona.jpg">
+<link rel="apple-touch-icon" href="img/icona.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="preload" as="image" href="img/forno.jpg">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Spicchio d'Oro",
+  "description": "Pizza dal forno a legna, cucina e pub",
+  "servesCuisine": ["Pizza", "Cucina romagnola", "Burger"],
+  "telephone": "+39 327 555 4423",
+  "address": { "@type": "PostalAddress", "streetAddress": "Via San Savino 50", "addressLocality": "Fusignano", "addressRegion": "RA", "addressCountry": "IT" },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "19:00", "closes": "24:00" }],
+  "acceptsReservations": "True",
+  "sameAs": ["https://www.instagram.com/spicchiodoro/"]
+}
+</script>
+
+<style>
+/* ==========================================================================
+   SPICCHIO D'ORO — il sito
+   Stessa palette della card NFC: nero caldo, oro, panna. Le foto vere del
+   locale sono le protagoniste; un solo pieno oro per schermata.
+   ========================================================================== */
+:root {
+  --nero: #120F0C;
+  --superficie: #1B1713;
+  --elevata: #241F1A;
+  --linea: rgba(244, 238, 227, .09);
+  --vetro: rgba(18, 15, 12, .72);
+  --oro: #D3AE63;
+  --oro-chiaro: #E9CD8E;
+  --panna: #F4EEE3;
+  --grigio: #B4ABA0;
+  --grigio-tenue: #8C847A;
+  --verde: #6FCF8E;
+  --oro-testo: linear-gradient(180deg, #F1DCA6 0%, #E9CD8E 35%, #D3AE63 100%);
+  --morbido: cubic-bezier(.22, 1, .36, 1);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --gutter: clamp(16px, 5vw, 48px);
+  --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--nero); color: var(--panna); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 8px; }
+::selection { background: rgba(211, 174, 99, .35); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+
+.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--oro); }
+.titolo { margin: 16px 0 0; font: 500 clamp(36px, 5.2vw, 60px)/1.05 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
+.titolo em { font-style: italic; background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { margin: 20px 0 0; max-width: 34em; font-size: clamp(16px, 1.6vw, 18.5px); color: rgba(244, 238, 227, .82); text-wrap: pretty; }
+section { padding: clamp(80px, 11vw, 140px) 0; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 54px; padding: 0 26px; border-radius: 16px; white-space: nowrap;
+  font: 600 16px/1 var(--sans); transition: transform .3s var(--morbido), background-color .3s, box-shadow .3s;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 19px; height: 19px; flex: none; }
+.btn-oro { background: linear-gradient(180deg, #E9CD8E 0%, #D3AE63 100%); color: #1A140C; box-shadow: 0 14px 34px -14px rgba(211, 174, 99, .65), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.btn-oro:hover { box-shadow: 0 18px 40px -12px rgba(211, 174, 99, .8), inset 0 1px 0 rgba(255, 255, 255, .35); }
+.btn-vetro { background: rgba(244, 238, 227, .08); border: 1px solid rgba(244, 238, 227, .18); color: var(--panna); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.btn-vetro:hover { background: rgba(244, 238, 227, .14); }
+
+/* ---------- NAV ---------- */
+.nav {
+  position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: 72px;
+  transition: background-color .4s, border-color .4s, -webkit-backdrop-filter .4s, backdrop-filter .4s;
+  border-bottom: 1px solid transparent;
+}
+.nav.piena { background: var(--vetro); border-bottom-color: var(--linea); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
+.nav .wrap { height: 100%; display: flex; align-items: center; gap: 32px; }
+.marchio { display: flex; align-items: center; gap: 12px; font: 500 20px/1 var(--serif); }
+.marchio img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(233, 205, 142, .35); }
+.nav ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 30px; }
+.nav ul a { font: 500 14.5px/1 var(--sans); color: rgba(244, 238, 227, .78); transition: color .2s; }
+.nav ul a:hover { color: var(--oro-chiaro); }
+.nav .btn { height: 42px; padding: 0 18px; border-radius: 13px; font-size: 14.5px; }
+.burger { display: none; width: 44px; height: 44px; margin-left: auto; border-radius: 12px; place-items: center; }
+.burger svg { width: 24px; height: 24px; }
+@media (max-width: 900px) {
+  .nav ul, .nav .btn { display: none; }
+  .burger { display: grid; }
+}
+.menu-mobile {
+  position: fixed; z-index: 49; inset: 0; padding: 104px var(--gutter) 40px; background: rgba(18, 15, 12, .97);
+  display: flex; flex-direction: column; gap: 6px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s;
+}
+.menu-mobile.aperto { opacity: 1; visibility: visible; transition: opacity .35s; }
+.menu-mobile a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--linea); font: 500 30px/1.1 var(--serif); }
+.menu-mobile .btn { margin-top: 28px; }
+
+/* ---------- HERO ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
+.hero-foto { position: absolute; inset: 0; z-index: -1; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; animation: zoom 9s var(--morbido) both; }
+@keyframes zoom { from { transform: scale(1.1); } to { transform: none; } }
+.hero-foto::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 15, 12, .94) 0%, rgba(18, 15, 12, .78) 38%, rgba(18, 15, 12, .15) 72%, rgba(18, 15, 12, .3) 100%),
+    linear-gradient(180deg, rgba(18, 15, 12, .5) 0%, transparent 22%, transparent 78%, var(--nero) 100%);
+}
+.hero h1 { margin: 22px 0 0; font: 600 clamp(52px, 9vw, 112px)/.95 var(--serif); letter-spacing: -.02em; background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.hero .lead { max-width: 26em; font-size: clamp(17px, 1.9vw, 21px); }
+.hero-azioni { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+.stato { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(18, 15, 12, .55); border: 1px solid var(--linea); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font: 500 13px/1 var(--sans); }
+.stato .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 3px rgba(111, 207, 142, .18); }
+.stato .dot[hidden] { display: none; }
+.hero-info { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px 36px; color: var(--grigio); font-size: 14.5px; }
+.hero-info b { display: block; color: var(--panna); font-weight: 500; }
+@media (max-width: 700px) {
+  .hero { align-items: flex-end; padding-bottom: 48px; }
+  .hero-foto img { object-position: 50% 70%; }
+  .hero-foto::after { background: linear-gradient(180deg, rgba(18, 15, 12, .55) 0%, rgba(18, 15, 12, .1) 22%, rgba(18, 15, 12, .55) 48%, rgba(18, 15, 12, .95) 72%, var(--nero) 100%); }
+  .hero-azioni .btn { flex: 1 1 auto; }
+  .hero-info { margin-top: 36px; }
+}
+
+/* ---------- STORIA / FORNO ---------- */
+.split > * { min-width: 0; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
+.split .foto { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--superficie); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); }
+.split .foto img { width: 100%; height: 100%; object-fit: cover; }
+.split .foto .piccola { position: absolute; right: 18px; bottom: 18px; width: 38%; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .8), 0 0 0 4px var(--nero); }
+.impasti { margin-top: 36px; display: grid; gap: 12px; }
+.impasto { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; padding: 20px 22px; border-radius: 20px; background: var(--superficie); border: 1px solid var(--linea); }
+.impasto .n { font: 500 20px/1.25 var(--serif); }
+.impasto .p { font: 500 15px/1.7 var(--sans); color: var(--oro-chiaro); justify-self: end; font-variant-numeric: tabular-nums; }
+.impasto .d { grid-column: 1 / -1; font-size: 14.5px; color: var(--grigio); }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split .foto { aspect-ratio: 4 / 4.4; } }
+
+/* ---------- SPECIALITÀ ---------- */
+.firma { background: var(--superficie); }
+.carte { margin-top: 52px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.carta { position: relative; padding: 28px 24px 26px; border-radius: 24px; background: var(--elevata); border: 1px solid var(--linea); display: flex; flex-direction: column; }
+.carta .cat { font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--grigio-tenue); }
+.carta .cuore { position: absolute; top: 24px; right: 22px; width: 20px; height: 20px; color: var(--oro); }
+.carta h3 { margin: 18px 0 0; font: 500 26px/1.15 var(--serif); }
+.carta p { margin: 10px 0 0; font-size: 14.5px; color: var(--grigio); flex: 1; }
+.carta .p { margin-top: 20px; font: 500 18px/1 var(--sans); color: var(--oro-chiaro); }
+.carte-nota { margin-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grigio-tenue); }
+.carte-nota svg { width: 15px; height: 15px; color: var(--oro); }
+@media (max-width: 1000px) { .carte { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .carte { grid-template-columns: 1fr; } }
+
+/* ---------- MENÙ ---------- */
+.menu-testa { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.schede {
+  position: sticky; top: 72px; z-index: 10; margin: 44px calc(var(--gutter) * -1) 0; padding: 14px var(--gutter);
+  background: rgba(18, 15, 12, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--linea);
+}
+.schede::-webkit-scrollbar { display: none; }
+.pill { flex: none; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--linea); background: var(--superficie); font: 500 14.5px/1 var(--sans); color: rgba(244, 238, 227, .8); white-space: nowrap; transition: background-color .25s, color .25s; }
+.pill:hover { color: var(--panna); border-color: rgba(244, 238, 227, .25); }
+.pill[aria-selected="true"], .pill[aria-pressed="true"] { background: var(--panna); color: #17120D; border-color: var(--panna); }
+.pannello { padding-top: 36px; animation: sale .5s var(--morbido); }
+.pannello[hidden] { display: none; }
+@keyframes sale { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pannello > .intro { max-width: 46em; color: var(--grigio); font-size: 16px; margin: 0 0 8px; }
+.sez-titolo { margin: 40px 0 6px; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--oro); }
+.sez-nota { margin: 6px 0 0; font-size: 14px; color: var(--grigio-tenue); }
+.piatti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 80px); }
+.piatti li { padding: 20px 0; border-bottom: 1px solid var(--linea); break-inside: avoid; }
+.riga-n { display: flex; align-items: baseline; gap: 12px; }
+.riga-n .n { font: 500 20px/1.3 var(--serif); }
+.riga-n .n small { font: 500 12px/1 var(--sans); color: var(--oro); letter-spacing: .06em; margin-left: 6px; }
+.riga-n .punti { flex: 1; border-bottom: 1px dotted rgba(244, 238, 227, .18); transform: translateY(-4px); min-width: 16px; }
+.riga-n .p { flex: none; font: 500 16px/1 var(--sans); color: var(--oro-chiaro); font-variant-numeric: tabular-nums; }
+.piatti .d { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--grigio); }
+.piatti .cuore { width: 15px; height: 15px; margin-right: 8px; vertical-align: -1px; color: var(--oro); display: inline; }
+.taglie { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.taglie span { height: 30px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: var(--superficie); border: 1px solid var(--linea); font-size: 13px; color: var(--grigio); }
+.taglie b { font-weight: 500; color: var(--oro-chiaro); }
+.cerca { position: relative; width: min(100%, 340px); }
+.cerca input { width: 100%; height: 48px; padding: 0 16px 0 44px; border-radius: 14px; border: 1px solid var(--linea); background: var(--superficie); font-size: 15px; }
+.cerca input::placeholder { color: var(--grigio-tenue); }
+.cerca svg { position: absolute; left: 15px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--grigio-tenue); pointer-events: none; }
+.nessuno { padding: 40px 0; color: var(--grigio); }
+.menu-note { margin-top: 36px; font-size: 13.5px; color: var(--grigio-tenue); }
+@media (max-width: 760px) { .piatti { grid-template-columns: 1fr; } }
+
+/* ---------- IL LOCALE ---------- */
+.locale { background: var(--superficie); }
+.mosaico { margin-top: 52px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 16px; }
+.mosaico figure { margin: 0; position: relative; border-radius: 24px; overflow: hidden; background: var(--elevata); }
+.mosaico figure:first-child { grid-row: 1 / 3; }
+.mosaico figure:nth-child(4) { grid-column: 2 / 4; }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--morbido); }
+.mosaico figure:hover img { transform: scale(1.04); }
+.mosaico figcaption { position: absolute; left: 16px; bottom: 16px; height: 32px; padding: 0 13px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--vetro); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font: 500 13px/1 var(--sans); }
+@media (max-width: 860px) {
+  .mosaico { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
+  .mosaico figure:first-child { grid-row: span 2; }
+  .mosaico figure:nth-child(4) { grid-column: 1 / -1; }
+}
+
+/* ---------- SERATE ---------- */
+.serate { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.serata { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: var(--superficie); border: 1px solid var(--linea); }
+.serata .locandina { aspect-ratio: 4 / 3; background: var(--elevata); }
+.serata .locandina img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.serata .corpo { padding: 22px; display: flex; flex-direction: column; flex: 1; }
+.serata .quando { display: flex; align-items: baseline; gap: 10px; }
+.serata .giorno { font: 600 40px/1 var(--serif); background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.serata .mese { font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+.serata h3 { margin: 12px 0 0; font: 500 24px/1.2 var(--serif); }
+.serata .det { margin-top: 6px; font-size: 14.5px; color: var(--grigio); flex: 1; }
+.serata .btn { margin-top: 20px; height: 48px; font-size: 15px; }
+.vuoto { margin-top: 52px; padding: 48px 32px; border-radius: 28px; background: var(--superficie); border: 1px solid var(--linea); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
+.vuoto h3 { margin: 0; font: 500 28px/1.2 var(--serif); }
+.vuoto p { margin: 8px 0 0; color: var(--grigio); }
+@media (max-width: 700px) { .vuoto { grid-template-columns: 1fr; padding: 32px 24px; } }
+
+/* ---------- PRENOTA ---------- */
+.prenota { position: relative; overflow: hidden; isolation: isolate; }
+.prenota::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('img/fuoco.jpg') 50% 62% / cover no-repeat; }
+.prenota::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 15, 12, .96) 0%, rgba(18, 15, 12, .88) 50%, rgba(18, 15, 12, .7) 100%); }
+.modulo { padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: rgba(27, 23, 19, .82); border: 1px solid var(--linea); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); }
+.modulo .gruppo + .gruppo { margin-top: 24px; }
+.modulo .etichetta { display: block; margin-bottom: 12px; font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--grigio); }
+.fila { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.fila::-webkit-scrollbar { display: none; }
+.fila.avvolta { flex-wrap: wrap; overflow: visible; }
+.pill.giorno-p { height: 64px; min-width: 72px; padding: 0 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 18px; }
+.giorno-p .g1 { font: 600 14px/1 var(--sans); }
+.giorno-p .g2 { font: 500 12px/1 var(--sans); opacity: .65; }
+.pill.pers-p { min-width: 50px; padding: 0 14px; }
+.campo { width: 100%; height: 50px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--linea); background: var(--elevata); font-size: 15.5px; }
+.campo::placeholder { color: var(--grigio-tenue); }
+.riepilogo { margin-top: 28px; padding: 18px 20px; border-radius: 18px; background: rgba(211, 174, 99, .08); border: 1px solid rgba(211, 174, 99, .2); font: 500 18px/1.45 var(--serif); }
+.riepilogo b { font-weight: 500; color: var(--oro-chiaro); }
+.modulo .btn { margin-top: 20px; width: 100%; }
+.modulo .nota { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: var(--grigio-tenue); }
+.prenota-alt { margin-top: 36px; display: grid; gap: 12px; max-width: 26em; }
+.prenota-alt a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: rgba(244, 238, 227, .05); border: 1px solid var(--linea); transition: background-color .25s; }
+.prenota-alt a:hover { background: rgba(244, 238, 227, .09); }
+.ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(211, 174, 99, .12); color: var(--oro); }
+.ico svg { width: 19px; height: 19px; }
+.k { font-size: 13px; color: var(--grigio-tenue); line-height: 1.3; }
+.v { font: 500 16px/1.35 var(--sans); }
+
+/* ---------- DOVE ---------- */
+.dove-griglia { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: 52px; }
+.orari { margin: 0; padding: 0; list-style: none; border-radius: 24px; background: var(--superficie); border: 1px solid var(--linea); overflow: hidden; }
+.orari li { display: flex; justify-content: space-between; gap: 16px; padding: 15px 22px; font-size: 15.5px; }
+.orari li + li { border-top: 1px solid var(--linea); }
+.orari li.chiuso { color: var(--grigio-tenue); }
+.orari li.oggi { background: rgba(211, 174, 99, .08); }
+.orari li.oggi span:first-child::after { content: ' · oggi'; color: var(--oro); font-size: 13px; }
+.contatti { margin-top: 16px; display: grid; gap: 10px; }
+.contatti a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px; background: var(--superficie); border: 1px solid var(--linea); transition: border-color .25s; }
+.contatti a:hover { border-color: rgba(211, 174, 99, .35); }
+.mappa { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--superficie); border: 1px solid var(--linea); }
+.mappa > img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
+.mappa .sopra { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: linear-gradient(180deg, rgba(18, 15, 12, .2), rgba(18, 15, 12, .75)); }
+.mappa .sopra .indir { font: 500 26px/1.2 var(--serif); }
+.mappa .sopra p { margin: 0; font-size: 13px; color: var(--grigio); max-width: 26em; }
+.mappa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 860px) { .dove-griglia { grid-template-columns: 1fr; } .mappa { aspect-ratio: 4 / 3.4; } }
+
+/* ---------- FOOTER ---------- */
+footer { padding: 72px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); }
+.piede { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+.piede .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(233, 205, 142, .3); }
+.piede .nome { margin-top: 18px; font: 500 30px/1.1 var(--serif); background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.piede h4 { margin: 0 0 14px; font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+.piede p, .piede li { margin: 0; color: var(--grigio); font-size: 15px; }
+.piede ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.piede a:hover { color: var(--oro-chiaro); }
+.legale { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--grigio-tenue); }
+@media (max-width: 760px) { .piede { grid-template-columns: 1fr; } }
+
+/* barra mobile */
+.barra {
+  display: none; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  padding: 8px; gap: 8px; border-radius: 22px; background: var(--vetro); border: 1px solid var(--linea);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .8); transform: translateY(150%); transition: transform .5s var(--morbido);
+}
+.barra.su { transform: none; }
+.barra .btn { height: 50px; padding: 0 16px; border-radius: 15px; font-size: 15px; }
+.barra .btn-oro { flex: 1; }
+@media (max-width: 700px) { .barra { display: flex; } footer { padding-bottom: 120px; } }
+
+/* comparsa allo scroll */
+.rivela { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--morbido), transform 1s var(--morbido); }
+.rivela.in { opacity: 1; transform: none; }
+.no-js .rivela { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .rivela { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" aria-label="Principale">
+  <div class="wrap">
+    <a class="marchio" href="#top"><img src="img/logo.jpg" alt="">Spicchio d'Oro</a>
+    <ul>
+      <li><a href="#forno">Il forno</a></li>
+      <li><a href="#menu">Menù</a></li>
+      <li><a href="#locale">Il locale</a></li>
+      <li><a href="#serate">Serate</a></li>
+      <li><a href="#dove">Dove siamo</a></li>
+    </ul>
+    <a class="btn btn-oro" href="#prenota">Prenota</a>
+    <button class="burger" aria-label="Apri il menù di navigazione" aria-expanded="false" aria-controls="menu-mobile">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+    </button>
+  </div>
+</nav>
+<div class="menu-mobile" id="menu-mobile">
+  <a href="#forno">Il forno</a>
+  <a href="#menu">Menù</a>
+  <a href="#locale">Il locale</a>
+  <a href="#serate">Serate</a>
+  <a href="#dove">Dove siamo</a>
+  <a class="btn btn-oro" href="#prenota">Prenota un tavolo</a>
+</div>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-foto"><img src="img/forno.jpg" alt="Una pizza appena sfornata davanti alla bocca del forno a legna" fetchpriority="high"></div>
+    <div class="wrap">
+      <span class="stato" data-stato><span class="dot" hidden></span><span class="txt">Mer–Dom · 19–24</span></span>
+      <h1>Spicchio d'Oro</h1>
+      <div class="eyebrow" style="margin-top:14px">Pizza · Pub · Cucina</div>
+      <p class="lead">Pizza dal forno a legna, cucina romagnola, burger e birra alla spina a San&nbsp;Savino di&nbsp;Fusignano.</p>
+      <div class="hero-azioni">
+        <a class="btn btn-oro" href="#prenota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Prenota un tavolo</a>
+        <a class="btn btn-vetro" href="#menu">Guarda il menù</a>
+      </div>
+      <div class="hero-info">
+        <div><b>Via San Savino 50</b>Fusignano (RA)</div>
+        <div><b>Mercoledì – Domenica</b>dalle 19 alle 24</div>
+        <div><b><a href="tel:+393275554423">327 555 4423</a></b>telefono e WhatsApp</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ IL FORNO ============ -->
+  <section id="forno">
+    <div class="wrap split">
+      <div class="foto rivela">
+        <img src="img/fuoco.jpg" alt="Il fuoco acceso sotto la cappa del forno" loading="lazy" style="object-position:50% 62%">
+        <div class="piccola"><img src="img/forno.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 75%"></div>
+      </div>
+      <div class="rivela">
+        <div class="eyebrow">Il forno a legna</div>
+        <h2 class="titolo">Leggera, profumata, <em>fragrante</em> ad ogni morso.</h2>
+        <p class="lead">Lenta maturazione, passione artigianale e ingredienti selezionati: pomodoro Cirio, fiordilatte, bufala campana DOP, crudo di Parma. Ogni pizza esce dal forno a legna, e l'impasto lo scegli tu.</p>
+        <div class="impasti" data-impasti></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPECIALITÀ ============ -->
+  <section class="firma" id="specialita">
+    <div class="wrap">
+      <div class="rivela">
+        <div class="eyebrow">Il cuore del locale</div>
+        <h2 class="titolo">Le nostre <em>specialità</em>.</h2>
+        <p class="lead">Una per ogni parte del menù: quelle che nel menù del locale portano il cuore.</p>
+      </div>
+      <div class="carte" data-carte></div>
+      <div class="carte-nota rivela"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.3 0 3.6 1.4 4.5 2.6l1.5 1.9 1.5-1.9c.9-1.2 2.2-2.6 4.5-2.6 3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>Il cuore nel menù segna i piatti della casa.</div>
+    </div>
+  </section>
+
+  <!-- ============ MENÙ ============ -->
+  <section id="menu">
+    <div class="wrap">
+      <div class="menu-testa rivela">
+        <div>
+          <div class="eyebrow">Il menù</div>
+          <h2 class="titolo">Dal forno, dalla cucina, <em>dal bancone</em>.</h2>
+        </div>
+        <label class="cerca">
+          <span class="sr">Cerca nel menù</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" placeholder="Cerca un piatto o un ingrediente" data-cerca autocomplete="off">
+        </label>
+      </div>
+      <div class="schede" role="tablist" aria-label="Sezioni del menù" data-schede></div>
+      <div data-pannelli></div>
+      <p class="menu-note">Coperto €1,50. Per informazioni sugli allergeni chiedere al personale (Reg. UE 1169/2011). I prezzi sono in euro.</p>
+    </div>
+  </section>
+
+  <!-- ============ IL LOCALE ============ -->
+  <section class="locale" id="locale">
+    <div class="wrap">
+      <div class="rivela">
+        <div class="eyebrow">Il locale</div>
+        <h2 class="titolo">Una sala, una veranda, <em>un bancone</em>.</h2>
+        <p class="lead">La parete verde con il neon «Let your light shine», la veranda vetrata sul marmo nero e oro, il bancone del pub. Per una cena tranquilla, una pizza con gli amici o una birra a fine serata.</p>
+      </div>
+      <div class="mosaico rivela">
+        <figure><img src="img/sala.jpg" alt="La sala con la parete verde e il neon Let your light shine" loading="lazy"><figcaption>La sala</figcaption></figure>
+        <figure><img src="img/veranda.jpg" alt="La veranda vetrata con il pavimento in marmo nero e oro" loading="lazy"><figcaption>La veranda</figcaption></figure>
+        <figure><img src="img/fuoco.jpg" alt="Il fuoco sotto la cappa" loading="lazy" style="object-position:50% 60%"><figcaption>Il fuoco</figcaption></figure>
+        <figure><img src="img/bancone.jpg" alt="Il bancone con la scritta luminosa Spicchio d'Oro" loading="lazy" style="object-position:50% 55%"><figcaption>Il bancone</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERATE ============ -->
+  <section id="serate">
+    <div class="wrap">
+      <div class="rivela">
+        <div class="eyebrow">Buon cibo, buona musica, tanta allegria</div>
+        <h2 class="titolo">Le <em>serate</em>.</h2>
+        <p class="lead">Musica dal vivo, spettacoli e cene a tema. Scegli la serata e prenota il tavolo su WhatsApp, con la data già scritta.</p>
+      </div>
+      <div data-serate></div>
+    </div>
+  </section>
+
+  <!-- ============ PRENOTA ============ -->
+  <section class="prenota" id="prenota">
+    <div class="wrap split">
+      <div class="rivela">
+        <div class="eyebrow">Su WhatsApp</div>
+        <h2 class="titolo">Prenota il tuo <em>tavolo</em>.</h2>
+        <p class="lead">Scegli giorno, ora e quante persone siete: il messaggio è già pronto, basta premere invia. Ti rispondiamo noi per confermare.</p>
+        <div class="prenota-alt">
+          <a href="tel:+393275554423">
+            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+            <span><div class="k">Preferisci chiamare?</div><div class="v">327 555 4423</div></span>
+          </a>
+        </div>
+      </div>
+      <form class="modulo rivela" data-modulo novalidate>
+        <div class="gruppo">
+          <span class="etichetta" id="l-giorno">Giorno</span>
+          <div class="fila" data-giorni role="group" aria-labelledby="l-giorno"></div>
+        </div>
+        <div class="gruppo">
+          <span class="etichetta" id="l-ora">Ora</span>
+          <div class="fila avvolta" data-ore role="group" aria-labelledby="l-ora"></div>
+        </div>
+        <div class="gruppo">
+          <span class="etichetta" id="l-pers">Persone</span>
+          <div class="fila avvolta" data-persone role="group" aria-labelledby="l-pers"></div>
+        </div>
+        <div class="gruppo">
+          <label class="etichetta" for="nome">Nome <span style="text-transform:none;letter-spacing:0;font-weight:400">(facoltativo)</span></label>
+          <input class="campo" id="nome" data-nome placeholder="A nome di…" autocomplete="name" maxlength="60">
+        </div>
+        <div class="riepilogo" aria-live="polite" data-riepilogo></div>
+        <a class="btn btn-oro" data-wa href="https://wa.me/393275554423" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
+          Invia su WhatsApp
+        </a>
+        <p class="nota">Nessun dato viene salvato: il messaggio parte dal tuo WhatsApp.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ DOVE SIAMO ============ -->
+  <section id="dove">
+    <div class="wrap">
+      <div class="rivela">
+        <div class="eyebrow">San Savino · Fusignano</div>
+        <h2 class="titolo">Dove <em>siamo</em>.</h2>
+      </div>
+      <div class="dove-griglia">
+        <div class="rivela">
+          <ul class="orari" data-orari></ul>
+          <div class="contatti">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA" target="_blank" rel="noopener">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+              <span><div class="k">Indirizzo · indicazioni stradali</div><div class="v">Via San Savino 50, Fusignano (RA)</div></span>
+            </a>
+            <a href="tel:+393275554423">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+              <span><div class="k">Telefono e WhatsApp</div><div class="v">327 555 4423</div></span>
+            </a>
+            <a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">
+              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+              <span><div class="k">Instagram · serate e novità</div><div class="v">@spicchiodoro</div></span>
+            </a>
+          </div>
+        </div>
+        <div class="mappa rivela" data-mappa>
+          <img src="img/veranda.jpg" alt="" loading="lazy">
+          <div class="sopra">
+            <div class="eyebrow">Spicchio d'Oro</div>
+            <div class="indir">Via San Savino 50<br>Fusignano (RA)</div>
+            <button class="btn btn-vetro" type="button" data-mostra-mappa>Mostra la mappa</button>
+            <p>La mappa è di Google: si carica solo se la apri.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="piede">
+      <div>
+        <img class="logo" src="img/logo.jpg" alt="" loading="lazy">
+        <div class="nome">Spicchio d'Oro</div>
+        <div class="eyebrow" style="margin-top:10px">Pizza · Pub · Cucina</div>
+      </div>
+      <div>
+        <h4>Vieni a trovarci</h4>
+        <p>Via San Savino 50<br>Fusignano (RA)<br><br>Mercoledì – Domenica, 19–24<br>Lunedì e martedì chiuso</p>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href="tel:+393275554423">327 555 4423</a></li>
+          <li><a href="https://wa.me/393275554423" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="#prenota">Prenota un tavolo</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legale">
+      <span>© <span data-anno>2026</span> Spicchio d'Oro · P.IVA da inserire</span>
+      <span>Privacy e cookie policy · da inserire</span>
+    </div>
+  </div>
+</footer>
+
+<!-- barra mobile -->
+<div class="barra" aria-hidden="true">
+  <a class="btn btn-vetro" href="tel:+393275554423" tabindex="-1" aria-label="Chiama">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+  </a>
+  <a class="btn btn-vetro" href="#menu" tabindex="-1">Menù</a>
+  <a class="btn btn-oro" href="#prenota" tabindex="-1">Prenota</a>
+</div>
+
+<script>
+/* ==========================================================================
+   SERATE — per aggiornarle basta modificare questa lista (come nella card).
+   data: 'AAAA-MM-GG' · titolo · dettagli · foto (facoltativa, in img/serate/)
+   Le serate passate spariscono da sole il giorno dopo.
+   ========================================================================== */
+const SERATE = [
+  { data: '2026-10-07', titolo: 'Il Cervellone',         dettagli: '',                                               foto: 'serate/cervellone.jpg' },
+  { data: '2026-10-16', titolo: 'Spettacolo brasiliano', dettagli: '',                                               foto: 'serate/brasiliano.jpg' },
+  { data: '2026-10-22', titolo: 'Paella e sangria',      dettagli: '23€ a persona, musica dal vivo con Renato Ricci', foto: 'serate/paella.jpg' },
+  { data: '2026-10-31', titolo: 'Halloween',             dettagli: 'Live show di Alessio Creatura',                   foto: 'serate/halloween.jpg' },
+  { data: '2026-11-27', titolo: 'Pier e Martina',        dettagli: 'Live show',                                       foto: 'serate/pier-martina.jpg' },
+];
+
+/* Il locale */
+const WHATSAPP = '393275554423';
+const GIORNI_APERTI = [3, 4, 5, 6, 0];            // mer, gio, ven, sab, dom
+const APRE = 19, CHIUDE = 24;
+const ORARI_PRENOTA = ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
+const PERSONE = ['1', '2', '3', '4', '5', '6', '7', '8', '9+'];
+const MOSTRA_PREZZI = true;
+
+/* IL MENÙ — lo stesso della card NFC (public/spicchiodoro/index.html).
+   Se cambia lì, va cambiato anche qui.
+   Piatto: [nome, descrizione, prezzo, { q: quantità, c: cuore, t: formati }] */
+const IMPASTI = [
+  ['Ruota di carro', '+€3,50', 'Una stesa d’autore da 50 cm di diametro, per chi ama la pizza tradizionale in grande formato.'],
+  ['Multicereale', '+€2', 'Cereali tostati e farine integrali: gusto più ricco e rustico, spiccata digeribilità.'],
+  ['Stesa', '+€2,50', ''],
+];
+const MENU = [
+  { id: 'pizze', nome: 'Pizze',
+    lead: 'Cotte nel forno a legna. Lenta maturazione, passione artigianale e ingredienti selezionati. Impasti speciali: ruota di carro +€3,50, multicereale +€2, stesa +€2,50.',
+    sezioni: [
+      { titolo: 'Le classiche', piatti: [
+        ['Margherita', 'Pomodoro Cirio, fiordilatte, basilico', '6'],
+        ['Marinara', 'Pomodoro Cirio, aglio, origano, olio', '5'],
+        ['Napoli', 'Pomodoro Cirio, fiordilatte, acciughe, origano', '8'],
+        ['Diavola', 'Pomodoro Cirio, fiordilatte, salame piccante', '8,50'],
+        ['Wurstel e patatine', 'Pomodoro Cirio, fiordilatte, wurstel, patatine fritte Extra Wonders', '9'],
+        ['Capricciosa', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, funghi freschi, carciofi, salsiccia', '10'],
+        ['Quattro stagioni', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, funghi freschi, carciofi, olive', '10'],
+        ['Romana', 'Pomodoro Cirio, fiordilatte, acciughe, capperi, origano', '9'],
+        ['Vegetariana', 'Pomodoro Cirio, fiordilatte, verdure miste al forno', '9'],
+        ['Tonno cipolla', 'Pomodoro Cirio, fiordilatte, tonno, cipolla', '8,50'],
+        ['Crudo', 'Pomodoro Cirio, fiordilatte, crudo di Parma in uscita', '9'],
+        ['Speck e gorgonzola', 'Pomodoro Cirio, fiordilatte, speck, gorgonzola', '10'],
+        ['Speck e provola', 'Pomodoro Cirio, fiordilatte, speck, provola', '10'],
+        ['Trevigiana', 'Pomodoro Cirio, fiordilatte, radicchio, pancetta arrotolata', '9'],
+        ['Boscaiola', 'Pomodoro Cirio, fiordilatte, porcini, pancetta arrotolata, grana', '11'],
+        ['Affumicata', 'Pomodoro Cirio, fiordilatte, pancetta arrotolata, scamorza', '10'],
+        ['Manara caibo', 'Pomodoro Cirio, fiordilatte, salame piccante, cipolla, gorgonzola, olive nere', '11'],
+        ['Pataca', 'Pomodoro Cirio, fiordilatte, salsiccia, patate al forno', '9'] ] },
+      { titolo: 'Della casa', piatti: [
+        ['Spicchio d’oro', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, patate al forno, salsiccia, grana a scaglie', '11', { c: true }],
+        ['Duchessa', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, rucola, grana, aceto balsamico', '13'],
+        ['Rustica caramellata', 'Pomodoro Cirio, fiordilatte, pancetta arrotolata, cipolla caramellata, grana a scaglie in cottura', '10'],
+        ['Speciale', 'Pomodoro Cirio, bufala campana DOP, pomodorini, basilico', '9,50'],
+        ['Campestre', 'Pomodoro Cirio, funghi freschi, bufala campana DOP, in uscita: crudo di Parma, pomodorini, basilico', '13'],
+        ['Golosa', 'Pomodoro, fior di latte, pancetta, porcini, scamorza, patate al forno', '13'],
+        ['Tartufata', 'Crema di tartufo, fior di latte, pancetta, grana', '14'],
+        ['Sottobosco', 'Fior di latte, patate al forno, scamorza, in uscita: speck, ciuffetti di crema ai porcini', '13'],
+        ['Calorosa', 'Fior di latte, patate al forno, scamorza, porchetta artigianale', '14'] ] },
+      { titolo: 'Con la burrata', piatti: [
+        ['Sogno di Parma', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, burrata 100 g, rucola', '12'],
+        ['Delizia', 'Datterini, fiordilatte, in uscita: mortadella Favola, burrata 100 g, granella di pistacchi', '12'],
+        ['Regina', 'Datterini, fiordilatte, in uscita: burrata 100 g, basilico, olio d’oliva', '10'],
+        ['San Savino', 'Datterini, fiordilatte, salsiccia, in uscita: crudo di Parma, rucola, parmigiano a scaglie, glassa d’aceto balsamico', '14'],
+        ['Burrata suprema', 'Pomodoro Cirio, fiordilatte, salsiccia, in uscita: burrata 125 g, velatura d’olio tartufato', '13'],
+        ['Fico d’oro', 'Crema di fichi, fiordilatte, in uscita: crudo di Parma, chiazze di squacquerone', '13'],
+        ['Nocina', 'Crema ai porcini, fiordilatte, in uscita: crudo di Parma, burrata 125 g, cascata di noci croccanti', '14'],
+        ['Cirio special', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, burrata 100 g, rucola', '14'],
+        ['Oasi', 'Crema di basilico, fior di latte, in uscita: crudo di Parma, gocce di bufala, datterini, basilico', '15'],
+        ['Ligure', 'Fior di latte, patate schiacciate, salsiccia, scamorza, in uscita: stracciatella di burrata, datterini, crema di basilico', '15'],
+        ['Focosa', 'Fior di latte, porchetta artigianale, datterini, in uscita: burrata 125 g, gocce di pesto di basilico', '16'],
+        ['Crudo tartufata', 'Fior di latte, in uscita: crudo di Parma, stracciatella di burrata, crema al tartufo, olio extra vergine d’oliva', '16'] ] }] },
+  { id: 'cucina', nome: 'Cucina',
+    lead: 'Antipasti, primi e secondi della tradizione, con il gnocco fritto fatto in casa.',
+    sezioni: [
+      { titolo: 'Per cominciare', piatti: [
+        ['Tagliere rustico', 'Crudo di Parma, porchetta artigianale, salame Felino, mortadella Favola, gnocco fritto fatto in casa', '16'],
+        ['Crostini misti', 'Spinaci, melanzane, funghi, salsiccia, tuorlo e pancetta', '10', { q: '5 pz' }],
+        ['Degustazione di formaggi', 'Con squacquerone, miele e gnocco fritto', '16'] ] },
+      { titolo: 'Primi', piatti: [
+        ['Cappelletti', 'Al ragù oppure panna e prosciutto', '12'],
+        ['Garganelli alla zingara', 'Peperoni, funghi e pancetta', '12'],
+        ['Tagliatelle', 'Funghi porcini', '12'],
+        ['Spätzle', 'Crema di parmigiano, funghi e speck', '12', { c: true }] ] },
+      { titolo: 'Secondi', piatti: [
+        ['Arrosticini casarecci', 'Salsa di pomodoro alle erbe aromatiche e patate al forno', '16'],
+        ['Stinco', 'Arrosto con patate al forno', '16'],
+        ['Cotoletta', 'Maxi cotoletta di maiale da 300 g con patate al forno', '18'] ] }] },
+  { id: 'burger', nome: 'Burger',
+    lead: 'Hamburger di manzo 100% italiano e di chianina, pollo selezionato, sempre preparati al momento. Ogni hamburger è servito con le patate Extra Wonders.',
+    sezioni: [
+      { piatti: [
+        ['Maestro junior', 'Burger da 100 g di manzo 100% italiano, bacon, cheddar', '10'],
+        ['Chicken burger', 'Filetto di pollo croccante da 200 g, insalata iceberg, pomodoro, cheddar, maionese, bacon', '13'],
+        ['Chianina burger', 'Chianina 200 g, insalata iceberg, bacon, cheddar, salsa BBQ', '13'] ] },
+      { titolo: 'Sfizi e contorni', piatti: [
+        ['Patatine fritte, patate al forno o gnocco fritto', '', '5'],
+        ['Jalapeños', '', '7'],
+        ['Anelli di cipolla', '', '7'] ] }] },
+  { id: 'dolci', nome: 'Dolci',
+    sezioni: [
+      { titolo: 'Dalla pizzeria', piatti: [
+        ['Spicchio al bacio', 'Pizza con mascarpone artigianale, giro di crema alla nocciola, spolverata di zucchero a velo', '13', { c: true }],
+        ['Sbriciol’Oro', 'Pizza con Nutella, granella di nocciole, zucchero a velo', '13'] ] },
+      { titolo: 'Dalla cucina', piatti: [
+        ['Bombette d’oro', 'Tris di bignè con diversa farcitura a seconda della disponibilità', '8'],
+        ['Zuppa inglese', '', '7'],
+        ['Crema catalana', '', '6'],
+        ['Mascarpone', 'Con cioccolato', '6'],
+        ['Sorbetto al limone artigianale', '', '5'] ] }] },
+  { id: 'bar', nome: 'Bar e birre',
+    lead: 'Cocktail e birre alla spina, al tavolo o al bancone.',
+    sezioni: [
+      { titolo: 'Cocktail', piatti: [
+        ['Il Dorato', 'Vodka, limoncello, ananas', '5', { c: true }],
+        ['Spritz Aperol', 'Prosecco, Aperol', '5'],
+        ['Spritz Campari', 'Prosecco, Campari', '7'],
+        ['Gin tonic', 'Gin, tonica', '7'],
+        ['Gin tonic premium', 'Gin premium, tonica', '10'],
+        ['Moscow mule', 'Vodka, limone, zenzero', '8'],
+        ['Negroni', 'Martini, Campari, gin', '8'],
+        ['Americano', 'Martini, Campari, angostura, soda', '8'],
+        ['Hugo', 'Prosecco, sciroppo di fiori di sambuco', '5'],
+        ['Mojito', 'Lime, zucchero, menta, rum, soda', '8'] ] },
+      { titolo: 'Alla spina', piatti: [
+        ['Heineken', 'Lager chiara olandese dal 5%, fresca e leggera', '', { t: [['1,5 l', '14,50'], ['1 l', '9,50'], ['0,5 l', '5'], ['0,25 l', '3']] }],
+        ['Erdinger Weizen', 'Birra di frumento tedesca al 5,3%, note delicate di banana e chiodi di garofano', '', { t: [['1 l', '13,50'], ['0,5 l', '7'], ['0,3 l', '4']] }],
+        ['Affligem Rouge', 'Rossa belga dall’8%, corpo pieno, sentori di frutti rossi e caramello', '', { t: [['1 l', '15,50'], ['0,5 l', '8'], ['0,33 l', '5']] }],
+        ['Coca-Cola', '', '', { t: [['grande', '9'], ['media', '4'], ['piccola', '3']] }],
+        ['Vino frizzante bianco o rosso', '', '', { t: [['1 l', '9,50'], ['0,5 l', '5,50'], ['quartino', '3']] }] ] },
+      { titolo: 'Bevande', piatti: [
+        ['Acqua naturale o gassata', '0,75 l', '2,50'],
+        ['Coca-Cola, Coca-Cola Zero, Sprite', 'Lattina', '3'],
+        ['Fanta arancia', 'Lattina 0,33 l', '3'],
+        ['Red Bull', '', '3,50'],
+        ['Fuze Tea pesca o limone', '0,4 l', '3,50'],
+        ['IPA Lagunitas', '0,33 l', '5'],
+        ['Messina', '0,33 l', '4'],
+        ['Erdinger Weizen', '0,5 l', '7,50'],
+        ['Ichnusa non filtrata', '0,33 l', '4'],
+        ['Ceres', '0,33 l', '4'],
+        ['Guinness', '0,33 l', '6'] ] },
+      { titolo: 'Caffetteria e liquori', nota: 'Per rum, grappe e whisky chiedere al personale.', piatti: [
+        ['Caffè', '', '2'],
+        ['Caffè ginseng', '', '2,50'],
+        ['Infusi', '', '2,50'],
+        ['Amari e liquori', '', '4'] ] }] },
+];
+
+/* ---------- utilità ---------- */
+document.documentElement.classList.remove('no-js');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
+const GIORNI_BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const CUORE = '<svg class="cuore" viewBox="0 0 24 24" fill="currentColor" aria-label="Piatto della casa"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.3 0 3.6 1.4 4.5 2.6l1.5 1.9 1.5-1.9c.9-1.2 2.2-2.6 4.5-2.6 3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const euro = (p) => (MOSTRA_PREZZI && p ? `€${p}` : '');
+const oggi0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const giornoDa = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const esteso = (d) => `${GIORNI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`;
+$('[data-anno]').textContent = new Date().getFullYear();
+
+/* ---------- nav ---------- */
+const nav = $('.nav'), barra = $('.barra'), burger = $('.burger'), mm = $('#menu-mobile');
+function onScroll() {
+  const y = window.scrollY;
+  nav.classList.toggle('piena', y > 40 || mm.classList.contains('aperto'));
+  barra.classList.toggle('su', y > window.innerHeight * .7);
+}
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+function menuMobile(aperto) {
+  mm.classList.toggle('aperto', aperto);
+  burger.setAttribute('aria-expanded', aperto);
+  burger.innerHTML = aperto
+    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>';
+  document.body.style.overflow = aperto ? 'hidden' : '';
+  onScroll();
+}
+burger.addEventListener('click', () => menuMobile(!mm.classList.contains('aperto')));
+$$('a', mm).forEach((a) => a.addEventListener('click', () => menuMobile(false)));
+addEventListener('keydown', (e) => { if (e.key === 'Escape') menuMobile(false); });
+
+/* ---------- aperto ora ---------- */
+function stato(now = new Date()) {
+  const g = now.getDay(), h = now.getHours();
+  const apertoOggi = GIORNI_APERTI.includes(g);
+  if (apertoOggi && h >= APRE && h < CHIUDE) return { aperto: true, testo: 'Aperto ora · fino alle 24' };
+  if (apertoOggi && h < APRE) return { aperto: false, testo: 'Oggi dalle 19:00' };
+  for (let i = 1; i <= 7; i++) {
+    const n = (g + i) % 7;
+    if (GIORNI_APERTI.includes(n)) return { aperto: false, testo: i === 1 ? 'Chiuso · domani dalle 19:00' : `Chiuso · riapriamo ${GIORNI[n]}` };
+  }
+}
+(function () {
+  const s = stato(), el = $('[data-stato]');
+  el.querySelector('.dot').hidden = !s.aperto;
+  el.querySelector('.txt').textContent = s.testo;
+  const oggi = new Date().getDay();
+  $('[data-orari]').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((g) => {
+    const aperto = GIORNI_APERTI.includes(g);
+    const nome = GIORNI[g][0].toUpperCase() + GIORNI[g].slice(1);
+    return `<li class="${aperto ? '' : 'chiuso'} ${g === oggi ? 'oggi' : ''}"><span>${nome}</span><span>${aperto ? '19:00 – 24:00' : 'Chiuso'}</span></li>`;
+  }).join('');
+})();
+
+/* ---------- impasti e specialità ---------- */
+$('[data-impasti]').innerHTML = IMPASTI.map(([n, p, d]) =>
+  `<div class="impasto"><span class="n">${esc(n)}</span><span class="p">${esc(p)}</span>${d ? `<span class="d">${esc(d)}</span>` : ""}</div>`).join('');
+
+(function () {
+  const carte = [];
+  MENU.forEach((scheda) => scheda.sezioni.forEach((sez) => sez.piatti.forEach((p) => {
+    if (p[3] && p[3].c) carte.push({ cat: sez.titolo && scheda.id !== 'pizze' ? sez.titolo : scheda.nome, p });
+  })));
+  $('[data-carte]').innerHTML = carte.map(({ cat, p }, i) => `
+    <article class="carta rivela" style="transition-delay:${i * .07}s">
+      <span class="cat">${esc(cat)}</span>${CUORE}
+      <h3>${esc(p[0])}</h3>
+      <p>${esc(p[1])}</p>
+      ${MOSTRA_PREZZI ? `<div class="p">€${esc(p[2])}</div>` : ''}
+    </article>`).join('');
+})();
+
+/* ---------- menù ---------- */
+function piatto([n, d, p, x = {}]) {
+  const taglie = x.t ? `<div class="taglie">${x.t.map(([f, pr]) => `<span>${esc(f)}${MOSTRA_PREZZI ? ` <b>€${esc(pr)}</b>` : ''}</span>`).join('')}</div>` : '';
+  return `<li data-testo="${esc((n + ' ' + d).toLowerCase())}">
+    <div class="riga-n"><span class="n">${x.c ? CUORE : ''}${esc(n)}${x.q ? `<small>${esc(x.q)}</small>` : ''}</span>${p && MOSTRA_PREZZI ? `<span class="punti"></span><span class="p">${euro(esc(p))}</span>` : ''}</div>
+    ${d ? `<div class="d">${esc(d)}</div>` : ''}${taglie}
+  </li>`;
+}
+const schede = $('[data-schede]'), pannelli = $('[data-pannelli]');
+schede.innerHTML = MENU.map((s, i) => `<button class="pill" role="tab" id="tab-${s.id}" aria-controls="pan-${s.id}" aria-selected="${i === 0}">${esc(s.nome)}</button>`).join('');
+pannelli.innerHTML = MENU.map((s, i) => `
+  <div class="pannello" role="tabpanel" id="pan-${s.id}" aria-labelledby="tab-${s.id}" ${i ? 'hidden' : ''}>
+    ${s.lead ? `<p class="intro">${esc(s.lead)}</p>` : ''}
+    ${s.sezioni.map((z) => `<div class="sezione">
+      ${z.titolo ? `<h3 class="sez-titolo">${esc(z.titolo)}</h3>` : ''}${z.nota ? `<p class="sez-nota">${esc(z.nota)}</p>` : ''}
+      <ul class="piatti">${z.piatti.map(piatto).join('')}</ul></div>`).join('')}
+  </div>`).join('') + '<p class="nessuno" hidden data-nessuno>Nessun piatto trovato. Prova con un altro ingrediente.</p>';
+
+let schedaAttiva = MENU[0].id;
+function mostraScheda(id, scorri) {
+  schedaAttiva = id;
+  $$('[role=tab]', schede).forEach((t) => t.setAttribute('aria-selected', t.id === 'tab-' + id));
+  $$('.pannello', pannelli).forEach((p) => { p.hidden = p.id !== 'pan-' + id; });
+  const tab = $('#tab-' + id);
+  schede.scrollTo({ left: tab.offsetLeft - 40, behavior: 'smooth' });
+  if (scorri) {
+    const top = $('#menu .schede').getBoundingClientRect().top;
+    if (top < 72) $('#menu').scrollIntoView();
+  }
+}
+schede.addEventListener('click', (e) => {
+  const t = e.target.closest('[role=tab]'); if (!t) return;
+  cerca.value = ''; filtra('');
+  mostraScheda(t.id.slice(4), true);
+});
+schede.addEventListener('keydown', (e) => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+  const tabs = $$('[role=tab]', schede), i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  n.focus(); n.click();
+});
+
+const cerca = $('[data-cerca]');
+function filtra(q) {
+  q = q.trim().toLowerCase();
+  if (!q) {
+    $$('.piatti li', pannelli).forEach((li) => { li.hidden = false; });
+    $$('.sezione', pannelli).forEach((s) => { s.hidden = false; });
+    $('[data-nessuno]').hidden = true;
+    mostraScheda(schedaAttiva);
+    return;
+  }
+  let tot = 0;
+  $$('.pannello', pannelli).forEach((p) => {
+    let n = 0;
+    $$('.sezione', p).forEach((s) => {
+      let k = 0;
+      $$('li', s).forEach((li) => { const ok = li.dataset.testo.includes(q); li.hidden = !ok; if (ok) k++; });
+      s.hidden = !k; n += k;
+    });
+    p.hidden = !n; tot += n;
+  });
+  $$('[role=tab]', schede).forEach((t) => t.setAttribute('aria-selected', 'false'));
+  $('[data-nessuno]').hidden = tot > 0;
+}
+cerca.addEventListener('input', () => filtra(cerca.value));
+
+/* ---------- serate ---------- */
+const prenotazione = { giorno: null, ora: '20:30', persone: '2', serata: null };
+(function () {
+  const o = oggi0();
+  const lista = SERATE.map((s) => ({ ...s, giorno: giornoDa(s.data) })).filter((s) => s.giorno >= o).sort((a, b) => a.giorno - b.giorno);
+  const box = $('[data-serate]');
+  if (!lista.length) {
+    box.innerHTML = `<div class="vuoto rivela"><div><h3>Nuove serate in arrivo.</h3><p>Le date escono prima su Instagram: seguici per non perderle.</p></div>
+      <a class="btn btn-vetro" href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">Seguici su Instagram</a></div>`;
+    return;
+  }
+  box.innerHTML = `<ul class="serate">${lista.map((s, i) => `
+    <li class="serata rivela" style="transition-delay:${i * .07}s">
+      ${s.foto ? `<div class="locandina"><img src="img/${s.foto}" alt="Locandina: ${esc(s.titolo)}" loading="lazy"></div>` : ''}
+      <div class="corpo">
+        <div class="quando"><span class="giorno">${s.giorno.getDate()}</span><span class="mese">${MESI_BREVI[s.giorno.getMonth()]} · ${GIORNI_BREVI[s.giorno.getDay()]}</span></div>
+        <h3>${esc(s.titolo)}</h3>
+        <div class="det">${esc(s.dettagli || '')}</div>
+        <a class="btn btn-oro" href="#prenota" data-serata="${i}">Prenota per questa serata</a>
+      </div>
+    </li>`).join('')}</ul>`;
+  $$('[data-serata]', box).forEach((b) => b.addEventListener('click', () => {
+    const s = lista[Number(b.dataset.serata)];
+    prenotazione.serata = s; prenotazione.giorno = s.giorno;
+    renderPrenota();
+  }));
+})();
+
+/* ---------- prenota ---------- */
+function prossimiGiorni(n = 14) {
+  const out = [], d = oggi0(), ora = new Date().getHours();
+  for (let i = 0; out.length < n && i < 40; i++) {
+    const g = new Date(d); g.setDate(d.getDate() + i);
+    if (!GIORNI_APERTI.includes(g.getDay())) continue;
+    if (i === 0 && ora >= 22) continue;
+    out.push(g);
+  }
+  return out;
+}
+const GIORNI_P = prossimiGiorni();
+prenotazione.giorno = GIORNI_P[0];
+function renderPrenota() {
+  const oggi = oggi0(), domani = new Date(oggi); domani.setDate(oggi.getDate() + 1);
+  let giorni = GIORNI_P.slice();
+  if (prenotazione.serata && !giorni.some((g) => g.getTime() === prenotazione.serata.giorno.getTime())) giorni.push(prenotazione.serata.giorno);
+  giorni.sort((a, b) => a - b);
+  $('[data-giorni]').innerHTML = giorni.map((g) => {
+    const etichetta = g.getTime() === oggi.getTime() ? 'Oggi' : g.getTime() === domani.getTime() ? 'Domani' : GIORNI_BREVI[g.getDay()];
+    return `<button type="button" class="pill giorno-p" aria-pressed="${prenotazione.giorno && g.getTime() === prenotazione.giorno.getTime()}" data-g="${g.getTime()}"><span class="g1">${etichetta}</span><span class="g2">${g.getDate()} ${MESI_BREVI[g.getMonth()]}</span></button>`;
+  }).join('');
+  $('[data-ore]').innerHTML = ORARI_PRENOTA.map((o) => `<button type="button" class="pill" aria-pressed="${o === prenotazione.ora}" data-o="${o}">${o}</button>`).join('');
+  $('[data-persone]').innerHTML = PERSONE.map((p) => `<button type="button" class="pill pers-p" aria-pressed="${p === prenotazione.persone}" data-p="${p}">${p}</button>`).join('');
+  aggiornaRiepilogo();
+}
+function aggiornaRiepilogo() {
+  const { giorno, ora, persone, serata } = prenotazione;
+  const pers = persone === '1' ? '1 persona' : persone === '9+' ? 'più di 8 persone' : `${persone} persone`;
+  $('[data-riepilogo]').innerHTML = `Un tavolo per <b>${pers}</b>, <b>${esteso(giorno)}</b> alle <b>${ora}</b>${serata ? `, per la serata <b>«${esc(serata.titolo)}»</b>` : ''}.`;
+  const nome = $('[data-nome]').value.trim();
+  const msg = `Ciao Spicchio d'Oro! Vorrei prenotare un tavolo per ${pers}, ${esteso(giorno)} alle ${ora}${serata ? `, per la serata "${serata.titolo}"` : ''}.${nome ? ` A nome ${nome}.` : ''} Grazie!`;
+  $('[data-wa]').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
+$('[data-modulo]').addEventListener('click', (e) => {
+  const b = e.target.closest('button.pill'); if (!b) return;
+  if (b.dataset.g) {
+    prenotazione.giorno = new Date(Number(b.dataset.g));
+    if (prenotazione.serata && prenotazione.serata.giorno.getTime() !== prenotazione.giorno.getTime()) prenotazione.serata = null;
+  }
+  if (b.dataset.o) prenotazione.ora = b.dataset.o;
+  if (b.dataset.p) prenotazione.persone = b.dataset.p;
+  const fila = b.parentElement;
+  $$('.pill', fila).forEach((x) => x.setAttribute('aria-pressed', x === b));
+  aggiornaRiepilogo();
+});
+$('[data-nome]').addEventListener('input', aggiornaRiepilogo);
+$('[data-modulo]').addEventListener('submit', (e) => e.preventDefault());
+renderPrenota();
+
+/* ---------- mappa su richiesta ---------- */
+$('[data-mostra-mappa]').addEventListener('click', () => {
+  const m = $('[data-mappa]');
+  m.innerHTML = '<iframe title="Mappa: Spicchio d\'Oro, Via San Savino 50, Fusignano" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA&output=embed"></iframe>';
+});
+
+/* ---------- comparsa allo scroll ---------- */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((voci) => voci.forEach((v) => { if (v.isIntersecting) { v.target.classList.add('in'); io.unobserve(v.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.rivela').forEach((el) => io.observe(el));
+} else {
+  $$('.rivela').forEach((el) => el.classList.add('in'));
+}
+</script>
+</body>
+</html>
