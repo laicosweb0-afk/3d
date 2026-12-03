@@ -21,10 +21,10 @@ dal basso sale la luce calda del forno.
 | Bazar | Spicchio d'Oro |
 |---|---|
 | «Marhaba.» · BENVENUTO | «Ciao.» · BENVENUTO |
-| BAZAR · filo d'oro · MARRAKECH · SHOWROOM ARREDAMENTO · LUGO | SPICCHIO · filo d'oro · D'ORO · PIZZA · PUB · CUCINA · FUSIGNANO |
-| barra in alto: marchio in linea e silenziatore | marchio in linea, a sinistra il pallino aperto/chiuso, a destra «chiama» |
+| BAZAR · filo d'oro · MARRAKECH, in tipografia | il logo vero del locale, con un riflesso di luce |
+| barra in alto: marchio in linea e silenziatore | il logo, a sinistra il pallino aperto/chiuso, a destra «chiama» |
 | «Il tuo salotto ti aspetta.» | «Il tuo tavolo ti aspetta.» |
-| riquadri *Divani*, *Poltrone* con il carosello 3D | *Pizze*, *Cucina*, *Dolci e bar*, *Il locale*, *Serate*, *Dove siamo* |
+| riquadri *Divani*, *Poltrone* con il carosello 3D | *Il locale* e *Serate* col carosello; *Pizze*, *Cucina*, *Dolci e bar* a lista; *Dove siamo* |
 | la scheda che sale dal basso, cuore «Aggiungi ai preferiti» | la scheda del piatto, con prezzo, impasti e cuore |
 | barra in basso: preferiti · IL TUO STILE → | preferiti · PRENOTA → |
 | i preferiti finiscono sulla tessera | i preferiti finiscono nel messaggio WhatsApp: «Vorremmo assaggiare: …» |
@@ -33,18 +33,16 @@ L'apertura si vede una volta per visita (chi ricarica entra subito), si
 salta con un tocco e non c'è con «riduci movimento». Su computer la
 vetrina si apre in due colonne.
 
-## Le carte dei piatti, senza foto
+## I piatti, senza foto
 
-Le foto dei piatti non ci sono ancora, quindi le carte del carosello sono il
-menù in tipografia: categoria, icona a tratto d'oro (lo spicchio, il piatto,
-il burger, la coppa, il boccale), nome, ingredienti, prezzo; «Della casa»
-sui piatti con il cuore nel menù. L'ultima carta di ogni carosello apre il
-menù completo. Il riquadro *Il locale* usa le foto vere.
+Le foto dei piatti non ci sono ancora: niente carte disegnate, i piatti sono
+liste pulite (nome, «Della casa», ingredienti, prezzo) che aprono la scheda.
+Il carosello 3D resta dove ci sono foto vere: *Il locale* e *Serate*.
+L'apertura («Ciao. Benvenuto», poi il logo) e la barra usano il logo vero.
 
 Quando arriva una foto: copiarla in `img/piatti/` (JPG 1200 px, qualità 70)
 e aggiungere `foto` al piatto nel `MENU`, per esempio
-`['Nocina', '…', '14', { foto: 'nocina.jpg' }]`. La carta e la scheda
-mostrano la foto al posto della tipografia.
+`['Nocina', '…', '14', { foto: 'nocina.jpg' }]`: la scheda del piatto la mostra in testa.
 
 ## Cosa si aggiorna, e dove
 
