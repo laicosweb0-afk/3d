@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it" class="no-js">
+<html lang="it" class="intro-on">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#120F0C">
+<meta name="theme-color" content="#110E0C">
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex, nofollow">
 <title>Spicchio d'Oro — Pizza · Pub · Cucina a Fusignano</title>
@@ -17,10 +17,8 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/jpeg" href="img/icona.jpg">
 <link rel="apple-touch-icon" href="img/icona.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
-<link rel="preload" as="image" href="img/forno.jpg">
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-300.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/poppins-500.woff2" crossorigin>
 
 <script type="application/ld+json">
 {
@@ -37,547 +35,459 @@
 }
 </script>
 
+<!-- L'apertura deve coprire la pagina dal primo fotogramma: stili critici qui. -->
+<style>
+  html, body { margin: 0; background: #110E0C; }
+  html.intro-on body { overflow: hidden; }
+  html:not(.intro-on) .intro { display: none; }
+</style>
+<script>
+  // L'apertura si vede una volta per visita: chi ricarica o torna indietro
+  // entra subito. Con «riduci movimento» non si vede mai.
+  try {
+    if (sessionStorage.getItem('sdo-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.remove('intro-on');
+    }
+  } catch (e) {}
+</script>
+
 <style>
 /* ==========================================================================
    SPICCHIO D'ORO — il sito
-   Stessa palette della card NFC: nero caldo, oro, panna. Le foto vere del
-   locale sono le protagoniste; un solo pieno oro per schermata.
+   La stessa direzione della card di Bazar Marrakech: «Apple, se progettasse
+   il sito di una pizzeria romagnola». Apple dà lo spazio, la gerarchia, le
+   superfici e le interazioni; lo Spicchio dà l'oro del suo logo, il nero
+   caldo del locale e la luce del forno.
+
+   - Superfici scure appena differenziate: la profondità viene da lì.
+   - Vetro quasi impercettibile solo su ciò che galleggia.
+   - Raggi 20 · 24 · 28. Titoli semibold con crenatura stretta, etichette
+     piccole in maiuscolo spaziato. Movimento fra 200 e 400ms.
+   - Un solo pieno oro per schermata: la prossima cosa da fare.
    ========================================================================== */
+@font-face { font-family: 'Poppins'; font-weight: 300; font-style: normal; font-display: swap; src: url('fonts/poppins-300.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 400; font-style: normal; font-display: swap; src: url('fonts/poppins-400.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 500; font-style: normal; font-display: swap; src: url('fonts/poppins-500.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins'; font-weight: 600; font-style: normal; font-display: swap; src: url('fonts/poppins-600.woff2') format('woff2'); }
+
 :root {
-  --nero: #120F0C;
-  --superficie: #1B1713;
-  --elevata: #241F1A;
-  --linea: rgba(244, 238, 227, .09);
-  --vetro: rgba(18, 15, 12, .72);
-  --oro: #D3AE63;
-  --oro-chiaro: #E9CD8E;
-  --panna: #F4EEE3;
-  --grigio: #B4ABA0;
-  --grigio-tenue: #8C847A;
+  --nero: #15110F;
+  --nero-fondo: #110E0C;
+  --superficie: #211B17;
+  --elevata: #29221D;
+  --vetro: rgba(33, 27, 23, .72);
+  --vetro-bordo: rgba(242, 235, 221, .08);
+  --crema: #F2EBDD;
+  --crema-tenue: rgba(242, 235, 221, .62);
+  --oro: #D9B66E;               /* l'oro del logo */
+  --grigio: #AAA59E;
+  --grigio-tenue: #8E8A84;
   --verde: #6FCF8E;
-  --oro-testo: linear-gradient(180deg, #F1DCA6 0%, #E9CD8E 35%, #D3AE63 100%);
-  --morbido: cubic-bezier(.22, 1, .36, 1);
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --gutter: clamp(16px, 5vw, 48px);
-  --max: 1180px;
+  --linea: rgba(242, 235, 221, .08);
+  --ombra: 0 24px 60px -24px rgba(0, 0, 0, .45);
+  --ombra-foto: 0 28px 60px -28px rgba(0, 0, 0, .6);
+  --filo: linear-gradient(90deg, rgba(142, 116, 72, .15) 0%, #8E7448 18%, #D9B66E 50%, #8E7448 82%, rgba(142, 116, 72, .15) 100%);
+  /* Il nero del locale e, dal basso, la luce del forno. */
+  --mesh:
+    radial-gradient(90% 40% at 50% 104%, rgba(217, 182, 110, .09) 0%, rgba(217, 182, 110, 0) 70%),
+    radial-gradient(70% 30% at 50% 0%, rgba(217, 140, 70, .05) 0%, rgba(217, 140, 70, 0) 70%),
+    linear-gradient(180deg, #15110F 0%, #110E0C 100%);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --dur: 380ms;
+  --dur-fast: 200ms;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--nero); color: var(--panna); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body {
+  color: var(--crema); background: var(--mesh) var(--nero-fondo); background-attachment: fixed;
+  font: 400 16px/1.5 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; color: inherit; }
+button, input { font: inherit; color: inherit; font-size: 16px; }
 button { background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 8px; }
-::selection { background: rgba(211, 174, 99, .35); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+::selection { background: rgba(217, 182, 110, .35); }
 
-.eyebrow { font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--oro); }
-.titolo { margin: 16px 0 0; font: 500 clamp(36px, 5.2vw, 60px)/1.05 var(--serif); letter-spacing: -.01em; text-wrap: balance; }
-.titolo em { font-style: italic; background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.lead { margin: 20px 0 0; max-width: 34em; font-size: clamp(16px, 1.6vw, 18.5px); color: rgba(244, 238, 227, .82); text-wrap: pretty; }
-section { padding: clamp(80px, 11vw, 140px) 0; }
+/* ---------- il marchio ----------
+   Ricostruito in tipografia come quello del Bazar: SPICCHIO in crema
+   spaziato, il filo d'oro che sfuma ai capi, D'ORO in oro, e nell'apertura
+   la riga del logo, PIZZA · PUB · CUCINA. */
+.marchio { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; user-select: none; }
+.marchio-nome { font-size: 2.3em; font-weight: 500; color: var(--crema); letter-spacing: .3em; margin-right: -.3em; }
+.filo { display: block; width: 8.2em; height: 1px; margin: .9em 0 .85em; background: var(--filo); }
+.marchio-sotto { font-size: 1em; font-weight: 500; color: var(--oro); letter-spacing: .5em; margin-right: -.5em; }
+.marchio-riga { font-size: .56em; font-weight: 400; color: var(--grigio); letter-spacing: .26em; margin-right: -.26em; margin-top: 2.6em; white-space: nowrap; }
+.marchio-linea { flex-direction: row; align-items: center; gap: .9em; }
+.marchio-linea .marchio-nome { font-size: 1.3em; font-weight: 600; letter-spacing: .24em; margin-right: -.24em; }
+.marchio-linea .filo { width: 1px; height: 1.5em; margin: 0; background: linear-gradient(180deg, rgba(142, 116, 72, .15) 0%, #D9B66E 50%, rgba(142, 116, 72, .15) 100%); }
+.marchio-linea .marchio-sotto { font-size: .85em; letter-spacing: .34em; margin-right: -.34em; }
 
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 54px; padding: 0 26px; border-radius: 16px; white-space: nowrap;
-  font: 600 16px/1 var(--sans); transition: transform .3s var(--morbido), background-color .3s, box-shadow .3s;
+/* ---------- l'apertura ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 300; background: linear-gradient(180deg, #16120F 0%, #0D0A08 100%);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: opacity .55s ease, transform .6s cubic-bezier(.4, 0, .2, 1);
 }
-.btn:active { transform: scale(.97); }
-.btn svg { width: 19px; height: 19px; flex: none; }
-.btn-oro { background: linear-gradient(180deg, #E9CD8E 0%, #D3AE63 100%); color: #1A140C; box-shadow: 0 14px 34px -14px rgba(211, 174, 99, .65), inset 0 1px 0 rgba(255, 255, 255, .35); }
-.btn-oro:hover { box-shadow: 0 18px 40px -12px rgba(211, 174, 99, .8), inset 0 1px 0 rgba(255, 255, 255, .35); }
-.btn-vetro { background: rgba(244, 238, 227, .08); border: 1px solid rgba(244, 238, 227, .18); color: var(--panna); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-.btn-vetro:hover { background: rgba(244, 238, 227, .14); }
+.intro.via { opacity: 0; transform: translateY(-28px); pointer-events: none; }
+.intro-saluto { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.intro-ciao, .intro-benvenuto { opacity: 0; transform: translateY(10px); transition: opacity .7s cubic-bezier(.2, 1, .3, 1), transform .7s cubic-bezier(.2, 1, .3, 1); }
+.intro-ciao { font-size: 58px; font-weight: 300; letter-spacing: -.01em; color: var(--oro); line-height: 1.1; }
+.intro-benvenuto { margin-top: .9rem; font-size: 15px; font-weight: 400; letter-spacing: .42em; margin-right: -.42em; text-transform: uppercase; transition-delay: .35s; }
+.intro-saluto.show > * { opacity: 1; transform: none; }
+.intro-saluto.hide > * { opacity: 0; transform: translateY(-6px); transition-duration: .4s; transition-delay: 0s; }
+.intro-marchio { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 19px; }
+.intro-marchio[hidden] { display: none; }
+.intro-marchio .marchio-nome { animation: nome-entra 1.1s cubic-bezier(.2, 1, .3, 1) both; }
+@keyframes nome-entra { from { opacity: 0; letter-spacing: .5em; margin-right: -.5em; } to { opacity: 1; letter-spacing: .3em; margin-right: -.3em; } }
+.intro-marchio .filo { animation: filo-apre .9s cubic-bezier(.5, 0, .2, 1) .45s both; }
+@keyframes filo-apre { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro-marchio .marchio-sotto { animation: riga-entra .7s ease 1.05s both; }
+.intro-marchio .marchio-riga { animation: riga-entra .7s ease 1.45s both; }
+@keyframes riga-entra { from { opacity: 0; transform: translateY(6px); } }
 
-/* ---------- NAV ---------- */
-.nav {
-  position: fixed; z-index: 50; top: 0; left: 0; right: 0; height: 72px;
-  transition: background-color .4s, border-color .4s, -webkit-backdrop-filter .4s, backdrop-filter .4s;
-  border-bottom: 1px solid transparent;
-}
-.nav.piena { background: var(--vetro); border-bottom-color: var(--linea); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
-.nav .wrap { height: 100%; display: flex; align-items: center; gap: 32px; }
-.marchio { display: flex; align-items: center; gap: 12px; font: 500 20px/1 var(--serif); }
-.marchio img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(233, 205, 142, .35); }
-.nav ul { list-style: none; margin: 0 0 0 auto; padding: 0; display: flex; gap: 30px; }
-.nav ul a { font: 500 14.5px/1 var(--sans); color: rgba(244, 238, 227, .78); transition: color .2s; }
-.nav ul a:hover { color: var(--oro-chiaro); }
-.nav .btn { height: 42px; padding: 0 18px; border-radius: 13px; font-size: 14.5px; }
-.burger { display: none; width: 44px; height: 44px; margin-left: auto; border-radius: 12px; place-items: center; }
-.burger svg { width: 24px; height: 24px; }
-@media (max-width: 900px) {
-  .nav ul, .nav .btn { display: none; }
-  .burger { display: grid; }
-}
-.menu-mobile {
-  position: fixed; z-index: 49; inset: 0; padding: 104px var(--gutter) 40px; background: rgba(18, 15, 12, .97);
-  display: flex; flex-direction: column; gap: 6px; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s linear .35s;
-}
-.menu-mobile.aperto { opacity: 1; visibility: visible; transition: opacity .35s; }
-.menu-mobile a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--linea); font: 500 30px/1.1 var(--serif); }
-.menu-mobile .btn { margin-top: 28px; }
+/* ---------- la pagina ---------- */
+.pagina { width: 100%; max-width: 620px; margin: 0 auto; padding: calc(1.5rem + env(safe-area-inset-top, 0px)) 1.5rem calc(7rem + env(safe-area-inset-bottom, 0px)); }
+html:not(.intro-on) .pagina { animation: step-up var(--dur) var(--ease) both; }
+@keyframes step-up { from { opacity: 0; transform: translateY(10px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 
-/* ---------- HERO ---------- */
-.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
-.hero-foto { position: absolute; inset: 0; z-index: -1; }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 60%; animation: zoom 9s var(--morbido) both; }
-@keyframes zoom { from { transform: scale(1.1); } to { transform: none; } }
-.hero-foto::after {
-  content: ''; position: absolute; inset: 0;
-  background:
-    linear-gradient(90deg, rgba(18, 15, 12, .94) 0%, rgba(18, 15, 12, .78) 38%, rgba(18, 15, 12, .15) 72%, rgba(18, 15, 12, .3) 100%),
-    linear-gradient(180deg, rgba(18, 15, 12, .5) 0%, transparent 22%, transparent 78%, var(--nero) 100%);
+.barra-top { height: 32px; display: grid; grid-template-columns: 32px 1fr 32px; align-items: center; justify-items: center; font-size: 13px; }
+.tondo {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--vetro); border: 1px solid var(--vetro-bordo); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  color: var(--crema); transition: transform 160ms var(--ease);
 }
-.hero h1 { margin: 22px 0 0; font: 600 clamp(52px, 9vw, 112px)/.95 var(--serif); letter-spacing: -.02em; background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
-.hero .lead { max-width: 26em; font-size: clamp(17px, 1.9vw, 21px); }
-.hero-azioni { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
-.stato { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(18, 15, 12, .55); border: 1px solid var(--linea); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font: 500 13px/1 var(--sans); }
-.stato .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--verde); box-shadow: 0 0 0 3px rgba(111, 207, 142, .18); }
+.tondo:active { transform: scale(.92); }
+.tondo svg { width: 14px; height: 14px; }
+.tondo .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--grigio-tenue); }
+.tondo .dot.aperto { background: var(--verde); box-shadow: 0 0 0 3px rgba(111, 207, 142, .18); }
+
+.testa { margin-top: 2.25rem; padding: 0 .25rem; }
+.testa .cta { margin-top: 1.25rem; }
+.h1 { margin: 0; font-size: clamp(2.25rem, 9vw, 2.75rem); font-weight: 600; line-height: 1.08; letter-spacing: -.03em; }
+.info { margin: .875rem 0 0; display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; font-size: .875rem; color: var(--grigio); }
+.punto-oro { width: 3px; height: 3px; border-radius: 50%; background: var(--oro); }
+.stato { display: inline-flex; align-items: center; gap: .45rem; }
+.stato .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--verde); }
 .stato .dot[hidden] { display: none; }
-.hero-info { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px 36px; color: var(--grigio); font-size: 14.5px; }
-.hero-info b { display: block; color: var(--panna); font-weight: 500; }
-@media (max-width: 700px) {
-  .hero { align-items: flex-end; padding-bottom: 48px; }
-  .hero-foto img { object-position: 50% 70%; }
-  .hero-foto::after { background: linear-gradient(180deg, rgba(18, 15, 12, .55) 0%, rgba(18, 15, 12, .1) 22%, rgba(18, 15, 12, .55) 48%, rgba(18, 15, 12, .95) 72%, var(--nero) 100%); }
-  .hero-azioni .btn { flex: 1 1 auto; }
-  .hero-info { margin-top: 36px; }
+
+.vetrina { margin-top: 2rem; display: grid; gap: 16px; }
+
+/* ---------- pulsanti ---------- */
+.pill, .cta {
+  appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 36px; padding: 0 1rem; border-radius: 980px;
+  border: 1px solid var(--vetro-bordo); background: var(--vetro); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  color: var(--crema); font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; white-space: nowrap;
+  transition: transform 160ms var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
+.cta { min-height: 44px; padding: 0 1.375rem; font-size: .75rem; }
+.pill:active, .cta:active { transform: scale(.96); }
+.pill:hover, .cta:hover { background: var(--elevata); }
+.piena { background: var(--oro); border-color: var(--oro); color: var(--nero); }
+.piena:hover { background: var(--oro); filter: brightness(1.05); }
+.pill svg, .cta svg { width: 12px; height: 12px; }
+.cta-larga { width: 100%; }
 
-/* ---------- STORIA / FORNO ---------- */
-.split > * { min-width: 0; }
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 96px); align-items: center; }
-.split .foto { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--superficie); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); }
-.split .foto img { width: 100%; height: 100%; object-fit: cover; }
-.split .foto .piccola { position: absolute; right: 18px; bottom: 18px; width: 38%; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .8), 0 0 0 4px var(--nero); }
-.impasti { margin-top: 36px; display: grid; gap: 12px; }
-.impasto { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; padding: 20px 22px; border-radius: 20px; background: var(--superficie); border: 1px solid var(--linea); }
-.impasto .n { font: 500 20px/1.25 var(--serif); }
-.impasto .p { font: 500 15px/1.7 var(--sans); color: var(--oro-chiaro); justify-self: end; font-variant-numeric: tabular-nums; }
-.impasto .d { grid-column: 1 / -1; font-size: 14.5px; color: var(--grigio); }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } .split .foto { aspect-ratio: 4 / 4.4; } }
-
-/* ---------- SPECIALITÀ ---------- */
-.firma { background: var(--superficie); }
-.carte { margin-top: 52px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.carta { position: relative; padding: 28px 24px 26px; border-radius: 24px; background: var(--elevata); border: 1px solid var(--linea); display: flex; flex-direction: column; }
-.carta .cat { font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--grigio-tenue); }
-.carta .cuore { position: absolute; top: 24px; right: 22px; width: 20px; height: 20px; color: var(--oro); }
-.carta h3 { margin: 18px 0 0; font: 500 26px/1.15 var(--serif); }
-.carta p { margin: 10px 0 0; font-size: 14.5px; color: var(--grigio); flex: 1; }
-.carta .p { margin-top: 20px; font: 500 18px/1 var(--sans); color: var(--oro-chiaro); }
-.carte-nota { margin-top: 22px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--grigio-tenue); }
-.carte-nota svg { width: 15px; height: 15px; color: var(--oro); }
-@media (max-width: 1000px) { .carte { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .carte { grid-template-columns: 1fr; } }
-
-/* ---------- MENÙ ---------- */
-.menu-testa { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
-.schede {
-  position: sticky; top: 72px; z-index: 10; margin: 44px calc(var(--gutter) * -1) 0; padding: 14px var(--gutter);
-  background: rgba(18, 15, 12, .9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--linea);
+/* ---------- il riquadro, come nella vetrina del Bazar ---------- */
+.riquadro {
+  text-align: left; overflow: hidden; padding: 1.625rem 0 1.375rem; border-radius: 28px;
+  background: var(--superficie); border: 1px solid var(--linea);
+  box-shadow: 0 1px 0 rgba(242, 235, 221, .04) inset, var(--ombra);
 }
+.riquadro-testa { padding: 0 1.5rem; }
+.riquadro-titolo { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -.03em; }
+.riquadro-sotto { margin: .3rem 0 0; font-size: .875rem; color: var(--grigio); }
+
+/* Il binario: scorrimento vero, agganciato al centro; le copertine si
+   sovrappongono e il 3D lo scrive lo script a ogni fotogramma. */
+.binario {
+  --w: 196px;
+  position: relative;
+  display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  padding: 1.375rem calc(50% - var(--w) / 2) 2.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.binario::-webkit-scrollbar { display: none; }
+.posto { position: relative; flex: none; width: var(--w); scroll-snap-align: center; }
+.posto + .posto { margin-left: -36px; }
+.carta3d {
+  position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; text-align: left;
+  background: #2C241D; box-shadow: var(--ombra-foto); filter: brightness(var(--luce, 1)); will-change: transform;
+  -webkit-box-reflect: below 6px linear-gradient(transparent 70%, rgba(255, 255, 255, .14));
+}
+.carta3d img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.14); pointer-events: none; user-select: none; }
+.etichetta-foto {
+  position: absolute; bottom: 9px; right: 9px; padding: .2rem .5rem; border-radius: 99px;
+  background: rgba(22, 18, 15, .55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: .625rem; font-weight: 500; letter-spacing: .04em;
+}
+.carta3d .casa {
+  position: absolute; top: 10px; left: 10px; padding: .2rem .55rem; border-radius: 99px; background: var(--oro); color: var(--nero);
+  font-size: .5625rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.carta3d .cuore-su { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; color: #E0614A; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .5)); }
+.carta3d .cuore-su[hidden] { display: none; }
+
+/* La carta di un piatto senza foto: il menù in tipografia, su un fondo
+   caldo con la luce del forno. Quando arriva la foto, prende il suo posto. */
+.carta-menu {
+  position: absolute; inset: 0; display: flex; flex-direction: column; padding: 1.25rem 1.15rem 1.1rem;
+  background:
+    radial-gradient(120% 70% at 50% 118%, rgba(217, 140, 70, .30) 0%, rgba(217, 140, 70, 0) 60%),
+    radial-gradient(90% 60% at 80% -10%, rgba(217, 182, 110, .14) 0%, rgba(217, 182, 110, 0) 60%),
+    linear-gradient(170deg, #332A21 0%, #241D17 100%);
+  box-shadow: inset 0 0 0 1px rgba(217, 182, 110, .16); border-radius: inherit;
+}
+.carta-menu .cat { font-size: .5625rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+.carta3d:has(.casa) .carta-menu .cat { visibility: hidden; }
+.carta-menu .icona { width: 44px; height: 44px; margin: auto 0 .9rem; color: var(--oro); }
+.carta-menu .icona svg { width: 100%; height: 100%; }
+.carta-menu .nome { font-size: 1.3rem; font-weight: 600; line-height: 1.1; letter-spacing: -.02em; }
+.carta-menu .ingr { margin-top: .45rem; font-size: .72rem; line-height: 1.45; color: var(--crema-tenue); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.carta-menu .prezzo { margin-top: .7rem; font-size: .9rem; font-weight: 500; color: var(--oro); }
+.carta-menu.tutto { justify-content: flex-end; background: radial-gradient(100% 60% at 50% 115%, rgba(217, 182, 110, .22) 0%, rgba(217, 182, 110, 0) 65%), linear-gradient(170deg, #2A231C 0%, #1D1814 100%); }
+.carta-menu.tutto .cat { margin-bottom: auto; }
+.carta-menu.tutto .nome { font-size: 1.5rem; }
+.carta-menu.tutto .freccia { margin-top: .9rem; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--oro); color: var(--nero); }
+.carta-menu.tutto .freccia svg { width: 14px; height: 14px; }
+
+/* Il piatto in centro: nome, ingredienti, poi contatore e azione. */
+.prodotto { padding: 0 1.5rem; }
+.prodotto-in { min-height: 4.6rem; animation: prodotto-in 320ms var(--ease) both; }
+@keyframes prodotto-in { from { opacity: 0; transform: translateY(6px); filter: blur(4px); } }
+.prodotto-nome { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.prodotto-meta { margin: .3rem 0 0; font-size: .875rem; color: var(--grigio); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prodotto-barra { margin-top: 1.125rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.prodotto-conta { font-size: .75rem; font-weight: 500; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.prodotto-conta .sep { color: var(--grigio-tenue); margin: 0 .15em; }
+
+/* ---------- il riquadro senza carosello ---------- */
+.riquadro-corpo { padding: 1.25rem 1.5rem 0; }
+.righe { list-style: none; margin: 0; padding: 0; }
+.righe li + li { border-top: 1px solid var(--linea); }
+.riga { display: flex; align-items: center; gap: 14px; padding: 14px 0; }
+.riga .ico { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(217, 182, 110, .1); color: var(--oro); align-self: flex-start; }
+.riga .ico svg { width: 17px; height: 17px; }
+.riga .t { flex: 1; min-width: 0; }
+.riga .k { font-size: .75rem; color: var(--grigio-tenue); }
+.riga .v { font-size: .9375rem; font-weight: 500; }
+.riga .chev { width: 14px; height: 14px; color: var(--grigio-tenue); align-self: center; }
+.riga .chev svg { width: 100%; height: 100%; }
+.orari { margin: .75rem 0 0; padding: 0; list-style: none; font-size: .8125rem; color: var(--crema-tenue); }
+.orari li { display: flex; justify-content: space-between; padding: .3rem 0; font-variant-numeric: tabular-nums; }
+.orari li.chiuso { color: var(--grigio-tenue); }
+.orari li.oggi { color: var(--crema); font-weight: 500; }
+.orari li.oggi span:first-child::after { content: ' · oggi'; color: var(--oro); font-weight: 400; }
+.foto-larga { position: relative; margin: 1.375rem 1.5rem 0; border-radius: 20px; overflow: hidden; aspect-ratio: 16 / 10; box-shadow: var(--ombra-foto); }
+.foto-larga > img { width: 100%; height: 100%; object-fit: cover; }
+.foto-larga .logo { position: absolute; left: 14px; bottom: 14px; width: 58px; height: 58px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(217, 182, 110, .35), 0 8px 24px -8px rgba(0, 0, 0, .8); }
+.vuoto { margin: 1.25rem 1.5rem 0; padding: 1.1rem 1.2rem; border-radius: 20px; background: var(--elevata); font-size: .875rem; color: var(--crema-tenue); }
+.vuoto b { display: block; color: var(--crema); font-weight: 600; font-size: 1rem; margin-bottom: .2rem; }
+.azioni { display: flex; flex-wrap: wrap; gap: .5rem; padding: 1.25rem 1.5rem 0; }
+
+/* ---------- il piede ---------- */
+.piede { margin-top: 3rem; text-align: center; font-size: 12px; }
+.piede .indir { margin: 1.25rem 0 0; font-size: .8125rem; line-height: 1.6; color: var(--grigio); }
+.piede .ig { margin: .6rem 0 0; font-size: .875rem; color: var(--oro); }
+.piede .legale { margin: 1.5rem 0 0; font-size: .6875rem; color: var(--grigio-tenue); line-height: 1.6; }
+
+/* ---------- la barra in basso ---------- */
+.dock {
+  position: fixed; z-index: 30; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: calc(100% - 24px); max-width: 596px; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 8px 8px 8px 20px; border-radius: 24px;
+  background: var(--vetro); border: 1px solid var(--vetro-bordo); -webkit-backdrop-filter: blur(20px) saturate(1.2); backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: var(--ombra);
+}
+html:not(.intro-on) .dock { animation: dock-in 420ms var(--ease) 200ms both; }
+@keyframes dock-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+.dock-info { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; font-size: .8125rem; font-weight: 500; color: var(--crema-tenue); text-align: left; }
+.dock-info svg { width: 16px; height: 16px; color: var(--oro); flex: none; }
+.dock-info span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock .pill { min-height: 40px; padding: 0 1.125rem; }
+
+/* ---------- il foglio che sale dal basso ---------- */
+.velo {
+  position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(10, 8, 6, .5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  animation: velo-in 280ms var(--ease) both;
+}
+.velo.via { animation: velo-out 260ms ease both; }
+@keyframes velo-in { from { opacity: 0; } }
+@keyframes velo-out { to { opacity: 0; } }
+.foglio {
+  position: relative; width: 100%; max-width: 620px; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--superficie); border-radius: 28px 28px 0 0; border-top: 1px solid var(--vetro-bordo);
+  padding-bottom: env(safe-area-inset-bottom, 0px); animation: foglio-in 400ms var(--ease) both;
+}
+.velo.via .foglio { animation: foglio-out 260ms cubic-bezier(.4, 0, 1, 1) both; }
+@keyframes foglio-in { from { transform: translateY(100%); } }
+@keyframes foglio-out { to { transform: translateY(100%); } }
+.maniglia { position: absolute; top: 7px; left: 50%; z-index: 3; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: rgba(242, 235, 221, .3); }
+.chiudi { position: absolute; top: 14px; right: 14px; z-index: 3; }
+.foglio-testo { padding: 1.25rem 1.5rem 2rem; }
+.foglio-testo.alto { padding-top: 3.25rem; }
+.eyebrow { margin: 0 0 .5rem; font-size: .6875rem; font-weight: 500; text-transform: uppercase; letter-spacing: .2em; color: var(--oro); }
+.foglio-nome { margin: 0; font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.foglio-nome small { font-size: .9rem; color: var(--oro); font-weight: 500; letter-spacing: 0; }
+.foglio-riga { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.55; color: var(--crema-tenue); }
+.chip { list-style: none; margin: 1.125rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip li { padding: .35rem .75rem; border-radius: 99px; border: 1px solid var(--linea); font-size: .8125rem; color: var(--crema-tenue); }
+.chip li b { font-weight: 500; color: var(--oro); }
+.foglio-prezzo { margin-top: 1.25rem; font-size: 1.75rem; font-weight: 300; color: var(--oro); }
+.cuore {
+  margin-top: 1.5rem; min-height: 44px; padding: 0 1.25rem; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--vetro-bordo); background: var(--elevata);
+  font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  transition: transform 160ms var(--ease), background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.cuore svg { width: 16px; height: 16px; }
+.cuore:active { transform: scale(.96); }
+.cuore.pieno { background: var(--oro); border-color: var(--oro); color: var(--nero); }
+.foglio-nota { margin: 1.5rem 0 0; font-size: .8125rem; line-height: 1.6; color: var(--grigio); }
+
+/* la galleria di foto nel foglio */
+.galleria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.galleria::-webkit-scrollbar { display: none; }
+.galleria figure { flex: none; width: 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; aspect-ratio: 4 / 5; max-height: 62dvh; background: #1A1512; }
+.galleria img { width: 100%; height: 100%; object-fit: cover; }
+.galleria.contenute img { object-fit: contain; }
+.punti { display: flex; align-items: center; justify-content: center; gap: 7px; padding: .875rem 0 .25rem; }
+.punti button { width: 7px; height: 7px; border-radius: 4px; background: rgba(242, 235, 221, .25); transition: width 220ms var(--ease), background-color 220ms var(--ease); }
+.punti button[aria-current='true'] { width: 18px; background: var(--oro); }
+.punti span { margin-left: .5rem; font-size: .6875rem; color: var(--grigio-tenue); font-variant-numeric: tabular-nums; }
+
+/* il menù completo nel foglio */
+.schede { position: sticky; top: 0; z-index: 2; display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: 3.25rem 1.5rem .9rem; background: var(--superficie); border-bottom: 1px solid var(--linea); }
 .schede::-webkit-scrollbar { display: none; }
-.pill { flex: none; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--linea); background: var(--superficie); font: 500 14.5px/1 var(--sans); color: rgba(244, 238, 227, .8); white-space: nowrap; transition: background-color .25s, color .25s; }
-.pill:hover { color: var(--panna); border-color: rgba(244, 238, 227, .25); }
-.pill[aria-selected="true"], .pill[aria-pressed="true"] { background: var(--panna); color: #17120D; border-color: var(--panna); }
-.pannello { padding-top: 36px; animation: sale .5s var(--morbido); }
+.scheda-pill { flex: none; min-height: 36px; padding: 0 1rem; border-radius: 99px; border: 1px solid var(--linea); background: var(--elevata); font-size: .8125rem; font-weight: 500; color: var(--crema-tenue); }
+.scheda-pill[aria-selected='true'] { background: var(--crema); border-color: var(--crema); color: var(--nero); }
+.pannello { padding: .5rem 1.5rem 0; }
 .pannello[hidden] { display: none; }
-@keyframes sale { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.pannello > .intro { max-width: 46em; color: var(--grigio); font-size: 16px; margin: 0 0 8px; }
-.sez-titolo { margin: 40px 0 6px; font: 600 12px/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--oro); }
-.sez-nota { margin: 6px 0 0; font-size: 14px; color: var(--grigio-tenue); }
-.piatti { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(32px, 6vw, 80px); }
-.piatti li { padding: 20px 0; border-bottom: 1px solid var(--linea); break-inside: avoid; }
-.riga-n { display: flex; align-items: baseline; gap: 12px; }
-.riga-n .n { font: 500 20px/1.3 var(--serif); }
-.riga-n .n small { font: 500 12px/1 var(--sans); color: var(--oro); letter-spacing: .06em; margin-left: 6px; }
-.riga-n .punti { flex: 1; border-bottom: 1px dotted rgba(244, 238, 227, .18); transform: translateY(-4px); min-width: 16px; }
-.riga-n .p { flex: none; font: 500 16px/1 var(--sans); color: var(--oro-chiaro); font-variant-numeric: tabular-nums; }
-.piatti .d { margin-top: 6px; font-size: 14.5px; line-height: 1.5; color: var(--grigio); }
-.piatti .cuore { width: 15px; height: 15px; margin-right: 8px; vertical-align: -1px; color: var(--oro); display: inline; }
-.taglie { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
-.taglie span { height: 30px; padding: 0 11px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: var(--superficie); border: 1px solid var(--linea); font-size: 13px; color: var(--grigio); }
-.taglie b { font-weight: 500; color: var(--oro-chiaro); }
-.cerca { position: relative; width: min(100%, 340px); }
-.cerca input { width: 100%; height: 48px; padding: 0 16px 0 44px; border-radius: 14px; border: 1px solid var(--linea); background: var(--superficie); font-size: 15px; }
-.cerca input::placeholder { color: var(--grigio-tenue); }
-.cerca svg { position: absolute; left: 15px; top: 50%; width: 18px; height: 18px; margin-top: -9px; color: var(--grigio-tenue); pointer-events: none; }
-.nessuno { padding: 40px 0; color: var(--grigio); }
-.menu-note { margin-top: 36px; font-size: 13.5px; color: var(--grigio-tenue); }
-@media (max-width: 760px) { .piatti { grid-template-columns: 1fr; } }
+.pannello .intro-p { margin: .9rem 0 0; font-size: .875rem; line-height: 1.55; color: var(--grigio); }
+.sez { margin: 1.75rem 0 .25rem; font-size: .6875rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
+.sez-nota { margin: .2rem 0 0; font-size: .8125rem; color: var(--grigio-tenue); }
+.piatti { list-style: none; margin: 0; padding: 0; }
+.piatti li { padding: .95rem 0; border-bottom: 1px solid var(--linea); }
+.piatti li:last-child { border-bottom: 0; }
+.p-riga { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.p-nome { font-size: 1rem; font-weight: 500; }
+.p-nome small { margin-left: .4rem; font-size: .6875rem; color: var(--oro); letter-spacing: .06em; }
+.p-nome .cuore-mini { display: inline-block; width: 12px; height: 12px; margin-right: .35rem; color: var(--oro); }
+.p-nome .cuore-mini svg { width: 100%; height: 100%; vertical-align: -1px; }
+.p-dx { flex: none; display: inline-flex; align-items: center; }
+.p-prezzo { font-size: .9375rem; font-weight: 500; color: var(--oro); font-variant-numeric: tabular-nums; }
+.p-desc { margin-top: .2rem; font-size: .8125rem; line-height: 1.5; color: var(--grigio); padding-right: 2.5rem; }
+.formati { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.formati span { padding: .2rem .6rem; border-radius: 99px; border: 1px solid var(--linea); font-size: .75rem; color: var(--grigio); }
+.formati b { font-weight: 500; color: var(--oro); }
+.p-cuore { margin-left: .35rem; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: rgba(242, 235, 221, .22); transition: color var(--dur-fast) var(--ease), transform 160ms var(--ease); }
+.p-cuore:active { transform: scale(.85); }
+.p-cuore svg { width: 15px; height: 15px; }
+.p-cuore[aria-pressed='true'] { color: #E0614A; }
+.menu-nota { margin: 1.5rem 1.5rem 0; font-size: .75rem; line-height: 1.6; color: var(--grigio-tenue); }
+.impasti { margin-top: 1rem; display: grid; gap: .5rem; }
+.impasto { padding: .8rem 1rem; border-radius: 16px; background: var(--elevata); font-size: .8125rem; line-height: 1.5; color: var(--grigio); }
+.impasto b { color: var(--crema); font-weight: 500; font-size: .9375rem; }
+.impasto i { font-style: normal; color: var(--oro); margin-left: .4rem; }
 
-/* ---------- IL LOCALE ---------- */
-.locale { background: var(--superficie); }
-.mosaico { margin-top: 52px; display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 16px; }
-.mosaico figure { margin: 0; position: relative; border-radius: 24px; overflow: hidden; background: var(--elevata); }
-.mosaico figure:first-child { grid-row: 1 / 3; }
-.mosaico figure:nth-child(4) { grid-column: 2 / 4; }
-.mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--morbido); }
-.mosaico figure:hover img { transform: scale(1.04); }
-.mosaico figcaption { position: absolute; left: 16px; bottom: 16px; height: 32px; padding: 0 13px; display: inline-flex; align-items: center; border-radius: 999px; background: var(--vetro); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); font: 500 13px/1 var(--sans); }
-@media (max-width: 860px) {
-  .mosaico { grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
-  .mosaico figure:first-child { grid-row: span 2; }
-  .mosaico figure:nth-child(4) { grid-column: 1 / -1; }
-}
-
-/* ---------- SERATE ---------- */
-.serate { list-style: none; margin: 52px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
-.serata { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; background: var(--superficie); border: 1px solid var(--linea); }
-.serata .locandina { aspect-ratio: 4 / 3; background: var(--elevata); }
-.serata .locandina img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.serata .corpo { padding: 22px; display: flex; flex-direction: column; flex: 1; }
-.serata .quando { display: flex; align-items: baseline; gap: 10px; }
-.serata .giorno { font: 600 40px/1 var(--serif); background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.serata .mese { font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
-.serata h3 { margin: 12px 0 0; font: 500 24px/1.2 var(--serif); }
-.serata .det { margin-top: 6px; font-size: 14.5px; color: var(--grigio); flex: 1; }
-.serata .btn { margin-top: 20px; height: 48px; font-size: 15px; }
-.vuoto { margin-top: 52px; padding: 48px 32px; border-radius: 28px; background: var(--superficie); border: 1px solid var(--linea); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; }
-.vuoto h3 { margin: 0; font: 500 28px/1.2 var(--serif); }
-.vuoto p { margin: 8px 0 0; color: var(--grigio); }
-@media (max-width: 700px) { .vuoto { grid-template-columns: 1fr; padding: 32px 24px; } }
-
-/* ---------- PRENOTA ---------- */
-.prenota { position: relative; overflow: hidden; isolation: isolate; }
-.prenota::before { content: ''; position: absolute; inset: 0; z-index: -2; background: url('img/fuoco.jpg') 50% 62% / cover no-repeat; }
-.prenota::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(18, 15, 12, .96) 0%, rgba(18, 15, 12, .88) 50%, rgba(18, 15, 12, .7) 100%); }
-.modulo { padding: clamp(24px, 4vw, 40px); border-radius: 28px; background: rgba(27, 23, 19, .82); border: 1px solid var(--linea); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9); }
-.modulo .gruppo + .gruppo { margin-top: 24px; }
-.modulo .etichetta { display: block; margin-bottom: 12px; font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--grigio); }
-.fila { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+/* la prenotazione */
+.gruppo { margin-top: 1.5rem; }
+.gruppo .etichetta { display: block; margin-bottom: .7rem; font-size: .6875rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--grigio); }
+.fila { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin: 0 -1.5rem; padding: 0 1.5rem; }
 .fila::-webkit-scrollbar { display: none; }
 .fila.avvolta { flex-wrap: wrap; overflow: visible; }
-.pill.giorno-p { height: 64px; min-width: 72px; padding: 0 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; border-radius: 18px; }
-.giorno-p .g1 { font: 600 14px/1 var(--sans); }
-.giorno-p .g2 { font: 500 12px/1 var(--sans); opacity: .65; }
-.pill.pers-p { min-width: 50px; padding: 0 14px; }
-.campo { width: 100%; height: 50px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--linea); background: var(--elevata); font-size: 15.5px; }
-.campo::placeholder { color: var(--grigio-tenue); }
-.riepilogo { margin-top: 28px; padding: 18px 20px; border-radius: 18px; background: rgba(211, 174, 99, .08); border: 1px solid rgba(211, 174, 99, .2); font: 500 18px/1.45 var(--serif); }
-.riepilogo b { font-weight: 500; color: var(--oro-chiaro); }
-.modulo .btn { margin-top: 20px; width: 100%; }
-.modulo .nota { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: var(--grigio-tenue); }
-.prenota-alt { margin-top: 36px; display: grid; gap: 12px; max-width: 26em; }
-.prenota-alt a { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 18px; background: rgba(244, 238, 227, .05); border: 1px solid var(--linea); transition: background-color .25s; }
-.prenota-alt a:hover { background: rgba(244, 238, 227, .09); }
-.ico { flex: none; width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(211, 174, 99, .12); color: var(--oro); }
-.ico svg { width: 19px; height: 19px; }
-.k { font-size: 13px; color: var(--grigio-tenue); line-height: 1.3; }
-.v { font: 500 16px/1.35 var(--sans); }
-
-/* ---------- DOVE ---------- */
-.dove-griglia { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 64px); align-items: start; margin-top: 52px; }
-.orari { margin: 0; padding: 0; list-style: none; border-radius: 24px; background: var(--superficie); border: 1px solid var(--linea); overflow: hidden; }
-.orari li { display: flex; justify-content: space-between; gap: 16px; padding: 15px 22px; font-size: 15.5px; }
-.orari li + li { border-top: 1px solid var(--linea); }
-.orari li.chiuso { color: var(--grigio-tenue); }
-.orari li.oggi { background: rgba(211, 174, 99, .08); }
-.orari li.oggi span:first-child::after { content: ' · oggi'; color: var(--oro); font-size: 13px; }
-.contatti { margin-top: 16px; display: grid; gap: 10px; }
-.contatti a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 18px; background: var(--superficie); border: 1px solid var(--linea); transition: border-color .25s; }
-.contatti a:hover { border-color: rgba(211, 174, 99, .35); }
-.mappa { position: relative; border-radius: 28px; overflow: hidden; aspect-ratio: 1 / 1; background: var(--superficie); border: 1px solid var(--linea); }
-.mappa > img { width: 100%; height: 100%; object-fit: cover; opacity: .5; }
-.mappa .sopra { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px; text-align: center; background: linear-gradient(180deg, rgba(18, 15, 12, .2), rgba(18, 15, 12, .75)); }
-.mappa .sopra .indir { font: 500 26px/1.2 var(--serif); }
-.mappa .sopra p { margin: 0; font-size: 13px; color: var(--grigio); max-width: 26em; }
-.mappa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-@media (max-width: 860px) { .dove-griglia { grid-template-columns: 1fr; } .mappa { aspect-ratio: 4 / 3.4; } }
-
-/* ---------- FOOTER ---------- */
-footer { padding: 72px 0 calc(40px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linea); }
-.piede { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
-.piede .logo { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(233, 205, 142, .3); }
-.piede .nome { margin-top: 18px; font: 500 30px/1.1 var(--serif); background: var(--oro-testo); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.piede h4 { margin: 0 0 14px; font: 600 11.5px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--oro); }
-.piede p, .piede li { margin: 0; color: var(--grigio); font-size: 15px; }
-.piede ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.piede a:hover { color: var(--oro-chiaro); }
-.legale { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--linea); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--grigio-tenue); }
-@media (max-width: 760px) { .piede { grid-template-columns: 1fr; } }
-
-/* barra mobile */
-.barra {
-  display: none; position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
-  padding: 8px; gap: 8px; border-radius: 22px; background: var(--vetro); border: 1px solid var(--linea);
-  -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .8); transform: translateY(150%); transition: transform .5s var(--morbido);
+.opt {
+  flex: none; min-height: 44px; min-width: 48px; padding: 0 1rem; border-radius: 14px; border: 1px solid var(--linea); background: var(--elevata);
+  font-size: .9375rem; color: var(--crema); transition: background-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-.barra.su { transform: none; }
-.barra .btn { height: 50px; padding: 0 16px; border-radius: 15px; font-size: 15px; }
-.barra .btn-oro { flex: 1; }
-@media (max-width: 700px) { .barra { display: flex; } footer { padding-bottom: 120px; } }
+.opt:active { transform: scale(.96); }
+.opt[aria-pressed='true'] { background: var(--crema); border-color: var(--crema); color: var(--nero); font-weight: 500; }
+.opt.giorno { min-height: 60px; min-width: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.opt.giorno .g1 { font-size: .8125rem; font-weight: 600; }
+.opt.giorno .g2 { font-size: .6875rem; opacity: .7; }
+.campo { width: 100%; height: 48px; padding: 0 1rem; border-radius: 14px; border: 1px solid var(--linea); background: var(--elevata); }
+.campo::placeholder { color: var(--grigio-tenue); }
+.riepilogo { margin-top: 1.5rem; padding: 1rem 1.1rem; border-radius: 18px; border: 1px solid rgba(217, 182, 110, .22); background: rgba(217, 182, 110, .06); font-size: .9375rem; line-height: 1.5; }
+.riepilogo b { color: var(--oro); font-weight: 500; }
+.riepilogo .voglie { display: block; margin-top: .4rem; font-size: .8125rem; color: var(--crema-tenue); }
+.foglio .cta-larga { margin-top: 1rem; }
+.cta-wa svg { width: 16px; height: 16px; }
 
-/* comparsa allo scroll */
-.rivela { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--morbido), transform 1s var(--morbido); }
-.rivela.in { opacity: 1; transform: none; }
-.no-js .rivela { opacity: 1; transform: none; }
+/* ---------- da tavolo in su: la vetrina si apre in due colonne ---------- */
+@media (min-width: 1000px) {
+  .pagina { max-width: 1180px; padding-left: 2.5rem; padding-right: 2.5rem; }
+  .barra-top { font-size: 14px; }
+  .testa { margin-top: 3.5rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  .testa .cta { margin-top: 0; }
+  .h1 { font-size: 3.75rem; }
+  .vetrina { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 2.5rem; }
+  .riquadro.largo { grid-column: 1 / -1; }
+  .riquadro.largo .binario { --w: 250px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
-  .rivela { opacity: 1; transform: none; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 </style>
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
-<nav class="nav" aria-label="Principale">
-  <div class="wrap">
-    <a class="marchio" href="#top"><img src="img/logo.jpg" alt="">Spicchio d'Oro</a>
-    <ul>
-      <li><a href="#forno">Il forno</a></li>
-      <li><a href="#menu">Menù</a></li>
-      <li><a href="#locale">Il locale</a></li>
-      <li><a href="#serate">Serate</a></li>
-      <li><a href="#dove">Dove siamo</a></li>
-    </ul>
-    <a class="btn btn-oro" href="#prenota">Prenota</a>
-    <button class="burger" aria-label="Apri il menù di navigazione" aria-expanded="false" aria-controls="menu-mobile">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-    </button>
-  </div>
-</nav>
-<div class="menu-mobile" id="menu-mobile">
-  <a href="#forno">Il forno</a>
-  <a href="#menu">Menù</a>
-  <a href="#locale">Il locale</a>
-  <a href="#serate">Serate</a>
-  <a href="#dove">Dove siamo</a>
-  <a class="btn btn-oro" href="#prenota">Prenota un tavolo</a>
+<!-- ============ APERTURA ============ -->
+<div class="intro" aria-hidden="true" title="Tocca per entrare">
+  <span class="intro-saluto"><span class="intro-ciao">Ciao.</span><span class="intro-benvenuto">Benvenuto</span></span>
+  <span class="intro-marchio" hidden>
+    <span class="marchio"><span class="marchio-nome">SPICCHIO</span><span class="filo"></span><span class="marchio-sotto">D'ORO</span><span class="marchio-riga">PIZZA · PUB · CUCINA · FUSIGNANO</span></span>
+  </span>
 </div>
 
-<main id="top">
-  <!-- ============ HERO ============ -->
-  <header class="hero">
-    <div class="hero-foto"><img src="img/forno.jpg" alt="Una pizza appena sfornata davanti alla bocca del forno a legna" fetchpriority="high"></div>
-    <div class="wrap">
-      <span class="stato" data-stato><span class="dot" hidden></span><span class="txt">Mer–Dom · 19–24</span></span>
-      <h1>Spicchio d'Oro</h1>
-      <div class="eyebrow" style="margin-top:14px">Pizza · Pub · Cucina</div>
-      <p class="lead">Pizza dal forno a legna, cucina romagnola, burger e birra alla spina a San&nbsp;Savino di&nbsp;Fusignano.</p>
-      <div class="hero-azioni">
-        <a class="btn btn-oro" href="#prenota"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Prenota un tavolo</a>
-        <a class="btn btn-vetro" href="#menu">Guarda il menù</a>
-      </div>
-      <div class="hero-info">
-        <div><b>Via San Savino 50</b>Fusignano (RA)</div>
-        <div><b>Mercoledì – Domenica</b>dalle 19 alle 24</div>
-        <div><b><a href="tel:+393275554423">327 555 4423</a></b>telefono e WhatsApp</div>
-      </div>
-    </div>
+<!-- ============ LA PAGINA ============ -->
+<main class="pagina">
+  <header class="barra-top">
+    <span class="tondo" data-tondo-stato aria-hidden="true"><span class="dot"></span></span>
+    <a href="#" class="marchio marchio-linea" aria-label="Spicchio d'Oro"><span class="marchio-nome">SPICCHIO</span><span class="filo"></span><span class="marchio-sotto">D'ORO</span></a>
+    <a class="tondo" href="tel:+393275554423" aria-label="Chiama lo Spicchio d'Oro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
   </header>
 
-  <!-- ============ IL FORNO ============ -->
-  <section id="forno">
-    <div class="wrap split">
-      <div class="foto rivela">
-        <img src="img/fuoco.jpg" alt="Il fuoco acceso sotto la cappa del forno" loading="lazy" style="object-position:50% 62%">
-        <div class="piccola"><img src="img/forno.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:50% 75%"></div>
-      </div>
-      <div class="rivela">
-        <div class="eyebrow">Il forno a legna</div>
-        <h2 class="titolo">Leggera, profumata, <em>fragrante</em> ad ogni morso.</h2>
-        <p class="lead">Lenta maturazione, passione artigianale e ingredienti selezionati: pomodoro Cirio, fiordilatte, bufala campana DOP, crudo di Parma. Ogni pizza esce dal forno a legna, e l'impasto lo scegli tu.</p>
-        <div class="impasti" data-impasti></div>
-      </div>
+  <div class="testa">
+    <div>
+      <h1 class="h1">Il tuo tavolo<br>ti aspetta.</h1>
+      <p class="info">
+        <span>Fusignano</span><span class="punto-oro"></span>
+        <span class="stato" data-stato><span class="dot" hidden></span><span class="txt">Mer–Dom · 19–24</span></span>
+      </p>
     </div>
-  </section>
+    <button class="cta" type="button" data-apri-menu>Tutto il menù <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
 
-  <!-- ============ SPECIALITÀ ============ -->
-  <section class="firma" id="specialita">
-    <div class="wrap">
-      <div class="rivela">
-        <div class="eyebrow">Il cuore del locale</div>
-        <h2 class="titolo">Le nostre <em>specialità</em>.</h2>
-        <p class="lead">Una per ogni parte del menù: quelle che nel menù del locale portano il cuore.</p>
-      </div>
-      <div class="carte" data-carte></div>
-      <div class="carte-nota rivela"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.3 0 3.6 1.4 4.5 2.6l1.5 1.9 1.5-1.9c.9-1.2 2.2-2.6 4.5-2.6 3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>Il cuore nel menù segna i piatti della casa.</div>
-    </div>
-  </section>
+  <div class="vetrina" data-vetrina></div>
 
-  <!-- ============ MENÙ ============ -->
-  <section id="menu">
-    <div class="wrap">
-      <div class="menu-testa rivela">
-        <div>
-          <div class="eyebrow">Il menù</div>
-          <h2 class="titolo">Dal forno, dalla cucina, <em>dal bancone</em>.</h2>
-        </div>
-        <label class="cerca">
-          <span class="sr">Cerca nel menù</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" placeholder="Cerca un piatto o un ingrediente" data-cerca autocomplete="off">
-        </label>
-      </div>
-      <div class="schede" role="tablist" aria-label="Sezioni del menù" data-schede></div>
-      <div data-pannelli></div>
-      <p class="menu-note">Coperto €1,50. Per informazioni sugli allergeni chiedere al personale (Reg. UE 1169/2011). I prezzi sono in euro.</p>
-    </div>
-  </section>
-
-  <!-- ============ IL LOCALE ============ -->
-  <section class="locale" id="locale">
-    <div class="wrap">
-      <div class="rivela">
-        <div class="eyebrow">Il locale</div>
-        <h2 class="titolo">Una sala, una veranda, <em>un bancone</em>.</h2>
-        <p class="lead">La parete verde con il neon «Let your light shine», la veranda vetrata sul marmo nero e oro, il bancone del pub. Per una cena tranquilla, una pizza con gli amici o una birra a fine serata.</p>
-      </div>
-      <div class="mosaico rivela">
-        <figure><img src="img/sala.jpg" alt="La sala con la parete verde e il neon Let your light shine" loading="lazy"><figcaption>La sala</figcaption></figure>
-        <figure><img src="img/veranda.jpg" alt="La veranda vetrata con il pavimento in marmo nero e oro" loading="lazy"><figcaption>La veranda</figcaption></figure>
-        <figure><img src="img/fuoco.jpg" alt="Il fuoco sotto la cappa" loading="lazy" style="object-position:50% 60%"><figcaption>Il fuoco</figcaption></figure>
-        <figure><img src="img/bancone.jpg" alt="Il bancone con la scritta luminosa Spicchio d'Oro" loading="lazy" style="object-position:50% 55%"><figcaption>Il bancone</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERATE ============ -->
-  <section id="serate">
-    <div class="wrap">
-      <div class="rivela">
-        <div class="eyebrow">Buon cibo, buona musica, tanta allegria</div>
-        <h2 class="titolo">Le <em>serate</em>.</h2>
-        <p class="lead">Musica dal vivo, spettacoli e cene a tema. Scegli la serata e prenota il tavolo su WhatsApp, con la data già scritta.</p>
-      </div>
-      <div data-serate></div>
-    </div>
-  </section>
-
-  <!-- ============ PRENOTA ============ -->
-  <section class="prenota" id="prenota">
-    <div class="wrap split">
-      <div class="rivela">
-        <div class="eyebrow">Su WhatsApp</div>
-        <h2 class="titolo">Prenota il tuo <em>tavolo</em>.</h2>
-        <p class="lead">Scegli giorno, ora e quante persone siete: il messaggio è già pronto, basta premere invia. Ti rispondiamo noi per confermare.</p>
-        <div class="prenota-alt">
-          <a href="tel:+393275554423">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-            <span><div class="k">Preferisci chiamare?</div><div class="v">327 555 4423</div></span>
-          </a>
-        </div>
-      </div>
-      <form class="modulo rivela" data-modulo novalidate>
-        <div class="gruppo">
-          <span class="etichetta" id="l-giorno">Giorno</span>
-          <div class="fila" data-giorni role="group" aria-labelledby="l-giorno"></div>
-        </div>
-        <div class="gruppo">
-          <span class="etichetta" id="l-ora">Ora</span>
-          <div class="fila avvolta" data-ore role="group" aria-labelledby="l-ora"></div>
-        </div>
-        <div class="gruppo">
-          <span class="etichetta" id="l-pers">Persone</span>
-          <div class="fila avvolta" data-persone role="group" aria-labelledby="l-pers"></div>
-        </div>
-        <div class="gruppo">
-          <label class="etichetta" for="nome">Nome <span style="text-transform:none;letter-spacing:0;font-weight:400">(facoltativo)</span></label>
-          <input class="campo" id="nome" data-nome placeholder="A nome di…" autocomplete="name" maxlength="60">
-        </div>
-        <div class="riepilogo" aria-live="polite" data-riepilogo></div>
-        <a class="btn btn-oro" data-wa href="https://wa.me/393275554423" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
-          Invia su WhatsApp
-        </a>
-        <p class="nota">Nessun dato viene salvato: il messaggio parte dal tuo WhatsApp.</p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============ DOVE SIAMO ============ -->
-  <section id="dove">
-    <div class="wrap">
-      <div class="rivela">
-        <div class="eyebrow">San Savino · Fusignano</div>
-        <h2 class="titolo">Dove <em>siamo</em>.</h2>
-      </div>
-      <div class="dove-griglia">
-        <div class="rivela">
-          <ul class="orari" data-orari></ul>
-          <div class="contatti">
-            <a href="https://www.google.com/maps/search/?api=1&amp;query=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA" target="_blank" rel="noopener">
-              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-              <span><div class="k">Indirizzo · indicazioni stradali</div><div class="v">Via San Savino 50, Fusignano (RA)</div></span>
-            </a>
-            <a href="tel:+393275554423">
-              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-              <span><div class="k">Telefono e WhatsApp</div><div class="v">327 555 4423</div></span>
-            </a>
-            <a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">
-              <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
-              <span><div class="k">Instagram · serate e novità</div><div class="v">@spicchiodoro</div></span>
-            </a>
-          </div>
-        </div>
-        <div class="mappa rivela" data-mappa>
-          <img src="img/veranda.jpg" alt="" loading="lazy">
-          <div class="sopra">
-            <div class="eyebrow">Spicchio d'Oro</div>
-            <div class="indir">Via San Savino 50<br>Fusignano (RA)</div>
-            <button class="btn btn-vetro" type="button" data-mostra-mappa>Mostra la mappa</button>
-            <p>La mappa è di Google: si carica solo se la apri.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <footer class="piede">
+    <span class="marchio marchio-linea"><span class="marchio-nome">SPICCHIO</span><span class="filo"></span><span class="marchio-sotto">D'ORO</span></span>
+    <p class="indir">Pizza · Pub · Cucina<br>Via San Savino 50, Fusignano (RA)<br>Mercoledì – domenica, 19–24</p>
+    <p class="ig"><a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">@spicchiodoro</a></p>
+    <p class="legale">© <span data-anno>2026</span> Spicchio d'Oro · P.IVA da inserire · Privacy e cookie policy da inserire</p>
+  </footer>
 </main>
 
-<!-- ============ FOOTER ============ -->
-<footer>
-  <div class="wrap">
-    <div class="piede">
-      <div>
-        <img class="logo" src="img/logo.jpg" alt="" loading="lazy">
-        <div class="nome">Spicchio d'Oro</div>
-        <div class="eyebrow" style="margin-top:10px">Pizza · Pub · Cucina</div>
-      </div>
-      <div>
-        <h4>Vieni a trovarci</h4>
-        <p>Via San Savino 50<br>Fusignano (RA)<br><br>Mercoledì – Domenica, 19–24<br>Lunedì e martedì chiuso</p>
-      </div>
-      <div>
-        <h4>Contatti</h4>
-        <ul>
-          <li><a href="tel:+393275554423">327 555 4423</a></li>
-          <li><a href="https://wa.me/393275554423" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="#prenota">Prenota un tavolo</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="legale">
-      <span>© <span data-anno>2026</span> Spicchio d'Oro · P.IVA da inserire</span>
-      <span>Privacy e cookie policy · da inserire</span>
-    </div>
-  </div>
-</footer>
-
-<!-- barra mobile -->
-<div class="barra" aria-hidden="true">
-  <a class="btn btn-vetro" href="tel:+393275554423" tabindex="-1" aria-label="Chiama">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
-  </a>
-  <a class="btn btn-vetro" href="#menu" tabindex="-1">Menù</a>
-  <a class="btn btn-oro" href="#prenota" tabindex="-1">Prenota</a>
-</div>
+<!-- la barra in basso: i preferiti e la prossima cosa da fare -->
+<nav class="dock" aria-label="Prenota">
+  <span class="dock-info" data-dock-info></span>
+  <button class="pill piena" type="button" data-apri-prenota>Prenota <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</nav>
 
 <script>
 /* ==========================================================================
-   SERATE — per aggiornarle basta modificare questa lista (come nella card).
-   data: 'AAAA-MM-GG' · titolo · dettagli · foto (facoltativa, in img/serate/)
-   Le serate passate spariscono da sole il giorno dopo.
+   I DATI — gli stessi della card NFC (public/spicchiodoro/index.html):
+   quando cambiano lì, vanno cambiati anche qui.
    ========================================================================== */
+
+/* SERATE — data 'AAAA-MM-GG', titolo, dettagli, foto (in img/serate/).
+   Le serate passate escono dalle «prossime» il giorno dopo; finché non ce
+   ne sono di nuove, il riquadro mostra le locandine delle ultime. */
 const SERATE = [
   { data: '2026-10-07', titolo: 'Il Cervellone',         dettagli: '',                                               foto: 'serate/cervellone.jpg' },
   { data: '2026-10-16', titolo: 'Spettacolo brasiliano', dettagli: '',                                               foto: 'serate/brasiliano.jpg' },
@@ -586,7 +496,7 @@ const SERATE = [
   { data: '2026-11-27', titolo: 'Pier e Martina',        dettagli: 'Live show',                                       foto: 'serate/pier-martina.jpg' },
 ];
 
-/* Il locale */
+const TEL = '+393275554423';
 const WHATSAPP = '393275554423';
 const GIORNI_APERTI = [3, 4, 5, 6, 0];            // mer, gio, ven, sab, dom
 const APRE = 19, CHIUDE = 24;
@@ -594,17 +504,19 @@ const ORARI_PRENOTA = ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
 const PERSONE = ['1', '2', '3', '4', '5', '6', '7', '8', '9+'];
 const MOSTRA_PREZZI = true;
 
-/* IL MENÙ — lo stesso della card NFC (public/spicchiodoro/index.html).
-   Se cambia lì, va cambiato anche qui.
-   Piatto: [nome, descrizione, prezzo, { q: quantità, c: cuore, t: formati }] */
 const IMPASTI = [
   ['Ruota di carro', '+€3,50', 'Una stesa d’autore da 50 cm di diametro, per chi ama la pizza tradizionale in grande formato.'],
   ['Multicereale', '+€2', 'Cereali tostati e farine integrali: gusto più ricco e rustico, spiccata digeribilità.'],
   ['Stesa', '+€2,50', ''],
 ];
+
+/* IL MENÙ — piatto: [nome, descrizione, prezzo, { q, c: cuore della casa, t: formati, foto }]
+   `foto` (facoltativa, file in img/piatti/): quando c'è, la carta del
+   carosello e la scheda mostrano la foto al posto della versione in tipografia. */
 const MENU = [
   { id: 'pizze', nome: 'Pizze',
-    lead: 'Cotte nel forno a legna. Lenta maturazione, passione artigianale e ingredienti selezionati. Impasti speciali: ruota di carro +€3,50, multicereale +€2, stesa +€2,50.',
+    lead: 'Cotte nel forno a legna. Lenta maturazione, passione artigianale e ingredienti selezionati: una pizza leggera, profumata e fragrante ad ogni morso.',
+    impasti: true,
     sezioni: [
       { titolo: 'Le classiche', piatti: [
         ['Margherita', 'Pomodoro Cirio, fiordilatte, basilico', '6'],
@@ -649,7 +561,6 @@ const MENU = [
         ['Focosa', 'Fior di latte, porchetta artigianale, datterini, in uscita: burrata 125 g, gocce di pesto di basilico', '16'],
         ['Crudo tartufata', 'Fior di latte, in uscita: crudo di Parma, stracciatella di burrata, crema al tartufo, olio extra vergine d’oliva', '16'] ] }] },
   { id: 'cucina', nome: 'Cucina',
-    lead: 'Antipasti, primi e secondi della tradizione, con il gnocco fritto fatto in casa.',
     sezioni: [
       { titolo: 'Per cominciare', piatti: [
         ['Tagliere rustico', 'Crudo di Parma, porchetta artigianale, salame Felino, mortadella Favola, gnocco fritto fatto in casa', '16'],
@@ -686,8 +597,8 @@ const MENU = [
         ['Crema catalana', '', '6'],
         ['Mascarpone', 'Con cioccolato', '6'],
         ['Sorbetto al limone artigianale', '', '5'] ] }] },
-  { id: 'bar', nome: 'Bar e birre',
-    lead: 'Cocktail e birre alla spina, al tavolo o al bancone.',
+  { id: 'bar', nome: 'Bar',
+    lead: 'Cocktail e birre, al tavolo o al bancone.',
     sezioni: [
       { titolo: 'Cocktail', piatti: [
         ['Il Dorato', 'Vodka, limoncello, ananas', '5', { c: true }],
@@ -725,242 +636,464 @@ const MENU = [
         ['Amari e liquori', '', '4'] ] }] },
 ];
 
-/* ---------- utilità ---------- */
-document.documentElement.classList.remove('no-js');
+/* LA VETRINA — i riquadri, nell'ordine. Per i caroselli dei piatti basta
+   scrivere i nomi come sono nel menù; l'ultima carta apre il menù completo. */
+const VETRINA = [
+  { tipo: 'piatti', id: 'v-pizze', titolo: 'Pizze', sotto: 'Forno a legna e lenta maturazione.', largo: true, scheda: 'pizze',
+    piatti: ['Spicchio d’oro', 'San Savino', 'Nocina', 'Focosa', 'Fico d’oro', 'Delizia', 'Crudo tartufata', 'Oasi', 'Duchessa', 'Ligure'] },
+  { tipo: 'piatti', id: 'v-cucina', titolo: 'Cucina', sotto: 'Il tagliere, i primi, il burger.', scheda: 'cucina',
+    piatti: ['Tagliere rustico', 'Spätzle', 'Cappelletti', 'Tagliatelle', 'Arrosticini casarecci', 'Chianina burger', 'Chicken burger'] },
+  { tipo: 'piatti', id: 'v-dolci', titolo: 'Dolci e bar', sotto: 'La pizza dolce, un cocktail al bancone.', scheda: 'dolci',
+    piatti: ['Spicchio al bacio', 'Sbriciol’Oro', 'Bombette d’oro', 'Il Dorato', 'Mojito', 'Affligem Rouge'] },
+  { tipo: 'foto', id: 'v-locale', titolo: 'Il locale', sotto: 'La sala, il forno, la veranda, il bancone.', largo: true,
+    foto: [
+      ['sala.jpg', 'La sala', 'La parete verde e il neon «Let your light shine».', '50% 50%'],
+      ['forno.jpg', 'Il forno', 'La pizza esce dal forno a legna.', '50% 72%'],
+      ['veranda.jpg', 'La veranda', 'Vetrata, marmo nero e oro.', '50% 50%'],
+      ['fuoco.jpg', 'Il fuoco', 'Acceso sotto la cappa.', '50% 62%'],
+      ['bancone.jpg', 'Il bancone', 'La scritta luminosa del pub.', '50% 55%'] ] },
+  { tipo: 'serate', id: 'v-serate', titolo: 'Serate', sotto: 'Buon cibo, buona musica, tanta allegria.' },
+  { tipo: 'dove', id: 'v-dove', titolo: 'Dove siamo', sotto: 'Via San Savino 50, Fusignano (RA).' },
+];
+
+/* ==========================================================================
+   Da qui in giù non serve toccare niente.
+   ========================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const GIORNI_BREVI = ['dom', 'lun', 'mar', 'mer', 'gio', 'ven', 'sab'];
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const MESI_BREVI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
-const CUORE = '<svg class="cuore" viewBox="0 0 24 24" fill="currentColor" aria-label="Piatto della casa"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.3 0 3.6 1.4 4.5 2.6l1.5 1.9 1.5-1.9c.9-1.2 2.2-2.6 4.5-2.6 3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>';
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const euro = (p) => (MOSTRA_PREZZI && p ? `€${p}` : '');
+const due = (n) => String(n).padStart(2, '0');
+const riduci = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const oggi0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const giornoDa = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const esteso = (d) => `${GIORNI[d.getDay()]} ${d.getDate()} ${MESI[d.getMonth()]}`;
-$('[data-anno]').textContent = new Date().getFullYear();
+const tocco = () => { try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} };
 
-/* ---------- nav ---------- */
-const nav = $('.nav'), barra = $('.barra'), burger = $('.burger'), mm = $('#menu-mobile');
-function onScroll() {
-  const y = window.scrollY;
-  nav.classList.toggle('piena', y > 40 || mm.classList.contains('aperto'));
-  barra.classList.toggle('su', y > window.innerHeight * .7);
+const SVG = {
+  freccia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  chiudi: '<svg viewBox="0 0 14 14"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  cuore: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.3C.4 8.5 2.2 4.5 6 4.5c2.3 0 3.6 1.4 4.5 2.6l1.5 1.9 1.5-1.9c.9-1.2 2.2-2.6 4.5-2.6 3.8 0 5.6 4 4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+  cuoreVuoto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.2-4.4-9.6-8.9C.9 8.5 2.6 5 6.1 5c2.2 0 3.4 1.3 4.3 2.5L12 9.4l1.6-1.9C14.5 6.3 15.7 5 17.9 5c3.5 0 5.2 3.5 3.7 6.6-2.4 4.5-9.6 8.9-9.6 8.9z"/></svg>',
+  // lo spicchio del logo: una fetta di pizza a tratto d'oro
+  spicchio: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12c11-5.5 25-5.5 36 0L24 44z"/><path d="M8.6 16.6c9.8-4.4 21-4.4 30.8 0"/><circle cx="19" cy="21" r="2.6"/><circle cx="28.5" cy="23.5" r="2.6"/><circle cx="23.5" cy="31" r="2.2"/></svg>',
+  piatto: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="26" r="15"/><circle cx="24" cy="26" r="9.5"/><path d="M5 9v9a3 3 0 0 0 3 3v19M11 9v9a3 3 0 0 1-3 3M8 9v8M43 9c-2.5 0-4 4-4 9s1.5 5 4 5v17"/></svg>',
+  burger: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21c0-7.5 7.2-12 16-12s16 4.5 16 12z"/><path d="M6 26.5c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2"/><path d="M8 31h32v2.5A5.5 5.5 0 0 1 34.5 39h-21A5.5 5.5 0 0 1 8 33.5z"/><path d="M18 14.5h.01M24 13h.01M30 14.5h.01"/></svg>',
+  coppa: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9h30L24 26z"/><path d="M24 26v14M16 41h16"/><path d="M14 14h20"/><circle cx="35" cy="8" r="4"/></svg>',
+  birra: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14h20v24a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z"/><path d="M32 19h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4"/><path d="M12 14a4.5 4.5 0 0 1 4-6 6 6 0 0 1 10 0 4.5 4.5 0 0 1 6 6"/><path d="M18 22v12M26 22v12"/></svg>',
+  dolce: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 26h32l-3 13H11z"/><path d="M10 26c0-7.7 6.3-14 14-14s14 6.3 14 14"/><path d="M24 12V7"/><circle cx="24" cy="5.5" r="1.6"/></svg>',
+  mappa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>',
+  orologio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>',
+};
+
+/* ---------- l'indice del menù: ogni piatto con la sua scheda ---------- */
+const PIATTI = new Map();
+MENU.forEach((s) => s.sezioni.forEach((z) => z.piatti.forEach((p) => {
+  if (!PIATTI.has(p[0])) PIATTI.set(p[0], { p, scheda: s, sezione: z.titolo || s.nome });
+})));
+function iconaPer(nome) {
+  const { p, scheda, sezione } = PIATTI.get(nome);
+  if (scheda.id === 'pizze' || /^pizza/i.test(p[1])) return SVG.spicchio;
+  if (/burger/i.test(nome)) return SVG.burger;
+  if (scheda.id === 'dolci') return SVG.dolce;
+  if (scheda.id === 'bar') return sezione === 'Alla spina' ? SVG.birra : SVG.coppa;
+  return SVG.piatto;
 }
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
-function menuMobile(aperto) {
-  mm.classList.toggle('aperto', aperto);
-  burger.setAttribute('aria-expanded', aperto);
-  burger.innerHTML = aperto
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>';
-  document.body.style.overflow = aperto ? 'hidden' : '';
-  onScroll();
+const prezzoDi = (p) => (!MOSTRA_PREZZI ? '' : p[2] ? `€${p[2]}` : p[3] && p[3].t ? `da €${p[3].t[p[3].t.length - 1][1]}` : '');
+
+/* ---------- preferiti: viaggiano con la prenotazione ---------- */
+let PREFERITI = [];
+try { PREFERITI = JSON.parse(localStorage.getItem('sdo-preferiti') || '[]').filter((n) => PIATTI.has(n)); } catch (e) {}
+const preferito = (n) => PREFERITI.includes(n);
+function cambiaPreferito(n) {
+  PREFERITI = preferito(n) ? PREFERITI.filter((x) => x !== n) : [...PREFERITI, n];
+  try { localStorage.setItem('sdo-preferiti', JSON.stringify(PREFERITI)); } catch (e) {}
+  aggiornaDock();
+  $$('[data-cuore-di]').forEach((el) => { if (el.dataset.cuoreDi === n) el.hidden = !preferito(n); });
 }
-burger.addEventListener('click', () => menuMobile(!mm.classList.contains('aperto')));
-$$('a', mm).forEach((a) => a.addEventListener('click', () => menuMobile(false)));
-addEventListener('keydown', (e) => { if (e.key === 'Escape') menuMobile(false); });
+function aggiornaDock() {
+  const n = PREFERITI.length;
+  $('[data-dock-info]').innerHTML = n
+    ? `${SVG.cuore}<span>${n === 1 ? esc(PREFERITI[0]) : `${n} piatti da provare`}</span>`
+    : `${SVG.cuoreVuoto}<span>Tocca un piatto</span>`;
+}
 
 /* ---------- aperto ora ---------- */
 function stato(now = new Date()) {
-  const g = now.getDay(), h = now.getHours();
-  const apertoOggi = GIORNI_APERTI.includes(g);
-  if (apertoOggi && h >= APRE && h < CHIUDE) return { aperto: true, testo: 'Aperto ora · fino alle 24' };
-  if (apertoOggi && h < APRE) return { aperto: false, testo: 'Oggi dalle 19:00' };
+  const g = now.getDay(), h = now.getHours(), apertoOggi = GIORNI_APERTI.includes(g);
+  if (apertoOggi && h >= APRE && h < CHIUDE) return { aperto: true, testo: 'Aperto ora' };
+  if (apertoOggi && h < APRE) return { aperto: false, testo: 'Oggi dalle 19' };
   for (let i = 1; i <= 7; i++) {
     const n = (g + i) % 7;
-    if (GIORNI_APERTI.includes(n)) return { aperto: false, testo: i === 1 ? 'Chiuso · domani dalle 19:00' : `Chiuso · riapriamo ${GIORNI[n]}` };
+    if (GIORNI_APERTI.includes(n)) return { aperto: false, testo: i === 1 ? 'Domani dalle 19' : `Riapre ${GIORNI[n]}` };
   }
 }
-(function () {
-  const s = stato(), el = $('[data-stato]');
-  el.querySelector('.dot').hidden = !s.aperto;
-  el.querySelector('.txt').textContent = s.testo;
-  const oggi = new Date().getDay();
-  $('[data-orari]').innerHTML = [1, 2, 3, 4, 5, 6, 0].map((g) => {
-    const aperto = GIORNI_APERTI.includes(g);
-    const nome = GIORNI[g][0].toUpperCase() + GIORNI[g].slice(1);
-    return `<li class="${aperto ? '' : 'chiuso'} ${g === oggi ? 'oggi' : ''}"><span>${nome}</span><span>${aperto ? '19:00 – 24:00' : 'Chiuso'}</span></li>`;
-  }).join('');
-})();
 
-/* ---------- impasti e specialità ---------- */
-$('[data-impasti]').innerHTML = IMPASTI.map(([n, p, d]) =>
-  `<div class="impasto"><span class="n">${esc(n)}</span><span class="p">${esc(p)}</span>${d ? `<span class="d">${esc(d)}</span>` : ""}</div>`).join('');
-
-(function () {
-  const carte = [];
-  MENU.forEach((scheda) => scheda.sezioni.forEach((sez) => sez.piatti.forEach((p) => {
-    if (p[3] && p[3].c) carte.push({ cat: sez.titolo && scheda.id !== 'pizze' ? sez.titolo : scheda.nome, p });
-  })));
-  $('[data-carte]').innerHTML = carte.map(({ cat, p }, i) => `
-    <article class="carta rivela" style="transition-delay:${i * .07}s">
-      <span class="cat">${esc(cat)}</span>${CUORE}
-      <h3>${esc(p[0])}</h3>
-      <p>${esc(p[1])}</p>
-      ${MOSTRA_PREZZI ? `<div class="p">€${esc(p[2])}</div>` : ''}
-    </article>`).join('');
-})();
-
-/* ---------- menù ---------- */
-function piatto([n, d, p, x = {}]) {
-  const taglie = x.t ? `<div class="taglie">${x.t.map(([f, pr]) => `<span>${esc(f)}${MOSTRA_PREZZI ? ` <b>€${esc(pr)}</b>` : ''}</span>`).join('')}</div>` : '';
-  return `<li data-testo="${esc((n + ' ' + d).toLowerCase())}">
-    <div class="riga-n"><span class="n">${x.c ? CUORE : ''}${esc(n)}${x.q ? `<small>${esc(x.q)}</small>` : ''}</span>${p && MOSTRA_PREZZI ? `<span class="punti"></span><span class="p">${euro(esc(p))}</span>` : ''}</div>
-    ${d ? `<div class="d">${esc(d)}</div>` : ''}${taglie}
-  </li>`;
+/* ---------- la vetrina ---------- */
+function cartaPiatto(nome) {
+  const { p, sezione } = PIATTI.get(nome), x = p[3] || {};
+  const dentro = x.foto
+    ? `<img src="img/piatti/${esc(x.foto)}" alt="" loading="lazy" draggable="false">`
+    : `<span class="carta-menu"><span class="cat">${esc(sezione)}</span><span class="icona">${iconaPer(nome)}</span>
+        <span class="nome">${esc(nome)}</span><span class="ingr">${esc(p[1])}</span>${prezzoDi(p) ? `<span class="prezzo">${esc(prezzoDi(p))}</span>` : ''}</span>`;
+  return `${dentro}${x.c ? '<span class="casa">Della casa</span>' : ''}<span class="cuore-su" data-cuore-di="${esc(nome)}" ${preferito(nome) ? '' : 'hidden'}>${SVG.cuore}</span>`;
 }
-const schede = $('[data-schede]'), pannelli = $('[data-pannelli]');
-schede.innerHTML = MENU.map((s, i) => `<button class="pill" role="tab" id="tab-${s.id}" aria-controls="pan-${s.id}" aria-selected="${i === 0}">${esc(s.nome)}</button>`).join('');
-pannelli.innerHTML = MENU.map((s, i) => `
-  <div class="pannello" role="tabpanel" id="pan-${s.id}" aria-labelledby="tab-${s.id}" ${i ? 'hidden' : ''}>
-    ${s.lead ? `<p class="intro">${esc(s.lead)}</p>` : ''}
-    ${s.sezioni.map((z) => `<div class="sezione">
-      ${z.titolo ? `<h3 class="sez-titolo">${esc(z.titolo)}</h3>` : ''}${z.nota ? `<p class="sez-nota">${esc(z.nota)}</p>` : ''}
-      <ul class="piatti">${z.piatti.map(piatto).join('')}</ul></div>`).join('')}
-  </div>`).join('') + '<p class="nessuno" hidden data-nessuno>Nessun piatto trovato. Prova con un altro ingrediente.</p>';
 
-let schedaAttiva = MENU[0].id;
-function mostraScheda(id, scorri) {
-  schedaAttiva = id;
-  $$('[role=tab]', schede).forEach((t) => t.setAttribute('aria-selected', t.id === 'tab-' + id));
-  $$('.pannello', pannelli).forEach((p) => { p.hidden = p.id !== 'pan-' + id; });
-  const tab = $('#tab-' + id);
-  schede.scrollTo({ left: tab.offsetLeft - 40, behavior: 'smooth' });
-  if (scorri) {
-    const top = $('#menu .schede').getBoundingClientRect().top;
-    if (top < 72) $('#menu').scrollIntoView();
-  }
+function riquadro(v) {
+  const el = document.createElement('section');
+  el.className = 'riquadro' + (v.largo ? ' largo' : '');
+  el.setAttribute('aria-labelledby', 't-' + v.id);
+  el.innerHTML = `<header class="riquadro-testa"><h2 class="riquadro-titolo" id="t-${v.id}">${esc(v.titolo)}</h2><p class="riquadro-sotto">${esc(v.sotto)}</p></header>`;
+  return el;
 }
-schede.addEventListener('click', (e) => {
-  const t = e.target.closest('[role=tab]'); if (!t) return;
-  cerca.value = ''; filtra('');
-  mostraScheda(t.id.slice(4), true);
-});
-schede.addEventListener('keydown', (e) => {
-  if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-  const tabs = $$('[role=tab]', schede), i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
-  const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
-  n.focus(); n.click();
-});
 
-const cerca = $('[data-cerca]');
-function filtra(q) {
-  q = q.trim().toLowerCase();
-  if (!q) {
-    $$('.piatti li', pannelli).forEach((li) => { li.hidden = false; });
-    $$('.sezione', pannelli).forEach((s) => { s.hidden = false; });
-    $('[data-nessuno]').hidden = true;
-    mostraScheda(schedaAttiva);
-    return;
-  }
-  let tot = 0;
-  $$('.pannello', pannelli).forEach((p) => {
-    let n = 0;
-    $$('.sezione', p).forEach((s) => {
-      let k = 0;
-      $$('li', s).forEach((li) => { const ok = li.dataset.testo.includes(q); li.hidden = !ok; if (ok) k++; });
-      s.hidden = !k; n += k;
+/* Il carosello in 3D, lo stesso del Bazar: ogni carta guarda quanto dista
+   dal centro, in passi, e si gira, si allontana e si scurisce. Lo muove il
+   dito (è uno scorrimento vero), non un'animazione. */
+function carosello(box, voci, { onCambia, onApri }) {
+  const b = document.createElement('div');
+  b.className = 'binario';
+  b.setAttribute('role', 'list');
+  b.innerHTML = voci.map((v, i) => `<div class="posto" role="listitem"><button type="button" class="carta3d" data-i="${i}" aria-label="${esc(v.etichetta)}">${v.html}</button></div>`).join('');
+  box.appendChild(b);
+  let ultimo = -1;
+  const disegna = () => {
+    const centro = b.scrollLeft + b.clientWidth / 2, carte = [...b.children];
+    const passo = carte.length > 1 ? carte[1].offsetLeft - carte[0].offsetLeft : 1;
+    let vicina = 0, minima = Infinity; const piatto = riduci();
+    carte.forEach((c, i) => {
+      const d = (c.offsetLeft + c.offsetWidth / 2 - centro) / passo;
+      c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+      if (Math.abs(d) < minima) { minima = Math.abs(d); vicina = i; }
+      const a = Math.max(-1.6, Math.min(1.6, d)), dentro = c.firstElementChild;
+      if (piatto) { dentro.style.transform = ''; return; }
+      dentro.style.transform = `perspective(900px) translateZ(${-Math.abs(a) * 90}px) rotateY(${-a * 34}deg) scale(${1 - Math.min(Math.abs(a), 1) * .1})`;
+      dentro.style.setProperty('--luce', (1 - Math.min(Math.abs(a), 1) * .45).toFixed(3));
+      const img = dentro.querySelector('img');
+      if (img) img.style.transform = `translateX(${(a * -6).toFixed(2)}%) scale(1.14)`;
     });
-    p.hidden = !n; tot += n;
+    if (vicina !== ultimo) { if (ultimo !== -1) tocco(); ultimo = vicina; onCambia(vicina); }
+  };
+  let raf = 0;
+  const pianifica = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; disegna(); }); };
+  b.addEventListener('scroll', pianifica, { passive: true });
+  addEventListener('resize', pianifica);
+  const vai = (i) => { const c = b.children[i]; b.scrollTo({ left: c.offsetLeft + c.offsetWidth / 2 - b.clientWidth / 2, behavior: riduci() ? 'auto' : 'smooth' }); };
+  b.addEventListener('click', (e) => {
+    const c = e.target.closest('.carta3d'); if (!c) return;
+    const i = Number(c.dataset.i); tocco();
+    // Una carta di lato viene al centro; quella al centro si apre.
+    if (i !== ultimo) vai(i); else onApri(i);
   });
-  $$('[role=tab]', schede).forEach((t) => t.setAttribute('aria-selected', 'false'));
-  $('[data-nessuno]').hidden = tot > 0;
+  return { disegna, get corrente() { return Math.max(0, ultimo); } };
 }
-cerca.addEventListener('input', () => filtra(cerca.value));
 
-/* ---------- serate ---------- */
-const prenotazione = { giorno: null, ora: '20:30', persone: '2', serata: null };
-(function () {
+function barraProdotto(box, totale) {
+  const p = document.createElement('div');
+  p.className = 'prodotto';
+  p.innerHTML = `<div class="prodotto-in" aria-live="polite"></div>
+    <div class="prodotto-barra"><span class="prodotto-conta"></span><button type="button" class="pill"></button></div>`;
+  box.appendChild(p);
+  return {
+    bottone: p.querySelector('.pill'),
+    mostra(i, nome, meta, azione) {
+      const vecchio = p.querySelector('.prodotto-in'), nuovo = vecchio.cloneNode(false);
+      nuovo.innerHTML = `<p class="prodotto-nome">${esc(nome)}</p><p class="prodotto-meta">${esc(meta)}</p>`;
+      vecchio.replaceWith(nuovo);
+      p.querySelector('.prodotto-conta').innerHTML = `${due(i + 1)} <span class="sep">/</span> ${due(totale)}`;
+      p.querySelector('.pill').innerHTML = `${azione} ${SVG.freccia}`;
+    },
+  };
+}
+
+/* Monta carosello + barra del prodotto in un riquadro. */
+function vetrinaCarosello(el, voci, { info, apri }) {
+  const bp = barraProdotto(el, voci.length);
+  const c = carosello(el, voci, { onApri: apri, onCambia: (i) => bp.mostra(i, ...info(i)) });
+  el.appendChild(el.querySelector('.prodotto'));          // la barra va sotto il binario
+  bp.bottone.addEventListener('click', () => { tocco(); apri(c.corrente); });
+  return c;
+}
+
+function vetrinaPiatti(v) {
+  const el = riquadro(v);
+  const scheda = MENU.find((s) => s.id === v.scheda);
+  const voci = v.piatti.filter((n) => PIATTI.has(n)).map((n) => ({ nome: n, etichetta: `${n}: apri la scheda`, html: cartaPiatto(n) }));
+  voci.push({ tutto: true, etichetta: 'Apri il menù completo', html: `<span class="carta-menu tutto"><span class="cat">${esc(v.titolo)}</span><span class="nome">Tutto<br>il menù</span><span class="freccia">${SVG.freccia}</span></span>` });
+  const c = vetrinaCarosello(el, voci, {
+    apri: (i) => (voci[i].tutto ? apriMenu(scheda.id) : apriPiatto(voci[i].nome)),
+    info: (i) => {
+      if (voci[i].tutto) return ['Tutto il menù', 'Sezione per sezione, con i prezzi.', 'Apri'];
+      const { p } = PIATTI.get(voci[i].nome);
+      return [voci[i].nome, [p[1], prezzoDi(p)].filter(Boolean).join(' · '), 'Scopri'];
+    },
+  });
+  return { el, c };
+}
+
+function vetrinaFoto(v) {
+  const el = riquadro(v);
+  const voci = v.foto.map(([f, t, , pos]) => ({ etichetta: `${t}: apri le foto`, html: `<img src="img/${f}" alt="" loading="lazy" draggable="false" style="object-position:${pos}"><span class="etichetta-foto">${esc(t)}</span>` }));
+  const c = vetrinaCarosello(el, voci, {
+    apri: (i) => apriGalleria(v.foto, i, v.titolo),
+    info: (i) => [v.foto[i][1], v.foto[i][2], 'Guarda'],
+  });
+  return { el, c };
+}
+
+function vetrinaSerate(v) {
+  const el = riquadro(v);
   const o = oggi0();
-  const lista = SERATE.map((s) => ({ ...s, giorno: giornoDa(s.data) })).filter((s) => s.giorno >= o).sort((a, b) => a.giorno - b.giorno);
-  const box = $('[data-serate]');
-  if (!lista.length) {
-    box.innerHTML = `<div class="vuoto rivela"><div><h3>Nuove serate in arrivo.</h3><p>Le date escono prima su Instagram: seguici per non perderle.</p></div>
-      <a class="btn btn-vetro" href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">Seguici su Instagram</a></div>`;
-    return;
-  }
-  box.innerHTML = `<ul class="serate">${lista.map((s, i) => `
-    <li class="serata rivela" style="transition-delay:${i * .07}s">
-      ${s.foto ? `<div class="locandina"><img src="img/${s.foto}" alt="Locandina: ${esc(s.titolo)}" loading="lazy"></div>` : ''}
-      <div class="corpo">
-        <div class="quando"><span class="giorno">${s.giorno.getDate()}</span><span class="mese">${MESI_BREVI[s.giorno.getMonth()]} · ${GIORNI_BREVI[s.giorno.getDay()]}</span></div>
-        <h3>${esc(s.titolo)}</h3>
-        <div class="det">${esc(s.dettagli || '')}</div>
-        <a class="btn btn-oro" href="#prenota" data-serata="${i}">Prenota per questa serata</a>
-      </div>
-    </li>`).join('')}</ul>`;
-  $$('[data-serata]', box).forEach((b) => b.addEventListener('click', () => {
-    const s = lista[Number(b.dataset.serata)];
-    prenotazione.serata = s; prenotazione.giorno = s.giorno;
-    renderPrenota();
-  }));
-})();
+  const tutte = SERATE.map((s) => ({ ...s, giorno: giornoDa(s.data) }));
+  const future = tutte.filter((s) => s.giorno >= o).sort((a, b) => a.giorno - b.giorno);
+  const passate = tutte.filter((s) => s.giorno < o && s.foto).sort((a, b) => b.giorno - a.giorno);
+  const ig = (t) => `<div class="azioni"><a class="pill" href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">${SVG.ig} ${t}</a></div>`;
+  const quando = (s) => `${esteso(s.giorno)}${s.dettagli ? ' · ' + s.dettagli : ''}`;
 
-/* ---------- prenota ---------- */
+  if (future.length) {
+    const voci = future.map((s) => ({ etichetta: `${s.titolo}: prenota`, html: s.foto ? `<img src="img/${s.foto}" alt="" loading="lazy" draggable="false" style="object-position:50% 25%">` : `<span class="carta-menu"><span class="cat">${esc(esteso(s.giorno))}</span><span class="icona">${SVG.coppa}</span><span class="nome">${esc(s.titolo)}</span></span>` }));
+    const c = vetrinaCarosello(el, voci, {
+      apri: (i) => apriPrenota({ serata: future[i] }),
+      info: (i) => [future[i].titolo, quando(future[i]), 'Prenota'],
+    });
+    return { el, c };
+  }
+  // Nessuna serata in calendario: si dice, e si fanno vedere le ultime.
+  el.insertAdjacentHTML('beforeend', `<div class="vuoto"><b>Nuove serate in arrivo.</b>Le date escono prima su Instagram.</div>`);
+  if (!passate.length) { el.insertAdjacentHTML('beforeend', ig('@spicchiodoro')); return { el }; }
+  const lista = passate.map((s) => [s.foto, s.titolo, quando(s)]);
+  const voci = passate.map((s) => ({ etichetta: `${s.titolo}: apri la locandina`, html: `<img src="img/${s.foto}" alt="" loading="lazy" draggable="false" style="object-position:50% 25%">` }));
+  const c = vetrinaCarosello(el, voci, {
+    apri: (i) => apriGalleria(lista, i, 'Le ultime serate', true),
+    info: (i) => [passate[i].titolo, 'Le ultime serate · ' + quando(passate[i]), 'Guarda'],
+  });
+  el.insertAdjacentHTML('beforeend', ig('Segui le prossime'));
+  return { el, c };
+}
+
+function vetrinaDove(v) {
+  const el = riquadro(v);
+  const oggi = new Date().getDay(), s = stato();
+  const giorni = [1, 2, 3, 4, 5, 6, 0].map((g) => {
+    const ap = GIORNI_APERTI.includes(g);
+    return `<li class="${ap ? '' : 'chiuso'} ${g === oggi ? 'oggi' : ''}"><span>${GIORNI[g][0].toUpperCase() + GIORNI[g].slice(1)}</span><span>${ap ? '19:00 – 24:00' : 'Chiuso'}</span></li>`;
+  }).join('');
+  el.insertAdjacentHTML('beforeend', `
+    <div class="foto-larga"><img src="img/veranda.jpg" alt="La veranda vetrata con il pavimento in marmo nero e oro" loading="lazy"><img class="logo" src="img/logo.jpg" alt="" loading="lazy"></div>
+    <div class="riquadro-corpo">
+      <ul class="righe">
+        <li><a class="riga" href="https://www.google.com/maps/search/?api=1&amp;query=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA" target="_blank" rel="noopener">
+          <span class="ico">${SVG.mappa}</span><span class="t"><div class="k">Indicazioni stradali</div><div class="v">Via San Savino 50, Fusignano</div></span><span class="chev">${SVG.chev}</span></a></li>
+        <li><div class="riga"><span class="ico">${SVG.orologio}</span><span class="t"><div class="k">${s.aperto ? 'Aperto ora' : 'Orari · ' + s.testo.toLowerCase()}</div><div class="v">Mercoledì – domenica, 19–24</div>
+          <ul class="orari">${giorni}</ul></span></div></li>
+        <li><a class="riga" href="tel:${TEL}"><span class="ico">${SVG.tel}</span><span class="t"><div class="k">Telefono e WhatsApp</div><div class="v">327 555 4423</div></span><span class="chev">${SVG.chev}</span></a></li>
+        <li><a class="riga" href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener"><span class="ico">${SVG.ig}</span><span class="t"><div class="k">Instagram · serate e novità</div><div class="v">@spicchiodoro</div></span><span class="chev">${SVG.chev}</span></a></li>
+      </ul>
+    </div>`);
+  return { el };
+}
+
+/* ---------- il foglio che sale dal basso ---------- */
+let fogliAperti = 0;
+function foglio(html, etichetta) {
+  const velo = document.createElement('div');
+  velo.className = 'velo';
+  velo.innerHTML = `<div class="foglio" role="dialog" aria-modal="true" aria-label="${esc(etichetta)}">
+    <span class="maniglia" aria-hidden="true"></span>
+    <button type="button" class="tondo chiudi" aria-label="Chiudi">${SVG.chiudi}</button>${html}</div>`;
+  const prima = document.activeElement;
+  const tasto = (e) => { if (e.key === 'Escape' && velo === $$('.velo').pop()) chiudi(); };
+  const chiudi = () => {
+    if (velo.classList.contains('via')) return;
+    removeEventListener('keydown', tasto);
+    const fine = () => { velo.remove(); if (--fogliAperti === 0) document.body.style.overflow = ''; if (prima && prima.focus) prima.focus({ preventScroll: true }); };
+    if (riduci()) return fine();
+    velo.classList.add('via'); setTimeout(fine, 260);
+  };
+  velo.addEventListener('click', (e) => { if (e.target === velo) chiudi(); });
+  velo.querySelector('.chiudi').addEventListener('click', chiudi);
+  addEventListener('keydown', tasto);
+  document.body.appendChild(velo);
+  fogliAperti++; document.body.style.overflow = 'hidden';
+  velo.querySelector('.chiudi').focus({ preventScroll: true });
+  // Trascinato giù dall'alto si chiude, come su iOS.
+  const f = velo.querySelector('.foglio'); let y0 = null;
+  f.addEventListener('touchstart', (e) => { y0 = f.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+  f.addEventListener('touchmove', (e) => { if (y0 === null) return; const dy = e.touches[0].clientY - y0; if (dy > 0) { f.style.transition = 'none'; f.style.transform = `translateY(${dy}px)`; } }, { passive: true });
+  f.addEventListener('touchend', (e) => { if (y0 === null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; f.style.transition = 'transform .3s var(--ease)'; if (dy > 110) chiudi(); else f.style.transform = ''; });
+  return { foglio: f, chiudi };
+}
+
+const impastiHtml = () => `<div class="impasti">${IMPASTI.map(([n, pr, d]) => `<div class="impasto"><b>${esc(n)}</b><i>${esc(pr)}</i>${d ? `<br>${esc(d)}` : ''}</div>`).join('')}</div>`;
+
+function apriPiatto(nome) {
+  const { p, scheda, sezione } = PIATTI.get(nome), x = p[3] || {};
+  const f = foglio(`${x.foto ? `<div class="galleria"><figure><img src="img/piatti/${esc(x.foto)}" alt="${esc(nome)}"></figure></div>` : ''}
+    <div class="foglio-testo ${x.foto ? '' : 'alto'}">
+      <p class="eyebrow">${esc(scheda.nome)}${sezione !== scheda.nome ? ' · ' + esc(sezione) : ''}${x.c ? ' · Della casa' : ''}</p>
+      <h2 class="foglio-nome">${esc(nome)}${x.q ? ` <small>${esc(x.q)}</small>` : ''}</h2>
+      ${p[1] ? `<p class="foglio-riga">${esc(p[1])}</p>` : ''}
+      ${x.t ? `<ul class="chip">${x.t.map(([fm, pr]) => `<li>${esc(fm)}${MOSTRA_PREZZI ? ` <b>€${esc(pr)}</b>` : ''}</li>`).join('')}</ul>` : ''}
+      ${MOSTRA_PREZZI && p[2] ? `<div class="foglio-prezzo">€${esc(p[2])}</div>` : ''}
+      ${scheda.impasti ? impastiHtml() : ''}
+      <button type="button" class="cuore" data-cuore></button>
+      <p class="foglio-nota">I preferiti arrivano con la prenotazione: in sala sappiamo già cosa vi va. Coperto €1,50; per gli allergeni chiedere al personale.</p>
+    </div>`, nome);
+  const b = $('[data-cuore]', f.foglio);
+  const disegna = () => { const on = preferito(nome); b.classList.toggle('pieno', on); b.setAttribute('aria-pressed', on); b.innerHTML = `${on ? SVG.cuore : SVG.cuoreVuoto} ${on ? 'Nei tuoi preferiti' : 'Aggiungi ai preferiti'}`; };
+  b.addEventListener('click', () => { tocco(); cambiaPreferito(nome); disegna(); });
+  disegna();
+}
+
+function apriGalleria(foto, inizio, titolo, contenute) {
+  const f = foglio(`<div class="galleria${contenute ? ' contenute' : ''}">${foto.map(([src, t]) => `<figure><img src="img/${src}" alt="${esc(t)}"></figure>`).join('')}</div>
+    ${foto.length > 1 ? `<div class="punti">${foto.map((_, i) => `<button type="button" aria-label="Foto ${i + 1} di ${foto.length}"></button>`).join('')}<span></span></div>` : ''}
+    <div class="foglio-testo"><p class="eyebrow">${esc(titolo)}</p><h2 class="foglio-nome" data-g-nome></h2><p class="foglio-riga" data-g-riga></p></div>`, titolo);
+  const g = $('.galleria', f.foglio), punti = $$('.punti button', f.foglio);
+  let cur = -1;
+  const segna = (i) => {
+    if (i === cur || !foto[i]) return; cur = i;
+    punti.forEach((p, k) => p.setAttribute('aria-current', k === i));
+    const c = $('.punti span', f.foglio); if (c) c.textContent = `${due(i + 1)} / ${due(foto.length)}`;
+    $('[data-g-nome]', f.foglio).textContent = foto[i][1];
+    $('[data-g-riga]', f.foglio).textContent = foto[i][2] || '';
+  };
+  g.addEventListener('scroll', () => segna(Math.round(g.scrollLeft / g.clientWidth)), { passive: true });
+  punti.forEach((p, i) => p.addEventListener('click', () => g.scrollTo({ left: i * g.clientWidth, behavior: riduci() ? 'auto' : 'smooth' })));
+  segna(inizio);
+  requestAnimationFrame(() => { g.scrollLeft = inizio * g.clientWidth; });
+}
+
+function rigaMenu([n, d, p, x = {}]) {
+  const formati = x.t ? `<div class="formati">${x.t.map(([fm, pr]) => `<span>${esc(fm)}${MOSTRA_PREZZI ? ` <b>€${esc(pr)}</b>` : ''}</span>`).join('')}</div>` : '';
+  return `<li><div class="p-riga"><span class="p-nome">${x.c ? `<span class="cuore-mini">${SVG.cuore}</span>` : ''}${esc(n)}${x.q ? `<small>${esc(x.q)}</small>` : ''}</span>
+    <span class="p-dx">${p && MOSTRA_PREZZI ? `<span class="p-prezzo">€${esc(p)}</span>` : ''}<button type="button" class="p-cuore" data-pref="${esc(n)}" aria-pressed="${preferito(n)}" aria-label="${esc(n)}: aggiungi ai preferiti">${SVG.cuore}</button></span></div>
+    ${d ? `<div class="p-desc">${esc(d)}</div>` : ''}${formati}</li>`;
+}
+function apriMenu(id = 'pizze') {
+  const f = foglio(`<div class="schede" role="tablist" aria-label="Sezioni del menù">${MENU.map((s) => `<button type="button" class="scheda-pill" role="tab" data-tab="${s.id}" aria-selected="${s.id === id}">${esc(s.nome)}</button>`).join('')}</div>
+    ${MENU.map((s) => `<div class="pannello" role="tabpanel" data-pan="${s.id}" ${s.id === id ? '' : 'hidden'}>
+      ${s.lead ? `<p class="intro-p">${esc(s.lead)}</p>` : ''}${s.impasti ? impastiHtml() : ''}
+      ${s.sezioni.map((z) => `${z.titolo ? `<h3 class="sez">${esc(z.titolo)}</h3>` : '<div style="height:.75rem"></div>'}${z.nota ? `<p class="sez-nota">${esc(z.nota)}</p>` : ''}<ul class="piatti">${z.piatti.map(rigaMenu).join('')}</ul>`).join('')}
+    </div>`).join('')}
+    <p class="menu-nota">Coperto €1,50. Per informazioni sugli allergeni chiedere al personale (Reg. UE 1169/2011). Il cuore d'oro accanto al nome segna i piatti della casa; quello a destra mette il piatto fra i tuoi preferiti, che arrivano con la prenotazione.</p>
+    <div class="foglio-testo"><button type="button" class="cta piena cta-larga" data-prenota-da-menu>Prenota un tavolo ${SVG.freccia}</button></div>`, 'Il menù');
+  const tabs = $$('[role=tab]', f.foglio);
+  const mostra = (t) => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', x === t));
+    $$('[data-pan]', f.foglio).forEach((p) => { p.hidden = p.dataset.pan !== t.dataset.tab; });
+    f.foglio.scrollTo({ top: 0 });
+    t.parentElement.scrollTo({ left: t.offsetLeft - 24, behavior: riduci() ? 'auto' : 'smooth' });
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => { tocco(); mostra(t); }));
+  f.foglio.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pref]'); if (!b) return;
+    tocco(); cambiaPreferito(b.dataset.pref); b.setAttribute('aria-pressed', preferito(b.dataset.pref));
+  });
+  $('[data-prenota-da-menu]', f.foglio).addEventListener('click', () => apriPrenota());
+  const t = tabs.find((x) => x.dataset.tab === id);
+  requestAnimationFrame(() => { t.parentElement.scrollLeft = t.offsetLeft - 24; });
+}
+
+/* ---------- la prenotazione, su WhatsApp ---------- */
 function prossimiGiorni(n = 14) {
   const out = [], d = oggi0(), ora = new Date().getHours();
   for (let i = 0; out.length < n && i < 40; i++) {
     const g = new Date(d); g.setDate(d.getDate() + i);
-    if (!GIORNI_APERTI.includes(g.getDay())) continue;
-    if (i === 0 && ora >= 22) continue;
+    if (!GIORNI_APERTI.includes(g.getDay()) || (i === 0 && ora >= 22)) continue;
     out.push(g);
   }
   return out;
 }
-const GIORNI_P = prossimiGiorni();
-prenotazione.giorno = GIORNI_P[0];
-function renderPrenota() {
+function apriPrenota({ serata = null } = {}) {
+  const giorni = prossimiGiorni();
+  if (serata && !giorni.some((g) => +g === +serata.giorno)) { giorni.push(serata.giorno); giorni.sort((a, b) => a - b); }
+  const st = { giorno: serata ? serata.giorno : giorni[0], ora: '20:30', persone: '2', serata };
   const oggi = oggi0(), domani = new Date(oggi); domani.setDate(oggi.getDate() + 1);
-  let giorni = GIORNI_P.slice();
-  if (prenotazione.serata && !giorni.some((g) => g.getTime() === prenotazione.serata.giorno.getTime())) giorni.push(prenotazione.serata.giorno);
-  giorni.sort((a, b) => a - b);
-  $('[data-giorni]').innerHTML = giorni.map((g) => {
-    const etichetta = g.getTime() === oggi.getTime() ? 'Oggi' : g.getTime() === domani.getTime() ? 'Domani' : GIORNI_BREVI[g.getDay()];
-    return `<button type="button" class="pill giorno-p" aria-pressed="${prenotazione.giorno && g.getTime() === prenotazione.giorno.getTime()}" data-g="${g.getTime()}"><span class="g1">${etichetta}</span><span class="g2">${g.getDate()} ${MESI_BREVI[g.getMonth()]}</span></button>`;
-  }).join('');
-  $('[data-ore]').innerHTML = ORARI_PRENOTA.map((o) => `<button type="button" class="pill" aria-pressed="${o === prenotazione.ora}" data-o="${o}">${o}</button>`).join('');
-  $('[data-persone]').innerHTML = PERSONE.map((p) => `<button type="button" class="pill pers-p" aria-pressed="${p === prenotazione.persone}" data-p="${p}">${p}</button>`).join('');
-  aggiornaRiepilogo();
+  const f = foglio(`<div class="foglio-testo alto">
+      <p class="eyebrow">Su WhatsApp</p>
+      <h2 class="foglio-nome">Prenota un tavolo.</h2>
+      <p class="foglio-riga">Il messaggio è già pronto: basta premere invia. Ti rispondiamo noi per confermare.</p>
+      <div class="gruppo"><span class="etichetta">Giorno</span><div class="fila" data-f="giorno">${giorni.map((g) => `<button type="button" class="opt giorno" data-v="${+g}" aria-pressed="${+g === +st.giorno}"><span class="g1">${+g === +oggi ? 'Oggi' : +g === +domani ? 'Domani' : GIORNI_BREVI[g.getDay()]}</span><span class="g2">${g.getDate()} ${MESI_BREVI[g.getMonth()]}</span></button>`).join('')}</div></div>
+      <div class="gruppo"><span class="etichetta">Ora</span><div class="fila avvolta" data-f="ora">${ORARI_PRENOTA.map((o) => `<button type="button" class="opt" data-v="${o}" aria-pressed="${o === st.ora}">${o}</button>`).join('')}</div></div>
+      <div class="gruppo"><span class="etichetta">Persone</span><div class="fila avvolta" data-f="persone">${PERSONE.map((p) => `<button type="button" class="opt" data-v="${p}" aria-pressed="${p === st.persone}">${p}</button>`).join('')}</div></div>
+      <div class="gruppo"><label class="etichetta" for="nome">Nome · facoltativo</label><input class="campo" id="nome" placeholder="A nome di…" autocomplete="name" maxlength="60"></div>
+      <div class="riepilogo" aria-live="polite" data-riepilogo></div>
+      <a class="cta piena cta-larga cta-wa" data-wa target="_blank" rel="noopener">${SVG.wa} Invia su WhatsApp</a>
+      <p class="foglio-nota" style="text-align:center">Nessun dato viene salvato: il messaggio parte dal tuo WhatsApp.<br>Preferisci chiamare? <a href="tel:${TEL}" style="color:var(--crema)">327 555 4423</a></p>
+    </div>`, 'Prenota un tavolo');
+  const nome = $('#nome', f.foglio);
+  const aggiorna = () => {
+    const pers = st.persone === '1' ? '1 persona' : st.persone === '9+' ? 'più di 8 persone' : `${st.persone} persone`;
+    $('[data-riepilogo]', f.foglio).innerHTML = `Un tavolo per <b>${pers}</b>, <b>${esteso(st.giorno)}</b> alle <b>${st.ora}</b>${st.serata ? `, per la serata <b>«${esc(st.serata.titolo)}»</b>` : ''}.${PREFERITI.length ? `<span class="voglie">Con i tuoi preferiti: ${esc(PREFERITI.join(', '))}</span>` : ''}`;
+    const n = nome.value.trim();
+    const msg = `Ciao Spicchio d'Oro! Vorrei prenotare un tavolo per ${pers}, ${esteso(st.giorno)} alle ${st.ora}${st.serata ? `, per la serata "${st.serata.titolo}"` : ''}.${n ? ` A nome ${n}.` : ''}${PREFERITI.length ? ` Vorremmo assaggiare: ${PREFERITI.join(', ')}.` : ''} Grazie!`;
+    $('[data-wa]', f.foglio).href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  };
+  f.foglio.addEventListener('click', (e) => {
+    const b = e.target.closest('.opt'); if (!b) return;
+    const campo = b.parentElement.dataset.f; tocco();
+    st[campo] = campo === 'giorno' ? new Date(Number(b.dataset.v)) : b.dataset.v;
+    if (campo === 'giorno' && st.serata && +st.serata.giorno !== +st.giorno) st.serata = null;
+    $$('.opt', b.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === b));
+    aggiorna();
+  });
+  nome.addEventListener('input', aggiorna);
+  aggiorna();
 }
-function aggiornaRiepilogo() {
-  const { giorno, ora, persone, serata } = prenotazione;
-  const pers = persone === '1' ? '1 persona' : persone === '9+' ? 'più di 8 persone' : `${persone} persone`;
-  $('[data-riepilogo]').innerHTML = `Un tavolo per <b>${pers}</b>, <b>${esteso(giorno)}</b> alle <b>${ora}</b>${serata ? `, per la serata <b>«${esc(serata.titolo)}»</b>` : ''}.`;
-  const nome = $('[data-nome]').value.trim();
-  const msg = `Ciao Spicchio d'Oro! Vorrei prenotare un tavolo per ${pers}, ${esteso(giorno)} alle ${ora}${serata ? `, per la serata "${serata.titolo}"` : ''}.${nome ? ` A nome ${nome}.` : ''} Grazie!`;
-  $('[data-wa]').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
-}
-$('[data-modulo]').addEventListener('click', (e) => {
-  const b = e.target.closest('button.pill'); if (!b) return;
-  if (b.dataset.g) {
-    prenotazione.giorno = new Date(Number(b.dataset.g));
-    if (prenotazione.serata && prenotazione.serata.giorno.getTime() !== prenotazione.giorno.getTime()) prenotazione.serata = null;
-  }
-  if (b.dataset.o) prenotazione.ora = b.dataset.o;
-  if (b.dataset.p) prenotazione.persone = b.dataset.p;
-  const fila = b.parentElement;
-  $$('.pill', fila).forEach((x) => x.setAttribute('aria-pressed', x === b));
-  aggiornaRiepilogo();
-});
-$('[data-nome]').addEventListener('input', aggiornaRiepilogo);
-$('[data-modulo]').addEventListener('submit', (e) => e.preventDefault());
-renderPrenota();
 
-/* ---------- mappa su richiesta ---------- */
-$('[data-mostra-mappa]').addEventListener('click', () => {
-  const m = $('[data-mappa]');
-  m.innerHTML = '<iframe title="Mappa: Spicchio d\'Oro, Via San Savino 50, Fusignano" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA&output=embed"></iframe>';
-});
+/* ---------- l'avvio ---------- */
+(function () {
+  $('[data-anno]').textContent = new Date().getFullYear();
+  const s = stato();
+  const el = $('[data-stato]');
+  el.querySelector('.dot').hidden = !s.aperto;
+  el.querySelector('.txt').textContent = s.aperto ? 'Aperto ora · fino alle 24' : s.testo;
+  $('[data-tondo-stato] .dot').classList.toggle('aperto', s.aperto);
 
-/* ---------- comparsa allo scroll ---------- */
-if ('IntersectionObserver' in window) {
-  const io = new IntersectionObserver((voci) => voci.forEach((v) => { if (v.isIntersecting) { v.target.classList.add('in'); io.unobserve(v.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.rivela').forEach((el) => io.observe(el));
-} else {
-  $$('.rivela').forEach((el) => el.classList.add('in'));
-}
+  const vetrina = $('[data-vetrina]'), caroselli = [];
+  VETRINA.forEach((v) => {
+    const r = v.tipo === 'piatti' ? vetrinaPiatti(v) : v.tipo === 'foto' ? vetrinaFoto(v) : v.tipo === 'serate' ? vetrinaSerate(v) : vetrinaDove(v);
+    vetrina.appendChild(r.el);
+    if (r.c) caroselli.push(r.c);
+  });
+  const ridisegna = () => caroselli.forEach((c) => c.disegna());
+  requestAnimationFrame(ridisegna);
+  aggiornaDock();
+
+  $('[data-apri-menu]').addEventListener('click', () => { tocco(); apriMenu(); });
+  $('[data-apri-prenota]').addEventListener('click', () => { tocco(); apriPrenota(); });
+
+  // Link diretti, comodi su Instagram o in un QR: #menu, #prenota.
+  const apriDaHash = () => { const h = location.hash.slice(1); if (h === 'menu') apriMenu(); if (h === 'prenota') apriPrenota(); };
+
+  /* L'apertura: «Ciao.» e «Benvenuto», poi il marchio che si compone come
+     quello del Bazar. Un tocco la salta. */
+  const html = document.documentElement;
+  if (!html.classList.contains('intro-on')) { apriDaHash(); return; }
+  const intro = $('.intro'), saluto = $('.intro-saluto'), marchio = $('.intro-marchio');
+  let finita = false;
+  const fine = () => {
+    if (finita) return; finita = true;
+    try { sessionStorage.setItem('sdo-intro', '1'); } catch (e) {}
+    intro.classList.add('via');
+    setTimeout(() => { html.classList.remove('intro-on'); ridisegna(); apriDaHash(); }, 450);
+  };
+  const timer = [
+    setTimeout(() => saluto.classList.add('show'), 250),
+    setTimeout(() => saluto.classList.replace('show', 'hide'), 2100),
+    setTimeout(() => { saluto.remove(); marchio.hidden = false; }, 2550),
+    setTimeout(fine, 5300),
+  ];
+  intro.addEventListener('click', () => { timer.forEach(clearTimeout); fine(); });
+})();
 </script>
 </body>
 </html>
