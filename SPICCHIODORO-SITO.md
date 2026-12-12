@@ -1,69 +1,48 @@
 # Spicchio d'Oro — il sito
 
-Il sito del locale, accanto alla card NFC (`public/spicchiodoro/`).
+Cartella: `public/spicchiodoro-sito/`. Anteprima: https://spicchiodoro-anteprima.vercel.app
+(anche su GitHub Pages: `https://laicosweb0-afk.github.io/3d/spicchiodoro-sito/` dopo il merge su `main`).
 
-Online, dopo il merge su `main`: **https://laicosweb0-afk.github.io/3d/spicchiodoro-sito/**
+Sito pensato **solo per il telefono**: su schermi grandi resta una colonna centrata.
+Direzione: nero marmo e oro come il logo e la veranda del locale, struttura alla Apple
+(una cosa alla volta, foto grandi, testo poco e preciso, vetro, fogli dal basso).
 
-Una pagina sola in `public/spicchiodoro-sito/index.html` (HTML, CSS e JS inline,
-senza build), con foto in `img/` e Poppins in `fonts/` (OFL). La cartella è
-autonoma: si carica così com'è sul dominio del locale, e al caricamento non
-chiama nessun dominio esterno.
+## File
 
-## La direzione: la stessa del Bazar
-
-È la card di Bazar Marrakech (`BAZAR.md`, `bazar/src/`) portata allo
-Spicchio: «Apple, se progettasse il sito di una pizzeria romagnola». Stessi
-fondi scuri appena differenziati, stesso vetro, raggi 20·24·28, Poppins,
-etichette piccole in maiuscolo spaziato, pulsanti a pillola, un solo pieno
-oro per schermata. L'oro è quello del logo dello Spicchio (`#D9B66E`), e
-dal basso sale la luce calda del forno.
-
-| Bazar | Spicchio d'Oro |
+| File | Cosa contiene |
 |---|---|
-| «Marhaba.» · BENVENUTO | «Ciao.» · BENVENUTO |
-| BAZAR · filo d'oro · MARRAKECH, in tipografia | il logo vero del locale, con un riflesso di luce |
-| barra in alto: marchio in linea e silenziatore | il logo, a sinistra il pallino aperto/chiuso, a destra «chiama» |
-| «Il tuo salotto ti aspetta.» | «Il tuo tavolo ti aspetta.» |
-| riquadri *Divani*, *Poltrone* con il carosello 3D | *Il locale* e *Serate* col carosello; *Pizze*, *Cucina*, *Dolci e bar* a lista; *Dove siamo* |
-| la scheda che sale dal basso, cuore «Aggiungi ai preferiti» | la scheda del piatto, con prezzo, impasti e cuore |
-| barra in basso: preferiti · IL TUO STILE → | preferiti · PRENOTA → |
-| i preferiti finiscono sulla tessera | i preferiti finiscono nel messaggio WhatsApp: «Vorremmo assaggiare: …» |
+| `index.html` | struttura e grafica (CSS) |
+| `dati.js` | **tutto quello che cambia**: orari, contatti, menù, impasti, serate, pizze in evidenza, foto del locale |
+| `app.js` | il codice: orario di oggi, menù con ricerca, prenotazione WhatsApp, visore foto |
+| `img/hero.jpg` | facciata serale (foto fornita il 12/12/2026), insegna corretta «oucina» → «cucina» con la «c» della stessa scritta |
+| `img/marmo.jpg` | sfondo marmo nero con venature oro, generato al computer (non è una foto di stock) |
 
-L'apertura si vede una volta per visita (chi ricarica entra subito), si
-salta con un tocco e non c'è con «riduci movimento». Su computer la
-vetrina si apre in due colonne.
+Font: quelli di sistema (SF su iPhone), nessun download.
 
-## I piatti, senza foto
+## Sezioni
 
-Le foto dei piatti non ci sono ancora: niente carte disegnate, i piatti sono
-liste pulite (nome, «Della casa», ingredienti, prezzo) che aprono la scheda.
-Il carosello 3D resta dove ci sono foto vere: *Il locale* e *Serate*.
-L'apertura («Ciao. Benvenuto», poi il logo) e la barra usano il logo vero.
+1. Hero: foto, orario di oggi calcolato da solo, indirizzo, Menù e Prenota.
+2. Le nostre pizze: `PIZZE_FIRMA` in `dati.js` (nomi come nel menù, foto facoltativa).
+3. Menù completo: schede Pizze / Cucina / Burger / Dolci / Bar, ricerca per ingrediente, impasti, coperto.
+4. La cucina romagnola: `CUCINA_SCELTA`.
+5. Il locale: `LOCALE`, tocco per vedere la foto intera.
+6. Serate: solo date future da `SERATE`; se non ce ne sono, rimando a Instagram.
+7. Dove siamo: indicazioni, Chiama, WhatsApp (distinto dalla chiamata), Instagram, orari con oggi evidenziato.
+8. Piede senza segnaposto. Barra in basso Chiama / Prenota, compare dopo la hero.
 
-Quando arriva una foto: copiarla in `img/piatti/` (JPG 1200 px, qualità 70)
-e aggiungere `foto` al piatto nel `MENU`, per esempio
-`['Nocina', '…', '14', { foto: 'nocina.jpg' }]`: la scheda del piatto la mostra in testa.
+Link diretto: `#prenota` apre la prenotazione (comodo per Instagram o un QR).
 
-## Cosa si aggiorna, e dove
+## Da chiedere al titolare
 
-In cima allo script:
+- Foto vere delle pizze in evidenza (ora solo la Spicchio d'oro ha la foto) e del locale con persone/staff.
+- La foto della facciata in risoluzione originale (quella ricevuta è 896×1120).
+- P.IVA e privacy/cookie policy (finché non ci sono, non compaiono).
+- Le prossime serate.
+- Dominio definitivo: poi togliere `noindex` e aggiornare `og:image`.
 
-- `SERATE` — come nella card. Con serate future il riquadro le mostra con
-  «Prenota» (la prenotazione parte con data e serata già scritte); senza,
-  dice «Nuove serate in arrivo» e fa vedere le locandine delle ultime.
-- `MENU`, `IMPASTI` — **gli stessi della card NFC**: quando cambia uno,
-  va cambiato anche l'altro. `MOSTRA_PREZZI = false` nasconde i prezzi.
-- `VETRINA` — i riquadri e, per i caroselli, i nomi dei piatti da mostrare
-  (scritti come nel menù).
-- Telefono, orari e indirizzo: anche nel JSON-LD in testa e nel piè di pagina.
+## Fase 2 — «Fatti la tua pizza» (non costruita)
 
-Link diretti: `#menu` apre il menù, `#prenota` la prenotazione.
-
-## Cosa manca prima di andare sul dominio vero
-
-- **P.IVA e ragione sociale** nel piè di pagina (obbligatorie per legge).
-- **Privacy e cookie policy.** (La pagina salva solo i preferiti nel
-  browser di chi la usa, niente cookie né servizi esterni.)
-- **Foto dei piatti** — la lista in `SPICCHIODORO.md`.
-- **Facebook**: manca l'indirizzo della pagina.
-- Togliere il `noindex` e aggiornare `og:url` / `og:image` con il dominio.
+Predisposizione: i dati sono separati dal codice (`dati.js`), il punto della pagina è segnato
+in `index.html` (commento `FASE 2`, futura sezione `#componi`). Servirà un listino confermato
+(basi, salse, formaggi, ingredienti, extra con prezzi) da aggiungere in `dati.js`; il sito
+calcolerà il totale e manderà un ordine WhatsApp strutturato. Nessun pulsante è visibile per ora.
