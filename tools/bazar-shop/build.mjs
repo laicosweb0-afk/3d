@@ -15,8 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { NEGOZIO, ORARI, SET, LEGALI, WEB3FORMS_KEY, WHATSAPP, WHATSAPP_MESSAGGIO } from './dati.mjs';
 
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '../../public/bazar-shop');
-/** Indirizzo pubblico attuale (anteprima). Da cambiare quando c'è il dominio. */
-const BASE_URL = 'https://bazar-marrakech-anteprima.vercel.app/';
+/** Indirizzo pubblico attuale (sottodominio Vercel). Da cambiare quando c'è il dominio. */
+const BASE_URL = 'https://bazar-marrakech.vercel.app/';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tel = (n) => 'tel:+39' + n.replace(/\D/g, '');
