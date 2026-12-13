@@ -137,7 +137,7 @@ function montaMenu() {
     const b = e.target.closest('[role=tab]'); if (!b) return;
     tocco(); attiva = b.dataset.tab; cerca.value = '';
     mostra();
-    const top = $('#menu').getBoundingClientRect().top + scrollY - 60;
+    const top = $('#menu').getBoundingClientRect().top + scrollY - 68;
     if (scrollY > top + 40) scrollTo({ top, behavior: riduci() ? 'auto' : 'smooth' });
   });
   cerca.addEventListener('input', mostra);

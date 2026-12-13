@@ -72,7 +72,7 @@
   --ease-ios: cubic-bezier(.32, .72, 0, 1);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 72px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; }
 html.bloccato { overflow: hidden; }
 body {
   margin: 0; background: var(--nero); color: var(--testo);
@@ -108,7 +108,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   border-bottom-color: var(--linea);
 }
-.testata-dentro { max-width: 520px; margin: 0 auto; height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
+.testata-dentro { max-width: 520px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
+.logo-top { display: block; padding: 4px 0; }
+.logo-top img { height: 56px; width: auto; }
 .marchio { font: italic 500 21px/1 var(--serif); color: var(--oro); text-decoration: none; letter-spacing: 0; padding: 11px 0; }
 
 /* ---------- pulsanti: tre varianti, stessa forma ---------- */
@@ -189,7 +191,7 @@ h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; font-weight: 65
 }
 .cerca input::placeholder { color: var(--terz); }
 .cerca input:focus { outline: none; background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px var(--linea-forte); }
-.seg-fermo { position: sticky; top: calc(56px + env(safe-area-inset-top, 0px)); z-index: 20; margin: 12px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter);
+.seg-fermo { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 20; margin: 12px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter);
   background: rgba(10,10,10,.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
 .seg { position: relative; display: flex; padding: 2px; border-radius: 10px; background: rgba(118,118,128,.24); }
 .seg button { position: relative; z-index: 1; flex: 1; min-height: 44px; border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--testo); opacity: .78; transition: opacity .2s var(--ease); }
@@ -339,7 +341,7 @@ html.bloccato .barra { transform: translateY(110%); }
 
 <header class="testata">
   <div class="testata-dentro">
-    <a class="marchio" href="#inizio" aria-label="Spicchio d'Oro, torna su">Spicchio d’Oro</a>
+    <a class="logo-top" href="#inizio" aria-label="Spicchio d'Oro, torna su"><img src="img/logo-oro.png" alt="Spicchio d’Oro — pizza · pub · cucina" width="163" height="200"></a>
     <a class="btn oro" href="#prenota" data-prenota>Prenota</a>
   </div>
 </header>
