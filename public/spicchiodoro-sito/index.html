@@ -101,6 +101,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding-top: env(safe-area-inset-top, 0px);
   border-bottom: .5px solid transparent;
   background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0));
+  background-origin: border-box; background-repeat: no-repeat;
   transition: background-color .4s var(--ease), border-color .4s var(--ease);
 }
 .testata.piena {
@@ -138,28 +139,22 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .conta { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--oro); color: #0A0A0A; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
 .conta[hidden] { display: none; }
 
-/* ---------- hero: come una copertina. Marchio, titolo, azioni, poi la foto ---------- */
-.hero { position: relative; text-align: center; }
-.hero-testo { position: relative; z-index: 1; margin-top: -64px; padding: 0 var(--gutter); }
+/* ---------- hero: la facciata a tutto schermo, in basso solo le azioni ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 560px; max-height: 1000px; overflow: hidden; text-align: center; }
+.hero-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* solo un velo in basso, perché i pulsanti si leggano; la foto resta pulita */
+.hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 34%; background: linear-gradient(180deg, rgba(10,10,10,0), rgba(10,10,10,.55) 55%, rgba(10,10,10,.78)); pointer-events: none; }
+.hero-testo { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 0 var(--gutter) calc(26px + var(--safe-b)); }
 .micro { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--sec); margin: 0 0 10px; }
 .micro.oro { color: var(--oro); }
-h1 { font: 500 clamp(38px, 11vw, 48px)/1.02 var(--serif); letter-spacing: -.02em; margin: 0; color: var(--testo); }
-h1 span { display: block; font-style: italic; font-weight: 400; color: var(--sec); font-size: .72em; margin-top: 8px; letter-spacing: -.01em; }
-.hero-sotto { max-width: 30ch; margin: 18px auto 0; color: var(--sec); font-size: 17px; line-height: 1.45; }
-.hero-cta { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 28px; text-align: left; }
-.hero-cta .btn { min-height: 52px; }
-.hero-luogo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; font-size: 15px; color: var(--sec); }
+.hero-cta { display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; text-align: left; }
+.hero-cta .btn { min-height: 54px; white-space: nowrap; padding: 0 14px; }
+.hero-cta .btn.vetro { background: rgba(20,20,20,.5); border-color: rgba(255,255,255,.28); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.hero-luogo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; margin: 16px 0 0; font-size: 15px; color: rgba(245,245,242,.82); text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .hero-luogo svg { width: 16px; height: 16px; color: var(--oro); flex: none; }
 .stato { display: inline-flex; align-items: center; gap: 7px; color: var(--testo); font-weight: 500; }
 .stato::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6B6964; flex: none; }
 .stato.aperto::before { background: #34C759; }
-/* la foto sfuma nel nero sopra e sotto: niente bordo, fa da scenografia */
-.hero-foto { position: relative; aspect-ratio: 1400 / 1204; overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%); }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; }
-.servizio { margin: 14px var(--gutter) 0; position: relative; font-size: 14px; color: var(--terz); line-height: 1.45; }
-.servizio:empty { display: none; }
 
 /* ---------- sezioni ---------- */
 section.blocco { padding: var(--sezione) var(--gutter) 0; }
@@ -446,21 +441,17 @@ html.bloccato .barra { transform: translateY(110%); }
 
 <main class="pagina" id="inizio">
 
-  <!-- 1. hero: la facciata in alto, sfuma nel nero; sotto titolo e azioni -->
+  <!-- 1. hero: la foto della facciata a tutto schermo, pulita; in basso solo le due azioni -->
   <section class="hero" aria-labelledby="titolo">
-    <div class="hero-foto">
-      <img src="img/hero.jpg" alt="La facciata dello Spicchio d'Oro la sera, con l'insegna accesa e le vetrate illuminate" width="1400" height="1204" fetchpriority="high">
-    </div>
+    <img class="hero-foto" src="img/hero.jpg" alt="La facciata dello Spicchio d'Oro la sera, con l'insegna accesa e le vetrate illuminate" width="1080" height="1920" fetchpriority="high">
     <div class="hero-testo">
-      <h1 id="titolo">Pizza · Pub · Cucina<span>a Fusignano</span></h1>
-      <p class="hero-sotto">Pizza dal forno a legna, cucina romagnola e birre. Ordina online o prenota il tuo tavolo.</p>
+      <h1 id="titolo" class="sr">Spicchio d’Oro — Pizza · Pub · Cucina a Fusignano</h1>
       <div class="hero-cta">
         <a class="btn oro" href="#menu" data-ordina><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Ordina online</a>
         <a class="btn vetro" href="#prenota" data-prenota><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Prenota</a>
       </div>
       <p class="hero-luogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Via San Savino 50 · <span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
     </div>
-    <p class="servizio" data-servizio></p>
   </section>
 
   <!-- 2. le nostre pizze -->
