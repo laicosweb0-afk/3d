@@ -23,6 +23,23 @@ const INFO = {
   coperto: '1,50',
 };
 
+/* ORDINI ONLINE — l'ordine arriva al locale come messaggio WhatsApp
+   strutturato, che il cliente invia dal suo telefono. Nessun pagamento online.
+   `consegna`: giorni con la consegna a domicilio (0 = domenica … 6 = sabato).
+   `costoConsegna`, `minimoConsegna`, `zona`: null finché il titolare non li
+   conferma; il sito allora scrive che li conferma il locale.
+   `pagamenti`: [] finché non sono confermati; poi es. ['Contanti', 'Carta']. */
+const ORDINI = {
+  attivo: true,
+  ritiro: true,
+  consegna: [3, 4, 5],
+  costoConsegna: null,
+  minimoConsegna: null,
+  zona: null,
+  pagamenti: [],
+  orari: ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'],
+};
+
 /* LE NOSTRE PIZZE — i nomi come sono nel menù. `foto` facoltativa (in img/). */
 const PIZZE_FIRMA = [
   { nome: 'Spicchio d’oro', foto: ['forno.jpg', 'Una pizza appena uscita dal forno a legna', '50% 72%'] },
@@ -60,10 +77,14 @@ const IMPASTI = [
   ['Stesa', '+€2,50', ''],
 ];
 
-/* IL MENÙ — piatto: [nome, ingredienti, prezzo, { q: quantità, c: della casa, t: formati }]
+/* IL MENÙ — piatto: [nome, ingredienti, prezzo, { q: quantità, c: della casa, t: formati, v: scelte }]
+   `v` elenca le alternative già scritte nel menù (es. «al ragù oppure panna e
+   prosciutto»): il cliente ne sceglie una, senza differenza di prezzo.
+   `rimozioni: true` su una categoria: nella scheda si possono togliere gli
+   ingredienti elencati, gratis.
    I `lead` sono le frasi del menù cartaceo, riportate così come sono. */
 const MENU = [
-  { id: 'pizze', nome: 'Pizze',
+  { id: 'pizze', nome: 'Pizze', rimozioni: true,
     lead: 'Cotte nel forno a legna. Lenta maturazione, passione artigianale e ingredienti selezionati: una pizza leggera, profumata e fragrante ad ogni morso.',
     impasti: true,
     sezioni: [
@@ -116,7 +137,7 @@ const MENU = [
         ['Crostini misti', 'Spinaci, melanzane, funghi, salsiccia, tuorlo e pancetta', '10', { q: '5 pz' }],
         ['Degustazione di formaggi', 'Con squacquerone, miele e gnocco fritto', '16'] ] },
       { titolo: 'Primi', piatti: [
-        ['Cappelletti', 'Al ragù oppure panna e prosciutto', '12'],
+        ['Cappelletti', 'Al ragù oppure panna e prosciutto', '12', { v: ['Al ragù', 'Panna e prosciutto'] }],
         ['Garganelli alla zingara', 'Peperoni, funghi e pancetta', '12'],
         ['Tagliatelle', 'Funghi porcini', '12'],
         ['Spätzle', 'Crema di parmigiano, funghi e speck', '12', { c: true }] ] },
@@ -124,7 +145,7 @@ const MENU = [
         ['Arrosticini casarecci', 'Salsa di pomodoro alle erbe aromatiche e patate al forno', '16'],
         ['Stinco', 'Arrosto con patate al forno', '16'],
         ['Cotoletta', 'Maxi cotoletta di maiale da 300 g con patate al forno', '18'] ] }] },
-  { id: 'burger', nome: 'Burger',
+  { id: 'burger', nome: 'Burger', rimozioni: true,
     lead: 'Hamburger di manzo 100% italiano e di chianina, pollo selezionato, sempre preparati al momento. Ogni hamburger è servito con le patate Extra Wonders.',
     sezioni: [
       { piatti: [
@@ -132,7 +153,7 @@ const MENU = [
         ['Chicken burger', 'Filetto di pollo croccante da 200 g, insalata iceberg, pomodoro, cheddar, maionese, bacon', '13'],
         ['Chianina burger', 'Chianina 200 g, insalata iceberg, bacon, cheddar, salsa BBQ', '13'] ] },
       { titolo: 'Sfizi e contorni', piatti: [
-        ['Patatine fritte, patate al forno o gnocco fritto', '', '5'],
+        ['Patatine fritte, patate al forno o gnocco fritto', '', '5', { v: ['Patatine fritte', 'Patate al forno', 'Gnocco fritto'] }],
         ['Jalapeños', '', '7'],
         ['Anelli di cipolla', '', '7'] ] }] },
   { id: 'dolci', nome: 'Dolci',
@@ -165,13 +186,13 @@ const MENU = [
         ['Erdinger Weizen', 'Birra di frumento tedesca al 5,3%, note delicate di banana e chiodi di garofano', '', { t: [['1 l', '13,50'], ['0,5 l', '7'], ['0,3 l', '4']] }],
         ['Affligem Rouge', 'Rossa belga dall’8%, corpo pieno, sentori di frutti rossi e caramello', '', { t: [['1 l', '15,50'], ['0,5 l', '8'], ['0,33 l', '5']] }],
         ['Coca-Cola', '', '', { t: [['grande', '9'], ['media', '4'], ['piccola', '3']] }],
-        ['Vino frizzante bianco o rosso', '', '', { t: [['1 l', '9,50'], ['0,5 l', '5,50'], ['quartino', '3']] }] ] },
+        ['Vino frizzante bianco o rosso', '', '', { v: ['Bianco', 'Rosso'], t: [['1 l', '9,50'], ['0,5 l', '5,50'], ['quartino', '3']] }] ] },
       { titolo: 'Bevande', piatti: [
-        ['Acqua naturale o gassata', '0,75 l', '2,50'],
-        ['Coca-Cola, Coca-Cola Zero, Sprite', 'Lattina', '3'],
+        ['Acqua naturale o gassata', '0,75 l', '2,50', { v: ['Naturale', 'Gassata'] }],
+        ['Coca-Cola, Coca-Cola Zero, Sprite', 'Lattina', '3', { v: ['Coca-Cola', 'Coca-Cola Zero', 'Sprite'] }],
         ['Fanta arancia', 'Lattina 0,33 l', '3'],
         ['Red Bull', '', '3,50'],
-        ['Fuze Tea pesca o limone', '0,4 l', '3,50'],
+        ['Fuze Tea pesca o limone', '0,4 l', '3,50', { v: ['Pesca', 'Limone'] }],
         ['IPA Lagunitas', '0,33 l', '5'],
         ['Messina', '0,33 l', '4'],
         ['Erdinger Weizen', '0,5 l', '7,50'],

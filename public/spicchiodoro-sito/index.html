@@ -130,6 +130,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .btn.largo { width: 100%; }
 .testata .btn { position: relative; min-height: 34px; padding: 0 15px; font-size: 15px; border-radius: 999px; }
 .testata .btn::after { content: ""; position: absolute; inset: -5px -2px; } /* area di tocco 44px */
+.testata-azioni { display: flex; align-items: center; gap: 6px; }
+.testata .btn.vetro { background: rgba(255,255,255,.08); border-color: var(--linea); }
+.borsa { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--testo); text-decoration: none; transition: opacity .2s var(--ease); }
+.borsa:active { opacity: .6; }
+.borsa svg { width: 23px; height: 23px; }
+.conta { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--oro); color: #0A0A0A; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.conta[hidden] { display: none; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; }
@@ -145,7 +152,9 @@ h1 { font-size: clamp(30px, 8.6vw, 40px); line-height: 1.06; letter-spacing: -.0
 .stato { display: inline-flex; align-items: center; gap: 9px; color: var(--testo); font-weight: 500; }
 .stato::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6B6964; flex: none; }
 .stato.aperto::before { background: #34C759; }
-.hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+.hero-cta { display: grid; grid-template-columns: 1.35fr 1fr; gap: 10px; margin-top: 28px; }
+.servizio { margin: 14px 0 0; font-size: 14px; color: var(--terz); line-height: 1.45; }
+.servizio:empty { display: none; }
 
 /* ---------- sezioni ---------- */
 section.blocco { padding: var(--sezione) var(--gutter) 0; }
@@ -173,7 +182,10 @@ h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; font-weight: 65
 .pizza-num { font: 500 15px/1 var(--sans); color: var(--terz); padding: 24px 24px 0; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .pizza-testo { padding: 22px 24px 22px; display: flex; flex-direction: column; flex: 1; }
 .pizza:not(.con-foto) .pizza-testo { padding-top: 64px; }
-.pizza h3 { font-size: 24px; letter-spacing: -.022em; line-height: 1.15; margin: 0 0 10px; font-weight: 650; }
+.pizza-apri { display: flex; flex-direction: column; flex: 1; width: 100%; text-align: left; }
+.pizza-apri:active .tondo { opacity: .6; }
+.pizza-nome { display: block; font-size: 24px; letter-spacing: -.022em; line-height: 1.15; margin: 0 0 10px; font-weight: 650; }
+.pizza-testo .micro { display: block; }
 .pizza .p-desc { flex: 1; }
 .pizza-piede { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linea); }
 .pizza-piede .p-prezzo { font-size: 18px; }
@@ -201,7 +213,15 @@ h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; font-weight: 65
 .sez { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sec); margin: 44px 0 6px; }
 .sez-nota { color: var(--terz); font-size: 15px; margin: 0 0 6px; }
 .piatti { list-style: none; margin: 0; padding: 0; }
-.piatto { padding: 16px 0 17px; border-bottom: 1px solid var(--linea); }
+.piatto { border-bottom: 1px solid var(--linea); }
+.p-apri { display: block; width: 100%; text-align: left; padding: 16px 0 14px; transition: opacity .2s var(--ease); }
+.p-apri:active { opacity: .62; }
+.p-desc { display: block; }
+.p-piede { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 8px; min-height: 30px; }
+.p-q { margin-right: auto; font-size: 13px; font-weight: 600; color: var(--oro); }
+.p-q[hidden] { display: none; }
+.p-add { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--elevata); border: 1px solid var(--linea); color: var(--testo); }
+.p-add svg { width: 15px; height: 15px; }
 .piatto:last-child { border-bottom: 0; }
 .p-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .p-nome { font-size: 17px; font-weight: 600; letter-spacing: -.016em; }
@@ -277,8 +297,9 @@ h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; font-weight: 65
 }
 .barra.su { transform: none; }
 html.bloccato .barra { transform: translateY(110%); }
-.barra-dentro { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
-.barra .btn { min-height: 48px; }
+.barra-dentro { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.barra .btn { min-height: 48px; white-space: nowrap; padding: 0 16px; }
+.barra [data-azione="carrello"] { justify-content: space-between; }
 
 /* ---------- foglio (bottom sheet) ---------- */
 .velo { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0); transition: background-color .4s var(--ease); display: flex; align-items: flex-end; justify-content: center; }
@@ -294,7 +315,76 @@ html.bloccato .barra { transform: translateY(110%); }
 .maniglia { width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.22); margin: 0 auto 22px; }
 .chiudi { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--sec); }
 .chiudi svg { width: 12px; height: 12px; padding: 9px; box-sizing: content-box; border-radius: 50%; background: rgba(255,255,255,.1); }
-.f-titolo { font-size: 28px; letter-spacing: -.026em; margin: 0; padding-right: 44px; }
+.f-titolo { font-size: 28px; letter-spacing: -.026em; margin: 0; padding-right: 44px; line-height: 1.12; }
+.f-titolo small { font-size: 16px; font-weight: 400; color: var(--sec); letter-spacing: -.011em; }
+.f-foto { width: calc(100% + 2 * var(--gutter)); max-width: none; margin: -30px calc(-1 * var(--gutter)) 22px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px 16px 0 0; }
+.foglio-dentro > .micro:first-child, .f-foto + .micro { margin-bottom: 6px; }
+
+/* scelte singole (formato, impasto, variante): righe a tutta larghezza */
+.scelte { border-radius: var(--r-m); background: var(--elevata); overflow: hidden; }
+.scelta { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px 0 46px; cursor: pointer; }
+.scelta + .scelta { border-top: 1px solid var(--linea); }
+.scelta input { position: absolute; opacity: 0; pointer-events: none; }
+.scelta::before { content: ""; position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; border: 1.5px solid var(--linea-forte); box-sizing: border-box; transition: border .2s var(--ease); }
+.scelta:has(input:checked)::before { border: 6px solid var(--testo); }
+.scelta:has(input:focus-visible) { outline: 2px solid var(--oro); outline-offset: -2px; }
+.scelta-testo { flex: 1; font-size: 16px; }
+.scelta-extra { color: var(--sec); font-size: 15px; font-variant-numeric: tabular-nums; }
+.scelta-nota { font-size: 14px; color: var(--terz); margin: 10px 0 0; line-height: 1.45; }
+.scelta-nota b { color: var(--sec); font-weight: 600; }
+.senza-margine { margin-top: 0; }
+.togli { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--elevata); border: 1px solid var(--linea); font-size: 15px; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); position: relative; }
+.chip::after { content: ""; position: absolute; inset: -2px 0; }
+.chip[aria-pressed="true"] { background: transparent; border-color: var(--linea-forte); color: var(--terz); text-decoration: line-through; }
+
+/* barra «aggiungi» fissata in fondo al foglio */
+.aggiungi-barra { position: sticky; bottom: 0; z-index: 2; margin: 28px calc(-1 * var(--gutter)) calc(-32px - var(--safe-b)); padding: 14px var(--gutter) calc(14px + var(--safe-b)); display: flex; gap: 10px; background: rgba(20,20,20,.94); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); border-top: 1px solid var(--linea); }
+.aggiungi-barra .btn { flex: 1; justify-content: space-between; }
+.btn-prezzo { font-variant-numeric: tabular-nums; font-weight: 600; }
+.passo { display: flex; align-items: center; border-radius: var(--r-m); background: var(--elevata); flex: none; }
+.passo button { width: 44px; height: 50px; display: grid; place-items: center; color: var(--testo); transition: opacity .2s var(--ease); }
+.passo button:disabled { opacity: .3; cursor: default; }
+.passo button:active:not(:disabled) { opacity: .5; }
+.passo svg { width: 17px; height: 17px; }
+.passo output { min-width: 22px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.passo.piccolo { border-radius: var(--r-s); }
+.passo.piccolo button { height: 40px; width: 42px; }
+
+/* carrello */
+.righe-carrello { list-style: none; margin: 22px 0 0; padding: 0; }
+.righe-carrello li { padding: 16px 0; border-top: 1px solid var(--linea); }
+.rc-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.rc-nome { font-weight: 600; letter-spacing: -.016em; }
+.rc-prezzo { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rc-dett { margin: 4px 0 0; font-size: 14px; color: var(--sec); line-height: 1.45; }
+.rc-azioni { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.link-btn { min-height: 44px; padding: 0 4px; color: var(--oro); font-size: 15px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; transition: opacity .2s var(--ease); }
+.link-btn:active { opacity: .6; }
+.link-btn.centro { display: flex; margin: 10px auto 0; color: var(--sec); }
+.link-btn.indietro { margin: -6px 0 6px -6px; color: var(--sec); }
+.link-btn.indietro svg { width: 16px; height: 16px; transform: rotate(180deg); }
+.totale { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0 20px; border-top: 1px solid var(--linea-forte); font-size: 17px; }
+.totale b { font-size: 22px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.spazio-su { margin-top: 24px; }
+.spazio-su-s { margin-top: 10px; }
+.seg-foglio { margin-top: 20px; }
+.seg-foglio button { flex: 1; min-height: 40px; border-radius: 8px; font-size: 15px; font-weight: 500; transition: background-color .25s var(--ease); }
+.seg-foglio button[aria-checked="true"] { background: #636366; font-weight: 600; }
+.riepilogo-ordine { margin: 28px 0 0; padding: 16px; border-radius: var(--r-m); background: var(--elevata); font-size: 15px; }
+.ro-riga { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; font-variant-numeric: tabular-nums; }
+.ro-riga.sec { color: var(--sec); }
+.ro-riga.tot { margin-top: 8px; padding-top: 11px; border-top: 1px solid var(--linea); font-weight: 650; font-size: 17px; }
+.mancano { min-height: 20px; margin: 16px 0 10px; font-size: 14px; color: var(--sec); }
+.mancano.scuoti { color: #FF9F8A; animation: scuoti .35s var(--ease); }
+@keyframes scuoti { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+[data-invia][aria-disabled="true"] { opacity: .45; }
+
+/* avviso */
+.avviso { position: fixed; left: 50%; bottom: calc(92px + var(--safe-b)); z-index: 70; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+  max-width: calc(100% - 2 * var(--gutter)); padding: 12px 18px; border-radius: var(--r-m); background: rgba(44,44,46,.96); color: var(--testo); font-size: 15px; font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0,0,0,.4); transition: opacity .3s var(--ease), transform .4s var(--ease-ios); }
+.avviso.su { opacity: 1; transform: translate(-50%, 0); }
 .f-desc { color: var(--sec); margin: 12px 0 0; }
 .f-prezzo { font-size: 20px; font-weight: 500; color: var(--testo); margin: 16px 0 0; font-variant-numeric: tabular-nums; }
 .foglio .impasti { margin: 28px 0; background: var(--elevata); }
@@ -342,7 +432,10 @@ html.bloccato .barra { transform: translateY(110%); }
 <header class="testata">
   <div class="testata-dentro">
     <a class="logo-top" href="#inizio" aria-label="Spicchio d'Oro, torna su"><img src="img/logo-oro.png" alt="Spicchio d’Oro — pizza · pub · cucina" width="163" height="200"></a>
-    <a class="btn oro" href="#prenota" data-prenota>Prenota</a>
+    <div class="testata-azioni">
+      <a class="btn vetro" href="#prenota" data-prenota>Prenota</a>
+      <a class="borsa" href="#carrello" data-apri-carrello data-icona-borsa aria-label="Carrello vuoto"><span class="conta" data-conta hidden>0</span></a>
+    </div>
   </div>
 </header>
 
@@ -361,9 +454,10 @@ html.bloccato .barra { transform: translateY(110%); }
         <span>Via San Savino 50, Fusignano</span>
       </div>
       <div class="hero-cta">
-        <a class="btn vetro" href="#menu">Menù</a>
-        <a class="btn oro" href="#prenota" data-prenota>Prenota</a>
+        <a class="btn oro" href="#menu" data-ordina>Ordina online</a>
+        <a class="btn vetro" href="#prenota" data-prenota>Prenota</a>
       </div>
+      <p class="servizio" data-servizio></p>
     </div>
   </section>
 
@@ -372,7 +466,7 @@ html.bloccato .barra { transform: translateY(110%); }
     <div class="appare">
       <p class="micro">Forno a legna</p>
       <h2 id="t-pizze">Le nostre pizze</h2>
-      <p class="intro-sez">Quelle che trovate solo qui. Scorrete.</p>
+      <p class="intro-sez">Quelle che trovate solo qui. Toccatene una per ordinarla.</p>
     </div>
     <ul class="pizze appare" data-pizze></ul>
   </section>
@@ -384,7 +478,7 @@ html.bloccato .barra { transform: translateY(110%); }
     <div class="appare">
       <p class="micro">Tutto il menù</p>
       <h2 id="t-menu">Il menù</h2>
-      <p class="intro-sez">Ingredienti completi e prezzi, come al tavolo.</p>
+      <p class="intro-sez">Tocca un piatto per sceglierlo: impasto, ingredienti da togliere, quantità.</p>
     </div>
     <label class="cerca">
       <span class="sr">Cerca nel menù</span>
@@ -466,8 +560,8 @@ html.bloccato .barra { transform: translateY(110%); }
 
 <nav class="barra" aria-label="Azioni rapide">
   <div class="barra-dentro">
-    <a class="btn vetro" href="tel:+393275554423">Chiama</a>
-    <a class="btn oro" href="#prenota" data-prenota>Prenota un tavolo</a>
+    <a class="btn vetro" href="#prenota" data-prenota>Prenota</a>
+    <a class="btn oro" href="#menu" data-barra-principale data-azione="ordina">Ordina online</a>
   </div>
 </nav>
 
