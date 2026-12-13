@@ -17,7 +17,19 @@ Direzione: nero marmo e oro come il logo e la veranda del locale, struttura alla
 | `img/hero.jpg` | facciata serale (foto fornita il 12/12/2026), insegna corretta «oucina» → «cucina» con la «c» della stessa scritta |
 | `img/marmo.jpg` | sfondo marmo nero con venature oro, generato al computer (non è una foto di stock) |
 
-Font: quelli di sistema (SF su iPhone), nessun download.
+Font: SF Pro sui dispositivi Apple (font di sistema); altrove Inter, ospitato nel sito
+(`fonts/inter-latin.woff2`, licenza OFL in `fonts/OFL-inter.txt`), scaricato solo se serve.
+
+## Sistema visivo
+
+Tutto è governato dai token in cima al CSS di `index.html` (`:root`):
+- colori: carbone `--nero` #0A0A0A, antracite `--superficie` #141414 / `--elevata` #1C1C1C,
+  testo `--testo` / `--sec` / `--terz`, oro sobrio `--oro` #C9AD72 solo come accento
+  (etichette, «Della casa», link); il pulsante principale è chiaro su carbone, non oro;
+- spazi: `--gutter` 22px, `--sezione` 104px tra le sezioni; raggi `--r-s/m/l` 10/14/20;
+- movimento: `--ease` e `--ease-ios` (fogli e barra), comparse lente e corte (8px, 0,6s).
+Le foto sono le originali, senza filtri (la hero è solo ritagliata; l'unico intervento
+è la correzione «oucina» → «cucina» sull'insegna).
 
 ## Sezioni
 
