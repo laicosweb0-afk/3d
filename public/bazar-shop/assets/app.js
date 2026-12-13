@@ -183,6 +183,28 @@
     }
   }
 
+  /* ---- «Posso aiutarti?»: colori e tipi nella home --------------------- */
+  const fnd = $('[data-finder]');
+  if (fnd) {
+    const res = $('[data-f-res]', fnd), count = $('[data-f-count]', fnd), cards = $$('.pcard', res);
+    const nomi = (b) => b ? b.textContent.trim() : '';
+    let col = '', tipo = '';
+    const aggiorna = (scorri) => {
+      $$('[data-f-col]', fnd).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fCol === col)));
+      $$('[data-f-tipo]', fnd).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fTipo === tipo)));
+      if (!col && !tipo) { res.hidden = true; cards.forEach((c) => { c.hidden = true; }); return; }
+      let n = 0;
+      cards.forEach((c) => { const ok = (!col || c.dataset.fam === col) && (!tipo || c.dataset.tipo === tipo); c.hidden = !ok; if (ok) n++; });
+      const etichetta = [nomi($(`[data-f-col="${col}"]`, fnd)), nomi($(`[data-f-tipo="${tipo}"]`, fnd))].filter(Boolean).join(' · ');
+      count.innerHTML = n ? `${esc(etichetta)} <span>· ${n} ${n === 1 ? 'articolo' : 'articoli'}</span>` : `${esc(etichetta)} <span>· per ora niente: chiedi a Salah su WhatsApp</span>`;
+      res.hidden = false;
+      if (scorri) res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    };
+    $$('[data-f-col]', fnd).forEach((b) => b.addEventListener('click', () => { col = col === b.dataset.fCol ? '' : b.dataset.fCol; aggiorna(!!col); }));
+    $$('[data-f-tipo]', fnd).forEach((b) => b.addEventListener('click', () => { tipo = tipo === b.dataset.fTipo ? '' : b.dataset.fTipo; aggiorna(!!tipo); }));
+    $('[data-f-reset]', fnd).addEventListener('click', () => { col = ''; tipo = ''; aggiorna(false); fnd.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+  }
+
   /* ---- borsa e richiesta d'ordine ------------------------------------- */
   const bagRoot = $('[data-bag-root]');
   if (!bagRoot) return;

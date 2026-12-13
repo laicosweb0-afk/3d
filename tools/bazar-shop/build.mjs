@@ -294,12 +294,12 @@ const artP = (a, root, pagina) => ({
 });
 const ARTICOLI = {
   decorazioni: [
-    { nome: 'Leopardo dorato', riga: 'Color oro, tempestato di strass', file: 'studio/leopardo' },
-    { nome: 'Cavallo dorato', riga: 'Ceramica oro lucida e satinata', file: 'studio/cavallo' },
-    { nome: 'Pesci dorati', riga: 'Ceramica oro lucida e satinata', file: 'studio/pesci' },
+    { nome: 'Leopardo dorato', riga: 'Color oro, tempestato di strass', file: 'studio/leopardo', fam: 'oro' },
+    { nome: 'Cavallo dorato', riga: 'Ceramica oro lucida e satinata', file: 'studio/cavallo', fam: 'oro' },
+    { nome: 'Pesci dorati', riga: 'Ceramica oro lucida e satinata', file: 'studio/pesci', fam: 'oro' },
     { nome: 'Lampada da tavolo', riga: 'Cristalli e paralume ricamato', file: 'studio/lampada' },
-    { nome: 'Vaso a foglia', riga: 'Oro, con il bouquet avorio', file: 'studio/vaso-foglia' },
-    { nome: 'Vaso oro', riga: 'Scanalato, con il bouquet avorio', file: 'studio/vaso-oro' },
+    { nome: 'Vaso a foglia', riga: 'Oro, con il bouquet avorio', file: 'studio/vaso-foglia', fam: 'oro' },
+    { nome: 'Vaso oro', riga: 'Scanalato, con il bouquet avorio', file: 'studio/vaso-oro', fam: 'oro' },
     { nome: 'Vaso bianco', riga: 'Rose cipria e rami dorati', file: 'studio/vaso-rose' },
   ],
   profumi: [
@@ -316,13 +316,52 @@ const ARTICOLI = {
     { nome: 'Afnan 9pm', riga: 'Pour femme · eau de parfum 100 ml', file: 'studio/afnan-9pm' },
   ],
   complementi: [
-    { nome: 'Tavolino ovale', riga: 'Piano effetto marmo, base color oro', file: 'studio/tavolino-ovale' },
-    { nome: 'Chesterfield Nero', riga: 'Velluto nero, capitonné, base oro', file: 'studio/chesterfield-nero' },
-    { nome: 'Bergère Blu', riga: 'Velluto blu, gambe color oro', file: 'studio/poltrona-blu' },
-    { nome: 'Poltrona Tonda', riga: 'Girevole, velluto tortora', file: 'studio/poltrona-tonda' },
-    { nome: 'Poltrona Nera', riga: 'Velluto nero, base girevole', file: 'poltrona-nera' },
+    { nome: 'Tavolino ovale', riga: 'Piano effetto marmo, base color oro', file: 'studio/tavolino-ovale', fam: 'oro', tipo: 'tavolini' },
+    { nome: 'Chesterfield Nero', riga: 'Velluto nero, capitonné, base oro', file: 'studio/chesterfield-nero', fam: 'nero', tipo: 'salotti' },
+    { nome: 'Bergère Blu', riga: 'Velluto blu, gambe color oro', file: 'studio/poltrona-blu', fam: 'blu', tipo: 'poltrone' },
+    { nome: 'Poltrona Tonda', riga: 'Girevole, velluto tortora', file: 'studio/poltrona-tonda', fam: 'beige', tipo: 'poltrone' },
+    { nome: 'Poltrona Nera', riga: 'Velluto nero, base girevole', file: 'poltrona-nera', fam: 'nero', tipo: 'poltrone' },
   ],
 };
+
+
+/* ---- «Posso aiutarti?»: subito dopo la hero, colori e tipi ------------ */
+const FAMIGLIE = [
+  ['grigio', 'Grigio', '#9A9B9D', ['grigio', 'perla', 'ghiaccio', 'fumo', 'grafite']],
+  ['nero', 'Nero e antracite', '#26262A', ['nero', 'antracite', 'ardesia']],
+  ['beige', 'Beige e crema', '#E2D6C3', ['beige', 'crema', 'avorio', 'champagne', 'sabbia', 'tortora', 'taupe']],
+  ['blu', 'Blu', '#3A4A6B', ['blu']],
+  ['oro', 'Oro', 'linear-gradient(135deg,#E9CF8E,#B08A3A)', ['oro']],
+  ['argento', 'Argento', 'linear-gradient(135deg,#F1F2F3,#A7AAAD)', ['argento']],
+];
+const famDi = (id) => (FAMIGLIE.find((f) => f[3].includes(id)) || [''])[0];
+const TIPI = [
+  ['salotti', 'Salotti'], ['poltrone', 'Poltrone'], ['tavoli', 'Tavoli da pranzo'], ['tavolini', 'Tavolini'],
+  ['consolle', 'Consolle'], ['mobili-tv', 'Mobili TV'], ['decorazioni', 'Decorazioni'], ['profumi', 'Profumi'],
+];
+const tipoSet = (s) => (s.tipo === 'pranzo' ? 'tavoli' : s.tipo === 'complemento' ? (s.slug.startsWith('consolle') ? 'consolle' : s.slug.startsWith('mobile-tv') ? 'mobili-tv' : 'tavolini') : 'salotti');
+function finder(root) {
+  const voci = [
+    ...SET.map((s) => ({ p: setP(s, root), fam: famDi(s.colore.id), tipo: tipoSet(s) })),
+    ...ARTICOLI.complementi.map((a) => ({ p: artP(a, root, 'collezioni/complementi/'), fam: a.fam || '', tipo: a.tipo })),
+    ...ARTICOLI.decorazioni.map((a) => ({ p: artP(a, root, 'decorazioni/'), fam: a.fam || '', tipo: 'decorazioni' })),
+    ...ARTICOLI.profumi.map((a) => ({ p: artP(a, root, 'profumi/'), fam: '', tipo: 'profumi' })),
+  ];
+  const fams = FAMIGLIE.filter(([k]) => voci.some((v) => v.fam === k));
+  const tipi = TIPI.filter(([k]) => voci.some((v) => v.tipo === k));
+  return `<section class="finder" id="aiuto" aria-labelledby="h-aiuto" data-finder><div class="wrap">
+  <h2 class="finder__title" id="h-aiuto">Posso aiutarti? <span>Cosa cerchi?</span></h2>
+  <p class="finder__sub">Scegli un colore o un tipo di arredo: ti mostriamo tutto quello che abbiamo.</p>
+  <p class="finder__label">Per colore</p>
+  <div class="finder__row" role="group" aria-label="Per colore">${fams.map(([k, n, c]) => `<button class="fchip fchip--col" type="button" aria-pressed="false" data-f-col="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+  <p class="finder__label">Cosa cerchi</p>
+  <div class="finder__row" role="group" aria-label="Cosa cerchi">${tipi.map(([k, n]) => `<button class="fchip" type="button" aria-pressed="false" data-f-tipo="${k}">${n}</button>`).join('')}</div>
+  <div class="finder__res" data-f-res hidden>
+    <div class="finder__head"><p class="finder__count" data-f-count aria-live="polite"></p><button class="finder__reset" type="button" data-f-reset>Azzera</button></div>
+    <div class="pgrid">${voci.map((v) => pcard({ ...v.p, tags: '' }, root).replace('class="pcard"', `class="pcard" data-fam="${v.fam}" data-tipo="${v.tipo}" hidden`)).join('')}</div>
+  </div>
+</div></section>`;
+}
 
 const pages = [];
 const page = (path, html) => pages.push({ path, html });
@@ -400,7 +439,7 @@ function mappaSheet() {
   <div class="hero-poster__frame">
     <img class="hero-poster__img" src="img/hero-poster-1200.webp" srcset="img/hero-poster-1200.webp 1200w, img/hero-poster.webp 1882w" sizes="(min-width: 700px) 600px, 100vw" width="1882" height="3124" alt="" fetchpriority="high" decoding="async">
     <h1 class="sr-only" id="hero-titolo">Bazar Marrakech — L’eleganza che arreda casa. Salotti, sale da pranzo e complementi: acquista online o vieni nello showroom di Lugo. Consegna in tutta Italia.</h1>
-    <a class="hero-poster__hit hero-poster__hit--shop" href="#categorie" data-entra aria-label="Acquista online"></a>
+    <a class="hero-poster__hit hero-poster__hit--shop" href="#aiuto" data-entra aria-label="Acquista online"></a>
     <a class="hero-poster__hit hero-poster__hit--showroom" href="showroom/" data-mappa-apri aria-label="Visita lo showroom"></a>
   </div>
 </section>
@@ -408,6 +447,7 @@ ${mappaSheet()}
 
 <!-- Fascia sotto la hero -->
 <p class="promo">Showroom a Lugo, consegne in tutta Italia. <a href="showroom/">Orari e indicazioni ›</a></p>
+${finder('')}
 
 <section class="shop-sec shop-sec--cats" id="categorie" aria-labelledby="h-cat"><div class="wrap">
   <h2 class="shop-sec__title" id="h-cat">Acquista per categoria.</h2>
