@@ -144,8 +144,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-testo { position: relative; z-index: 1; margin-top: -64px; padding: 0 var(--gutter); }
 .micro { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--sec); margin: 0 0 10px; }
 .micro.oro { color: var(--oro); }
-h1 { font: 500 clamp(38px, 11vw, 48px)/1.02 var(--serif); letter-spacing: -.02em; margin: 0; color: var(--testo); }
-h1 span { display: block; font-style: italic; font-weight: 400; color: var(--sec); font-size: .72em; margin-top: 8px; letter-spacing: -.01em; }
+/* titolo: una riga sola che si adatta alla larghezza, poi il luogo in corsivo, un gradino sotto */
+h1 { font: 500 clamp(26px, calc((100vw - 2 * var(--gutter)) / 8.4), 46px)/1.04 var(--serif); letter-spacing: -.012em; margin: 0; color: var(--testo);
+  white-space: nowrap; font-kerning: normal; font-feature-settings: "kern", "liga"; }
+h1 span { display: block; font-style: italic; font-weight: 400; color: var(--sec); font-size: .58em; line-height: 1.2; margin-top: .34em; letter-spacing: .004em; }
 .hero-sotto { max-width: 30ch; margin: 18px auto 0; color: var(--sec); font-size: 17px; line-height: 1.45; }
 .hero-cta { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 28px; text-align: left; }
 .hero-cta .btn { min-height: 52px; }
