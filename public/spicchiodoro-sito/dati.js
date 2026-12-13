@@ -44,8 +44,18 @@ const ORDINI = {
 const PIZZE_FIRMA = [
   { nome: 'Spicchio d’oro', foto: ['forno.jpg', 'Una pizza appena uscita dal forno a legna', '50% 72%'] },
   { nome: 'San Savino' },
-  { nome: 'Nocina' },
+  { nome: 'Nocina', foto: ['pizze/nocina.jpg', 'La Nocina: crudo di Parma, burrata e noci', '50% 50%'] },
   { nome: 'Focosa' },
+];
+
+/* FOTO DEI PIATTI — foto vere dello Spicchio (galleria), solo dove la pizza è riconoscibile
+   con certezza dagli ingredienti del menù. Si vedono nella scheda prodotto. */
+const FOTO_PIATTI = [
+  { nome: 'Oasi', foto: ['pizze/oasi.jpg', 'La Oasi: crema di basilico, crudo, bufala e datterini', '50% 50%'] },
+  { nome: 'Regina', foto: ['pizze/regina.jpg', 'La Regina con la burrata, davanti al forno', '50% 60%'] },
+  { nome: 'Fico d’oro', foto: ['pizze/fico-doro.jpg', 'La Fico d’oro: crema di fichi, crudo e squacquerone', '50% 50%'] },
+  { nome: 'Vegetariana', foto: ['pizze/vegetariana.jpg', 'La Vegetariana con le verdure al forno', '50% 50%'] },
+  { nome: 'Sbriciol’Oro', foto: ['pizze/sbricioloro.jpg', 'La Sbriciol’Oro: Nutella, granella di nocciole e zucchero a velo', '50% 50%'] },
 ];
 
 /* CUCINA — i piatti mostrati nella sezione, presi dal menù. */

@@ -72,7 +72,7 @@ pagamento (es. Stripe/SumUp) con conto del locale. Oggi non c'è e non viene sim
 
 ## Da chiedere al titolare
 
-- Foto vere delle pizze in evidenza (ora solo la Spicchio d'oro ha la foto) e del locale con persone/staff.
+- Foto vere delle pizze: dalla galleria (collage di 14 pizze numerate) messe Nocina, Oasi, Regina, Fico d’oro, Vegetariana, Sbriciol’Oro in `img/pizze/` (`FOTO_PIATTI` in dati.js). Da far confermare al titolare i nomi delle altre (n. 3, 6, 7, 8, 9, 10, 14 del collage); San Savino e Focosa ancora senza foto e del locale con persone/staff.
 - La foto della facciata in risoluzione originale (quella ricevuta è 896×1120).
 - P.IVA e privacy/cookie policy (finché non ci sono, non compaiono).
 - Le prossime serate.

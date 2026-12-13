@@ -38,7 +38,7 @@ const SVG = {
    possono avere lo stesso nome, es. Erdinger alla spina e in bottiglia). */
 const PRODOTTI = new Map();
 const PIATTI = new Map();               // per nome: la prima voce con quel nome
-const FOTO = new Map(PIZZE_FIRMA.filter((x) => x.foto).map((x) => [x.nome, x.foto]));
+const FOTO = new Map([...PIZZE_FIRMA, ...(typeof FOTO_PIATTI !== 'undefined' ? FOTO_PIATTI : [])].filter((x) => x.foto).map((x) => [x.nome, x.foto]));
 MENU.forEach((s) => s.sezioni.forEach((z, zi) => z.piatti.forEach((p, pi) => {
   const v = { id: `${s.id}-${zi}-${pi}`, p, cat: s, sezione: z.titolo || s.nome };
   PRODOTTI.set(v.id, v);
