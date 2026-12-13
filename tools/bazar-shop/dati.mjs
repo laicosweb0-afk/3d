@@ -72,6 +72,146 @@ const img = (file, w, h, alt) => ({ file, w, h, alt });
  */
 export const SET = [
   {
+    slug: 'salotto-perla',
+    stato: 'disponibile',
+    nome: 'Salotto Perla',
+    collezione: 'Chesterfield',
+    stile: 'chesterfield',
+    colore: { id: 'perla', nome: 'Grigio perla', hex: '#B9B8B3' },
+    breve: 'Velluto grigio perla, capitonné e profili color oro, con le poltrone a orecchioni.',
+    descrizione: [
+      'Lo schienale capitonné, il velluto grigio perla e un filo color oro sui cuscini, sui braccioli e alla base.',
+      'Le poltrone a orecchioni poggiano su piedi color oro; al centro, il tavolino ovale effetto marmo chiaro.',
+    ],
+    composizioneFoto: ['Due divani capitonné', 'Due poltrone a orecchioni', 'Tavolino ovale effetto marmo'],
+    finiture: ['Velluto grigio perla', 'Lavorazione capitonné', 'Profili e piedi color oro'],
+    configurazioni: [],
+    misure: [],
+    prezzo: null,
+    copertina: img('nuovi/salotto-perla-1', 896, 672, 'Salotto Perla: due divani capitonné, due poltrone a orecchioni e tavolino ovale'),
+    foto: [
+      img('nuovi/salotto-perla-1', 896, 672, 'Salotto Perla: due divani capitonné, due poltrone a orecchioni e tavolino ovale'),
+      img('nuovi/salotto-perla-2', 896, 672, 'Divano capitonné grigio perla con profili color oro'),
+    ],
+  },
+  {
+    slug: 'salotto-champagne',
+    stato: 'disponibile',
+    nome: 'Salotto Champagne',
+    collezione: 'Chesterfield',
+    stile: 'chesterfield',
+    colore: { id: 'champagne', nome: 'Champagne', hex: '#D9D0C3' },
+    breve: 'Velluto champagne, capitonné sullo schienale e braccioli lavorati a rombi, piedi color oro.',
+    descrizione: [
+      'Lo schienale capitonné e i braccioli lavorati a rombi, nel velluto champagne che porta luce alla stanza.',
+      'Le poltrone a orecchioni appoggiano su piedi color oro; al centro il tavolino ovale effetto marmo.',
+    ],
+    composizioneFoto: ['Due divani capitonné', 'Due poltrone a orecchioni', 'Tavolino ovale effetto marmo'],
+    finiture: ['Velluto champagne', 'Lavorazione capitonné e a rombi', 'Piedi color oro'],
+    configurazioni: [],
+    misure: [],
+    prezzo: null,
+    copertina: img('nuovi/salotto-champagne-1', 896, 672, 'Salotto Champagne: due divani capitonné, due poltrone a orecchioni e tavolino ovale'),
+    foto: [
+      img('nuovi/salotto-champagne-1', 896, 672, 'Salotto Champagne: due divani capitonné, due poltrone a orecchioni e tavolino ovale'),
+    ],
+  },
+  {
+    slug: 'salotto-ghiaccio',
+    stato: 'disponibile',
+    nome: 'Salotto Ghiaccio',
+    collezione: 'Chesterfield',
+    stile: 'chesterfield',
+    colore: { id: 'ghiaccio', nome: 'Grigio ghiaccio', hex: '#A9ABAD' },
+    breve: 'Velluto grigio chiaro, capitonné e profili argento, con il tavolino tondo nero traforato.',
+    descrizione: [
+      'Il capitonné fitto sugli schienali, il velluto grigio chiaro e un filo argento sui cuscini e lungo la base.',
+      'Al centro il tavolino tondo nero con la base traforata; poltrone e divani poggiano su piedi color argento.',
+    ],
+    composizioneFoto: ['Due divani capitonné', 'Due poltrone', 'Tavolino tondo nero traforato'],
+    finiture: ['Velluto grigio chiaro', 'Lavorazione capitonné', 'Profili e piedi color argento'],
+    configurazioni: [],
+    misure: [],
+    prezzo: null,
+    copertina: img('nuovi/salotto-ghiaccio-1', 896, 672, 'Salotto Ghiaccio: due divani capitonné, due poltrone e tavolino tondo nero'),
+    foto: [
+      img('nuovi/salotto-ghiaccio-1', 896, 672, 'Salotto Ghiaccio: due divani capitonné, due poltrone e tavolino tondo nero'),
+      img('nuovi/salotto-ghiaccio-2', 896, 672, 'Salotto Ghiaccio con le poltrone a orecchioni'),
+      img('nuovi/salotto-ghiaccio-3', 896, 672, 'Divano capitonné grigio chiaro con profili argento'),
+    ],
+  },
+  {
+    slug: 'salotto-ardesia',
+    stato: 'disponibile',
+    nome: 'Salotto Ardesia',
+    collezione: 'Chesterfield',
+    stile: 'chesterfield',
+    colore: { id: 'ardesia', nome: 'Ardesia', hex: '#3B3F48' },
+    breve: 'Velluto ardesia, capitonné e profili argento, con il tavolino effetto marmo nero.',
+    descrizione: [
+      'Il velluto scuro color ardesia, il capitonné sugli schienali e i braccioli lavorati a rombi, con un filo argento che corre sui profili.',
+      'Le poltrone a orecchioni poggiano su piedi color argento; al centro il tavolino effetto marmo nero con la base bianca.',
+    ],
+    composizioneFoto: ['Due divani capitonné', 'Due poltrone a orecchioni', 'Tavolino effetto marmo nero'],
+    finiture: ['Velluto ardesia', 'Lavorazione capitonné e a rombi', 'Profili e piedi color argento'],
+    configurazioni: [],
+    misure: [],
+    prezzo: null,
+    copertina: img('nuovi/salotto-ardesia-1', 896, 672, 'Salotto Ardesia: due divani capitonné, due poltrone a orecchioni e tavolino effetto marmo nero'),
+    foto: [
+      img('nuovi/salotto-ardesia-1', 896, 672, 'Salotto Ardesia: due divani capitonné, due poltrone a orecchioni e tavolino effetto marmo nero'),
+      img('nuovi/salotto-ardesia-2', 896, 672, 'Salotto Ardesia nello showroom'),
+      img('nuovi/salotto-ardesia-3', 896, 672, 'Le poltrone a orecchioni del Salotto Ardesia'),
+      img('nuovi/salotto-ardesia-4', 896, 672, 'Divano capitonné ardesia con profili argento'),
+    ],
+  },
+  {
+    slug: 'salotto-fumo',
+    stato: 'disponibile',
+    nome: 'Salotto Fumo',
+    collezione: 'Chesterfield',
+    stile: 'chesterfield',
+    colore: { id: 'fumo', nome: 'Grigio fumo', hex: '#6B6C6E' },
+    breve: 'Velluto grigio fumo, capitonné e braccioli a rombi, basi e piedi color oro.',
+    descrizione: [
+      'Il capitonné sugli schienali, i braccioli lavorati a rombi e una base color oro che solleva i divani da terra.',
+      'Le poltrone a orecchioni hanno il velluto lavorato e i piedi color oro; al centro il tavolino effetto marmo bruno.',
+    ],
+    composizioneFoto: ['Due divani capitonné', 'Due poltrone a orecchioni', 'Tavolino effetto marmo bruno'],
+    finiture: ['Velluto grigio fumo', 'Lavorazione capitonné e a rombi', 'Basi e piedi color oro'],
+    configurazioni: [],
+    misure: [],
+    prezzo: null,
+    copertina: img('nuovi/salotto-fumo-1', 896, 672, 'Salotto Fumo: due divani capitonné, due poltrone a orecchioni e tavolino'),
+    foto: [
+      img('nuovi/salotto-fumo-1', 896, 672, 'Salotto Fumo: due divani capitonné, due poltrone a orecchioni e tavolino'),
+      img('nuovi/salotto-fumo-2', 896, 672, 'Salotto Fumo con la base color oro'),
+    ],
+  },
+  {
+    slug: 'salotto-taupe',
+    stato: 'disponibile',
+    nome: 'Salotto Taupe',
+    collezione: 'Chesterfield',
+    stile: 'chesterfield',
+    colore: { id: 'taupe', nome: 'Taupe', hex: '#7D7462' },
+    breve: 'Velluto taupe, capitonné e profili color oro, con le poltrone a orecchioni.',
+    descrizione: [
+      'Il velluto taupe, caldo e profondo, con il capitonné sugli schienali e un filo color oro sui cuscini e sui braccioli.',
+      'Le poltrone a orecchioni poggiano su piedi color oro; al centro i tavolini con il piano effetto marmo bianco.',
+    ],
+    composizioneFoto: ['Due divani capitonné', 'Due poltrone a orecchioni', 'Tavolini effetto marmo bianco'],
+    finiture: ['Velluto taupe', 'Lavorazione capitonné', 'Profili e piedi color oro'],
+    configurazioni: [],
+    misure: [],
+    prezzo: null,
+    copertina: img('nuovi/salotto-taupe-1', 896, 672, 'Salotto Taupe: due divani capitonné, due poltrone a orecchioni e tavolini'),
+    foto: [
+      img('nuovi/salotto-taupe-1', 896, 672, 'Salotto Taupe: due divani capitonné, due poltrone a orecchioni e tavolini'),
+      img('nuovi/salotto-taupe-2', 896, 672, 'Divano capitonné taupe con profili color oro'),
+    ],
+  },
+  {
     slug: 'salotto-tortora',
     stato: 'ultimi',
     nome: 'Salotto Tortora',
@@ -260,7 +400,6 @@ export const SET = [
   },
   {
     slug: 'tavolo-raggi-nero-oro',
-    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Raggi Nero e Oro',
     collezione: 'Sale da pranzo',
@@ -280,7 +419,6 @@ export const SET = [
   },
   {
     slug: 'tavolo-raggi-bianco-argento',
-    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Raggi Bianco e Argento',
     collezione: 'Sale da pranzo',
@@ -301,7 +439,6 @@ export const SET = [
   },
   {
     slug: 'tavolo-greca-oro',
-    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Greca Oro',
     collezione: 'Sale da pranzo',
@@ -322,7 +459,6 @@ export const SET = [
   },
   {
     slug: 'tavolo-greca-argento',
-    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Greca Argento',
     collezione: 'Sale da pranzo',
@@ -343,7 +479,6 @@ export const SET = [
   },
   {
     slug: 'tavolo-colonne-nero-oro',
-    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Colonne Nero e Oro',
     collezione: 'Sale da pranzo',
@@ -364,7 +499,6 @@ export const SET = [
   },
   {
     slug: 'tavolo-colonne-bianco-argento',
-    stato: 'disponibile',
     tipo: 'pranzo',
     nome: 'Tavolo Colonne Bianco e Argento',
     collezione: 'Sale da pranzo',
@@ -384,7 +518,6 @@ export const SET = [
   },
   {
     slug: 'salotto-crema',
-    stato: 'disponibile',
     nome: 'Salotto Crema',
     collezione: 'Contemporanea',
     stile: 'contemporanea',
@@ -413,7 +546,6 @@ export const SET = [
   },
   {
     slug: 'salotto-antracite',
-    stato: 'disponibile',
     nome: 'Salotto Antracite',
     collezione: 'Contemporanea',
     stile: 'contemporanea',
@@ -436,7 +568,6 @@ export const SET = [
   },
   {
     slug: 'salotto-grafite',
-    stato: 'disponibile',
     nome: 'Salotto Grafite',
     collezione: 'Contemporanea',
     stile: 'contemporanea',
@@ -459,7 +590,6 @@ export const SET = [
   },
   {
     slug: 'salotto-grigio',
-    stato: 'disponibile',
     nome: 'Salotto Grigio',
     collezione: 'Chesterfield',
     stile: 'chesterfield',
@@ -482,7 +612,6 @@ export const SET = [
   },
   {
     slug: 'salotto-sabbia',
-    stato: 'disponibile',
     nome: 'Salotto Sabbia',
     collezione: 'Capitonné',
     stile: 'capitonne',
@@ -505,7 +634,6 @@ export const SET = [
   },
   {
     slug: 'mobile-tv-camino',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Mobile TV con camino',
     collezione: 'Complementi d’arredo',
@@ -533,7 +661,6 @@ export const SET = [
   },
   {
     slug: 'consolle-clessidra-nero-oro',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Clessidra Nero e Oro',
     collezione: 'Complementi d’arredo',
@@ -554,7 +681,6 @@ export const SET = [
   },
   {
     slug: 'consolle-onda-crema',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Onda',
     collezione: 'Complementi d’arredo',
@@ -574,7 +700,6 @@ export const SET = [
   },
   {
     slug: 'consolle-ovale-martellata',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Ovale Martellata',
     collezione: 'Complementi d’arredo',
@@ -594,7 +719,6 @@ export const SET = [
   },
   {
     slug: 'consolle-ventaglio-argento',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Ventaglio Argento',
     collezione: 'Complementi d’arredo',
@@ -614,7 +738,6 @@ export const SET = [
   },
   {
     slug: 'consolle-ventaglio-oro',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Ventaglio Oro',
     collezione: 'Complementi d’arredo',
@@ -634,7 +757,6 @@ export const SET = [
   },
   {
     slug: 'consolle-sfere',
-    stato: 'disponibile',
     tipo: 'complemento',
     nome: 'Consolle Sfere',
     collezione: 'Complementi d’arredo',

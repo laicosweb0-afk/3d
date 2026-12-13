@@ -75,16 +75,16 @@ function promo(root) {
     <button class="promo-pop__x" type="button" data-promo-chiudi aria-label="Chiudi">×</button>
     <div class="promo-pop__copy">
       <p class="promo-pop__eyebrow">Nuovi arrivi</p>
-      <h2 class="promo-pop__title" id="promo-titolo">Tavoli e consolle nuovi.</h2>
-      <p class="promo-pop__sub">Sei tavoli da pranzo e sei consolle in marmo, oro e acciaio. Scoprili online o vieni a vederli a Lugo.</p>
+      <h2 class="promo-pop__title" id="promo-titolo">Salotti nuovi.</h2>
+      <p class="promo-pop__sub">Sei salotti capitonné in velluto, con oro o argento. Scoprili online o vieni a vederli a Lugo.</p>
     </div>
-    <ul class="promo-pop__list">${SET.filter((x) => x.stato === 'disponibile' && /^(tavolo|consolle)-/.test(x.slug)).map((x) => x.slug).map((k) => { const x = SET.find((y) => y.slug === k); return `<li><a href="${root}salotti/${k}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${k}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}</a></li>`; }).join('')}</ul>
+    <ul class="promo-pop__list">${SET.filter((x) => x.stato === 'disponibile' && !x.tipo).map((x) => x.slug).map((k) => { const x = SET.find((y) => y.slug === k); return `<li><a href="${root}salotti/${k}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${k}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}</a></li>`; }).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
       <div class="pills"><a class="pill" href="${root}#salotti" data-promo-chiudi-link>Scopri i nuovi arrivi</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
     </div>
   </div>
 </div>
-<a class="promo-fab" href="${root}#salotti" data-promo-fab aria-label="Nuovi arrivi"><img src="${root}img/studio/salotto-crema-camino-png.webp" width="1408" height="620" alt=""><span><small>Novità</small>Nuovi arrivi</span></a>`;
+<a class="promo-fab" href="${root}#salotti" data-promo-fab aria-label="Nuovi arrivi"><img src="${root}img/mini/salotto-perla.webp" width="400" height="300" alt=""><span><small>Novità</small>Nuovi arrivi</span></a>`;
 }
 
 function layout({ path, title, description, body, root, nav = '', image = 'salotto-completo', jsonLd = null, noindex = false, bodyClass = '', heroOver = false, scripts = '' }) {

@@ -56,6 +56,182 @@ window.BM = {
   "whatsapp": "393890127054",
   "set": [
     {
+      "slug": "salotto-perla",
+      "nome": "Salotto Perla",
+      "collezione": "Chesterfield",
+      "prezzo": null,
+      "foto": {
+        "file": "nuovi/salotto-perla-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Perla: due divani capitonné, due poltrone a orecchioni e tavolino ovale"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolino ovale effetto marmo"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "salotto-champagne",
+      "nome": "Salotto Champagne",
+      "collezione": "Chesterfield",
+      "prezzo": null,
+      "foto": {
+        "file": "nuovi/salotto-champagne-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Champagne: due divani capitonné, due poltrone a orecchioni e tavolino ovale"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolino ovale effetto marmo"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "salotto-ghiaccio",
+      "nome": "Salotto Ghiaccio",
+      "collezione": "Chesterfield",
+      "prezzo": null,
+      "foto": {
+        "file": "nuovi/salotto-ghiaccio-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Ghiaccio: due divani capitonné, due poltrone e tavolino tondo nero"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone",
+        "Tavolino tondo nero traforato"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "salotto-ardesia",
+      "nome": "Salotto Ardesia",
+      "collezione": "Chesterfield",
+      "prezzo": null,
+      "foto": {
+        "file": "nuovi/salotto-ardesia-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Ardesia: due divani capitonné, due poltrone a orecchioni e tavolino effetto marmo nero"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolino effetto marmo nero"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "salotto-fumo",
+      "nome": "Salotto Fumo",
+      "collezione": "Chesterfield",
+      "prezzo": null,
+      "foto": {
+        "file": "nuovi/salotto-fumo-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Fumo: due divani capitonné, due poltrone a orecchioni e tavolino"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolino effetto marmo bruno"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "salotto-taupe",
+      "nome": "Salotto Taupe",
+      "collezione": "Chesterfield",
+      "prezzo": null,
+      "foto": {
+        "file": "nuovi/salotto-taupe-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Taupe: due divani capitonné, due poltrone a orecchioni e tavolini"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolini effetto marmo bianco"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-avorio",
+      "nome": "Sala da pranzo Avorio",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "pranzo-avorio",
+        "w": 1000,
+        "h": 1333,
+        "alt": "Tavolo con piano avorio, greca e centro effetto marmo nero, con le sedie imbottite"
+      },
+      "composizione": [
+        "Tavolo con piano avorio e greca",
+        "Sedie imbottite trapuntate"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-nero-oro",
+      "nome": "Sala da pranzo Nero e Oro",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "pranzo-nero-oro",
+        "w": 1000,
+        "h": 1667,
+        "alt": "Tavolo effetto marmo nero apparecchiato, con le sedie in velluto nero"
+      },
+      "composizione": [
+        "Tavolo effetto marmo nero con base a canne color oro",
+        "Sedie in velluto nero"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-ovale-blu",
+      "nome": "Sala da pranzo Ovale Blu",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/pranzo-ovale-blu",
+        "w": 1600,
+        "h": 1200,
+        "alt": "Sala da pranzo Ovale Blu: tavolo ovale effetto marmo nero e sedie in velluto blu"
+      },
+      "composizione": [
+        "Tavolo ovale effetto marmo nero",
+        "Sedie in velluto blu"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "sala-pranzo-greca",
+      "nome": "Sala da pranzo Greca",
+      "collezione": "Sale da pranzo",
+      "prezzo": null,
+      "foto": {
+        "file": "studio/sedia-moka",
+        "w": 1600,
+        "h": 2000,
+        "alt": "La sedia trapuntata moka e avorio della Sala da pranzo Greca"
+      },
+      "composizione": [
+        "Tavolo rettangolare avorio con greca e centro effetto marmo nero",
+        "Sei sedie trapuntate moka e avorio"
+      ],
+      "configurazioni": []
+    },
+    {
       "slug": "tavolo-raggi-nero-oro",
       "nome": "Tavolo Raggi Nero e Oro",
       "collezione": "Sale da pranzo",
@@ -354,74 +530,6 @@ window.BM = {
       },
       "composizione": [
         "Consolle"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-avorio",
-      "nome": "Sala da pranzo Avorio",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "pranzo-avorio",
-        "w": 1000,
-        "h": 1333,
-        "alt": "Tavolo con piano avorio, greca e centro effetto marmo nero, con le sedie imbottite"
-      },
-      "composizione": [
-        "Tavolo con piano avorio e greca",
-        "Sedie imbottite trapuntate"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-nero-oro",
-      "nome": "Sala da pranzo Nero e Oro",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "pranzo-nero-oro",
-        "w": 1000,
-        "h": 1667,
-        "alt": "Tavolo effetto marmo nero apparecchiato, con le sedie in velluto nero"
-      },
-      "composizione": [
-        "Tavolo effetto marmo nero con base a canne color oro",
-        "Sedie in velluto nero"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-ovale-blu",
-      "nome": "Sala da pranzo Ovale Blu",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/pranzo-ovale-blu",
-        "w": 1600,
-        "h": 1200,
-        "alt": "Sala da pranzo Ovale Blu: tavolo ovale effetto marmo nero e sedie in velluto blu"
-      },
-      "composizione": [
-        "Tavolo ovale effetto marmo nero",
-        "Sedie in velluto blu"
-      ],
-      "configurazioni": []
-    },
-    {
-      "slug": "sala-pranzo-greca",
-      "nome": "Sala da pranzo Greca",
-      "collezione": "Sale da pranzo",
-      "prezzo": null,
-      "foto": {
-        "file": "studio/sedia-moka",
-        "w": 1600,
-        "h": 2000,
-        "alt": "La sedia trapuntata moka e avorio della Sala da pranzo Greca"
-      },
-      "composizione": [
-        "Tavolo rettangolare avorio con greca e centro effetto marmo nero",
-        "Sei sedie trapuntate moka e avorio"
       ],
       "configurazioni": []
     },
