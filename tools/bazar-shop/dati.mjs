@@ -36,8 +36,8 @@ export const NEGOZIO = {
 
 /** Dal cartello sulla porta. `giorni`: 0 = domenica … 6 = sabato. */
 export const ORARI = [
-  { etichetta: 'Lunedì – Sabato', giorni: [1, 2, 3, 4, 5, 6], fasce: [['09:00', '13:00'], ['15:30', '20:00']] },
-  { etichetta: 'Domenica', giorni: [0], fasce: [['09:00', '13:00']] },
+  { etichetta: 'Lunedì – Sabato', giorni: [1, 2, 3, 4, 5, 6], fasce: [['10:00', '12:30'], ['15:00', '20:00']] },
+  { etichetta: 'Domenica', giorni: [0], fasce: [['10:00', '12:30'], ['15:00', '19:00']] },
 ];
 
 /**
