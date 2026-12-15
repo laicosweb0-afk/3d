@@ -575,39 +575,113 @@ function prossimiGiorni(n = 14) {
   }
   return out;
 }
+const WA_PRENOTA = (typeof PRENOTAZIONI !== 'undefined' && String(PRENOTAZIONI.whatsapp || '').replace(/\D/g, '')) || INFO.whatsapp;
+const INDIETRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+// orari ancora prenotabili per quel giorno (oggi: solo quelli non ancora passati)
+function orariPer(giorno) {
+  if (+giorno !== +oggi0()) return INFO.orariPrenota;
+  const ora = new Date(), adesso = ora.getHours() * 60 + ora.getMinutes();
+  return INFO.orariPrenota.filter((o) => { const [h, m] = o.split(':').map(Number); return h * 60 + m > adesso; });
+}
 function apriPrenota({ serata = null } = {}) {
-  const giorni = prossimiGiorni();
+  const giorni = prossimiGiorni(12).filter((g) => orariPer(g).length);
   if (serata && !giorni.some((g) => +g === +serata.giorno)) { giorni.push(serata.giorno); giorni.sort((a, b) => a - b); }
-  const st = { giorno: serata ? serata.giorno : giorni[0], ora: '20:30', persone: '2', serata };
+  const st = { persone: null, giorno: serata ? serata.giorno : null, ora: null, nome: '', nota: '', serata };
   const oggi = oggi0(), domani = new Date(oggi); domani.setDate(oggi.getDate() + 1);
-  const f = foglio(`<p class="micro oro">Su WhatsApp</p>
-    <h2 class="f-titolo">Prenota un tavolo</h2>
-    <p class="f-desc">Scegli giorno, ora e persone: il messaggio parte già scritto, ti rispondiamo per confermare.</p>
-    <div class="gruppo"><span class="etichetta">Giorno</span><div class="fila scorre" data-f="giorno">${giorni.map((g) => `<button type="button" class="opt giorno" data-v="${+g}" aria-pressed="${+g === +st.giorno}"><span>${+g === +oggi ? 'Oggi' : +g === +domani ? 'Domani' : GIORNI_BREVI[g.getDay()]}</span><b>${g.getDate()} ${MESI_BREVI[g.getMonth()]}</b></button>`).join('')}</div></div>
-    <div class="gruppo"><span class="etichetta">Ora</span><div class="fila griglia3" data-f="ora">${INFO.orariPrenota.map((o) => `<button type="button" class="opt" data-v="${o}" aria-pressed="${o === st.ora}">${o}</button>`).join('')}</div></div>
-    <div class="gruppo"><span class="etichetta">Persone</span><div class="fila scorre" data-f="persone">${INFO.persone.map((p) => `<button type="button" class="opt tondo-opt" data-v="${p}" aria-pressed="${p === st.persone}">${p}</button>`).join('')}</div></div>
-    <div class="gruppo"><label class="etichetta" for="nome">Nome · facoltativo</label><input class="campo" id="nome" placeholder="A nome di…" autocomplete="name" maxlength="60"></div>
-    <p class="riepilogo" aria-live="polite" data-riepilogo></p>
-    <a class="btn oro largo" data-wa target="_blank" rel="noopener">${SVG.wa} Invia su WhatsApp</a>
-    <p class="f-nota">Nessun dato viene salvato: il messaggio parte dal tuo WhatsApp. Preferisci chiamare? <a href="tel:${INFO.tel}">${INFO.telVisibile}</a></p>`, 'Prenota un tavolo');
-  const nome = $('#nome', f.foglio);
-  const aggiorna = () => {
-    const pers = st.persone === '1' ? '1 persona' : st.persone === '9+' ? 'più di 8 persone' : `${st.persone} persone`;
-    $('[data-riepilogo]', f.foglio).innerHTML = `Un tavolo per <b>${pers}</b>, <b>${esteso(st.giorno)}</b> alle <b>${st.ora}</b>${st.serata ? `, per la serata <b>«${esc(st.serata.titolo)}»</b>` : ''}.`;
-    const n = nome.value.trim();
-    const msg = `Ciao Spicchio d'Oro! Vorrei prenotare un tavolo per ${pers}, ${esteso(st.giorno)} alle ${st.ora}${st.serata ? `, per la serata "${st.serata.titolo}"` : ''}.${n ? ` A nome ${n}.` : ''} Grazie!`;
-    $('[data-wa]', f.foglio).href = `https://wa.me/${INFO.whatsapp}?text=${encodeURIComponent(msg)}`;
-  };
+  const PASSI = 4; // persone, giorno, ora, nome — poi il riepilogo
+  let passo = 0;
+  const f = foglio(`<div class="pr-testa">
+      <button type="button" class="pr-indietro" data-indietro aria-label="Passo precedente" hidden>${INDIETRO}</button>
+      <ol class="pr-punti" aria-hidden="true">${'<li></li>'.repeat(PASSI)}</ol>
+    </div>
+    <div data-corpo></div>`, 'Prenota un tavolo');
+  const corpo = $('[data-corpo]', f.foglio), indietro = $('[data-indietro]', f.foglio);
+  const persTesto = () => st.persone === '1' ? '1 persona' : st.persone === '9+' ? 'più di 8 persone' : `${st.persone} persone`;
+  const giornoBreve = (g) => +g === +oggi ? 'Oggi' : +g === +domani ? 'Domani' : GIORNI_BREVI[g.getDay()];
+  const testa = (n, titolo) => `<p class="micro oro">Prenota un tavolo · ${n} di ${PASSI}</p><h2 class="f-titolo" tabindex="-1">${titolo}</h2>`;
+  const bottone = (campo, v, dentro, scelto) => `<button type="button" class="opt" data-campo="${campo}" data-v="${v}" aria-pressed="${scelto}">${dentro}</button>`;
+
+  const viste = [
+    () => `${testa(1, 'Quanti siete?')}
+      <div class="pr-griglia" role="group" aria-label="Persone">${INFO.persone.map((p) => bottone('persone', p, p, p === st.persone)).join('')}</div>
+      <p class="f-nota">Per gruppi più numerosi o feste, scrivici pure: ci organizziamo.</p>`,
+    () => `${testa(2, 'Che giorno?')}
+      <div class="pr-griglia" role="group" aria-label="Giorno">${giorni.map((g) => {
+        const sr = st.serata && +st.serata.giorno === +g;
+        return `<button type="button" class="opt giorno" data-campo="giorno" data-v="${+g}" aria-pressed="${!!st.giorno && +g === +st.giorno}"><span>${giornoBreve(g)}</span><b>${g.getDate()} ${MESI_BREVI[g.getMonth()]}</b>${sr ? '<small>Serata</small>' : ''}</button>`;
+      }).join('')}</div>
+      <p class="f-nota">Siamo aperti ${INFO.giorniAperti.length === 5 ? 'dal mercoledì alla domenica' : 'nei giorni indicati'}, dalle ${INFO.apre} alle ${INFO.chiude}.</p>`,
+    () => `${testa(3, 'A che ora?')}
+      <p class="f-desc" style="margin:-12px 0 20px">${esc(esteso(st.giorno))}</p>
+      <div class="pr-griglia" role="group" aria-label="Ora">${orariPer(st.giorno).map((o) => bottone('ora', o, o, o === st.ora)).join('')}</div>`,
+    () => `${testa(4, 'A nome di chi?')}
+      <div class="pr-campi">
+        <div><label class="etichetta" for="pr-nome">Nome</label><input class="campo" id="pr-nome" value="${esc(st.nome)}" placeholder="Nome e cognome" autocomplete="name" maxlength="60" enterkeyhint="next"></div>
+        <div><label class="etichetta" for="pr-nota">Note · facoltativo</label><textarea class="campo" id="pr-nota" maxlength="200" placeholder="Seggiolone, intolleranze, un compleanno…">${esc(st.nota)}</textarea></div>
+      </div>
+      <button type="button" class="btn oro largo pr-avanti" data-avanti${st.nome.trim() ? '' : ' disabled'}>Continua</button>`,
+    () => `<p class="micro oro">Prenota un tavolo</p><h2 class="f-titolo" tabindex="-1">Tutto giusto?</h2>
+      <ul class="pr-righe">
+        <li><button type="button" data-vai="0"><span>Persone</span><b>${persTesto()}</b><em>Modifica</em></button></li>
+        <li><button type="button" data-vai="1"><span>Giorno</span><b>${esc(esteso(st.giorno))}</b><em>Modifica</em></button></li>
+        <li><button type="button" data-vai="2"><span>Ora</span><b>${st.ora}</b><em>Modifica</em></button></li>
+        <li><button type="button" data-vai="3"><span>Nome</span><b>${esc(st.nome.trim())}</b><em>Modifica</em></button></li>
+        ${st.nota.trim() ? `<li><button type="button" data-vai="3"><span>Note</span><b>${esc(st.nota.trim())}</b><em>Modifica</em></button></li>` : ''}
+        ${st.serata ? `<li><button type="button" data-vai="1"><span>Serata</span><b>${esc(st.serata.titolo)}</b><em>Modifica</em></button></li>` : ''}
+      </ul>
+      <a class="btn oro largo" data-wa href="${linkWa()}" target="_blank" rel="noopener">${SVG.wa} Invia su WhatsApp</a>
+      <p class="f-nota">Si apre WhatsApp con il messaggio già scritto: premi invia. Il tavolo è confermato quando ti rispondiamo. Nessun dato viene salvato sul sito.<br>Preferisci chiamare? <a href="tel:${INFO.tel}">${INFO.telVisibile}</a></p>`,
+  ];
+  function linkWa() {
+    const righe = [`Ciao Spicchio d'Oro! Vorrei prenotare un tavolo.`, '',
+      `Persone: ${st.persone === '9+' ? 'più di 8' : st.persone}`,
+      `Giorno: ${esteso(st.giorno)}`,
+      `Ora: ${st.ora}`,
+      `Nome: ${st.nome.trim()}`];
+    if (st.serata) righe.push(`Serata: ${st.serata.titolo}`);
+    if (st.nota.trim()) righe.push(`Note: ${st.nota.trim()}`);
+    righe.push('', 'Grazie!');
+    return `https://wa.me/${WA_PRENOTA}?text=${encodeURIComponent(righe.join('\n'))}`;
+  }
+  function mostra(n) {
+    passo = n;
+    corpo.className = ''; void corpo.offsetWidth; corpo.className = 'pr-corpo';
+    corpo.innerHTML = viste[n]();
+    indietro.hidden = n === 0;
+    $$('.pr-punti li', f.foglio).forEach((li, i) => li.classList.toggle('fatto', i <= Math.min(n, PASSI - 1)));
+    f.foglio.scrollTop = 0;
+    if (n === 3) {
+      const nome = $('#pr-nome', corpo), nota = $('#pr-nota', corpo), av = $('[data-avanti]', corpo);
+      nome.addEventListener('input', () => { st.nome = nome.value; av.disabled = !st.nome.trim(); });
+      nota.addEventListener('input', () => { st.nota = nota.value; });
+      nome.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); nota.focus(); } });
+      if (!st.nome) setTimeout(() => nome.focus({ preventScroll: true }), riduci() ? 0 : 350);
+    } else {
+      const t = $('.f-titolo', corpo); t && t.focus({ preventScroll: true });
+    }
+  }
   f.foglio.addEventListener('click', (e) => {
-    const b = e.target.closest('.opt'); if (!b) return;
-    const campo = b.parentElement.dataset.f; tocco();
-    st[campo] = campo === 'giorno' ? new Date(Number(b.dataset.v)) : b.dataset.v;
-    if (campo === 'giorno' && st.serata && +st.serata.giorno !== +st.giorno) st.serata = null;
-    $$('.opt', b.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === b));
-    aggiorna();
+    const o = e.target.closest('[data-campo]');
+    if (o) {
+      tocco();
+      const campo = o.dataset.campo;
+      if (campo === 'giorno') {
+        st.giorno = new Date(Number(o.dataset.v));
+        if (st.serata && +st.serata.giorno !== +st.giorno) st.serata = null;
+        if (st.ora && !orariPer(st.giorno).includes(st.ora)) st.ora = null;
+      } else st[campo] = o.dataset.v;
+      $$('[data-campo]', o.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === o));
+      // un attimo per vedere la scelta, poi avanti (dritti al riepilogo se è tutto compilato)
+      const pronto = st.persone && st.giorno && st.ora && st.nome.trim();
+      setTimeout(() => mostra(pronto ? 4 : passo + 1), riduci() ? 0 : 220);
+      return;
+    }
+    if (e.target.closest('[data-avanti]')) { tocco(); mostra(4); return; }
+    const v = e.target.closest('[data-vai]');
+    if (v) { tocco(); mostra(Number(v.dataset.vai)); return; }
+    if (e.target.closest('[data-indietro]')) { tocco(); mostra(Math.max(0, passo - 1)); }
   });
-  nome.addEventListener('input', aggiorna);
-  aggiorna();
+  mostra(0);
 }
 
 
@@ -620,6 +694,15 @@ const servizio = $('[data-servizio]');
 if (servizio) servizio.textContent = ORDINI.attivo ? `Ordini online: ritiro tutte le sere${ORDINI.consegna.length ? `, consegna ${giorniConsegna()}` : ''}` : '';
 $$('[data-icona-wa]').forEach((a) => a.insertAdjacentHTML('afterbegin', SVG.wa));
 $$('[data-icona-borsa]').forEach((a) => a.insertAdjacentHTML('afterbegin', SVG.borsa));
+// «Ordina la tua pizza» in apertura: attivo solo nei giorni con la consegna a domicilio
+const ctaOrdina = $('[data-ordina-hero]');
+if (ctaOrdina && !(ORDINI.attivo && ORDINI.consegna.includes(new Date().getDay()))) {
+  const spento = document.createElement('button');
+  spento.type = 'button'; spento.className = 'btn spento'; spento.disabled = true;
+  spento.innerHTML = ctaOrdina.innerHTML;
+  $('.cta-testo', spento).insertAdjacentHTML('beforeend', ORDINI.attivo && ORDINI.consegna.length ? `<small>A domicilio solo ${giorniConsegna()}</small>` : '<small>Ordini online non attivi</small>');
+  ctaOrdina.replaceWith(spento);
+}
 montaPizze(); montaCucina(); montaLocale(); montaSerate(); montaDove();
 const vaiMenu = montaMenu();
 

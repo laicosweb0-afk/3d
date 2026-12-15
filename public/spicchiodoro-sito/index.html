@@ -149,8 +149,45 @@ h1 { font: 500 clamp(26px, calc((100vw - 2 * var(--gutter)) / 8.4), 46px)/1.04 v
   white-space: nowrap; font-kerning: normal; font-feature-settings: "kern", "liga"; }
 h1 span { display: block; font-style: italic; font-weight: 400; color: var(--sec); font-size: .58em; line-height: 1.2; margin-top: .34em; letter-spacing: .004em; }
 .hero-sotto { max-width: 30ch; margin: 18px auto 0; color: var(--sec); font-size: 17px; line-height: 1.45; }
-.hero-cta { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; margin-top: 28px; text-align: left; }
+.hero-cta { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 28px; text-align: left; }
 .hero-cta .btn { min-height: 52px; }
+/* «Ordina la tua pizza» spento nei giorni senza domicilio: resta leggibile e dice quando torna */
+.btn.spento { background: rgba(255,255,255,.06); color: var(--sec); border: 1px solid var(--linea); cursor: default; }
+.btn.spento:active { opacity: 1; transform: none; }
+.cta-testo { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; }
+.cta-testo small { font-size: 13px; font-weight: 400; letter-spacing: -.005em; color: var(--terz); }
+
+/* prenotazione a passi */
+.pr-testa { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: -8px 44px 18px 0; }
+.pr-indietro { width: 44px; height: 44px; margin-left: -12px; display: grid; place-items: center; color: var(--testo); border-radius: 50%; }
+.pr-indietro[hidden] { display: none; }
+.pr-indietro svg { width: 20px; height: 20px; }
+.pr-punti { display: flex; gap: 6px; flex: 1; list-style: none; margin: 0; padding: 0; }
+.pr-punti li { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.12); transition: background-color .3s var(--ease); }
+.pr-punti li.fatto { background: var(--testo); }
+.pr-corpo { animation: entra .32s var(--ease-ios) both; }
+@keyframes entra { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pr-corpo { animation: none; } }
+.pr-corpo .f-titolo { margin-bottom: 22px; }
+.pr-griglia { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pr-griglia .opt { min-height: 60px; font-size: 19px; border-radius: var(--r-m); }
+.pr-griglia .opt.giorno { min-height: 72px; min-width: 0; }
+.pr-griglia .opt.giorno span { font-size: 13px; }
+.pr-griglia .opt.giorno b { font-size: 16px; }
+.pr-griglia .opt small { display: block; font-size: 11px; font-weight: 500; color: var(--oro); }
+.pr-griglia .opt[aria-pressed="true"] small { color: #6B5A33; }
+.pr-campi { display: grid; gap: 18px; }
+.pr-campi .etichetta { display: block; margin-bottom: 8px; }
+textarea.campo { height: 96px; padding: 12px 14px; resize: none; line-height: 1.4; }
+.pr-righe { list-style: none; margin: 0 0 24px; padding: 0; border-radius: var(--r-m); background: var(--elevata); overflow: hidden; }
+.pr-righe li + li { border-top: 1px solid var(--linea); }
+.pr-righe button { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; text-align: left; font-size: 16px; }
+.pr-righe button span { color: var(--sec); min-width: 74px; }
+.pr-righe button b { flex: 1; font-weight: 500; overflow-wrap: anywhere; }
+.pr-righe button em { font-style: normal; font-size: 14px; color: var(--oro); }
+.pr-avanti { margin-top: 26px; }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn:disabled:active { transform: none; }
 .hero-luogo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; font-size: 15px; color: var(--sec); }
 .hero-luogo svg { width: 16px; height: 16px; color: var(--oro); flex: none; }
 .stato { display: inline-flex; align-items: center; gap: 7px; color: var(--testo); font-weight: 500; }
@@ -458,8 +495,8 @@ html.bloccato .barra { transform: translateY(110%); }
       <h1 id="titolo">Pizza · Pub · Cucina<span>a Fusignano</span></h1>
       <p class="hero-sotto">Pizza dal forno a legna, cucina romagnola e birre. Ordina online o prenota il tuo tavolo.</p>
       <div class="hero-cta">
-        <a class="btn oro" href="#menu" data-ordina><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Ordina online</a>
-        <a class="btn vetro" href="#prenota" data-prenota><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Prenota</a>
+        <a class="btn oro" href="#menu" data-ordina data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cta-testo">Ordina la tua pizza</span></a>
+        <a class="btn vetro" href="#prenota" data-prenota><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Prenota un tavolo</a>
       </div>
       <p class="hero-luogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Via San Savino 50 · <span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
     </div>

@@ -33,7 +33,8 @@ Le foto sono le originali, senza filtri (la hero è solo ritagliata; l'unico int
 
 ## Sezioni
 
-1. Hero: in alto la facciata (upscale 2K della foto originale, `img/originali/`, poco cielo) che sfuma nel nero; sotto «Pizza · Pub · Cucina a Fusignano», «Ordina online» e Prenota, indirizzo e orario di oggi.
+1. Hero: in alto la facciata (upscale 2K della foto originale, `img/originali/`, poco cielo) che sfuma nel nero; sotto «Pizza · Pub · Cucina a Fusignano», «Ordina la tua pizza» (attivo solo nei giorni di consegna a domicilio, `ORDINI.consegna`; gli altri giorni è spento e dice quando torna) e «Prenota un tavolo», indirizzo e orario di oggi.
+   Prenotazione a passi: persone → giorno → ora → nome (+ note facoltative) → riepilogo modificabile → messaggio WhatsApp già scritto. Nessun numero di telefono chiesto. Il numero che riceve le prenotazioni è `PRENOTAZIONI.whatsapp` in `dati.js` (vuoto = numero del locale; da inserire quello di Mattia).
 2. Le nostre pizze: `PIZZE_FIRMA` in `dati.js` (nomi come nel menù, foto facoltativa). Ogni card apre la scheda prodotto.
 3. Menù completo: schede Pizze / Cucina / Burger / Dolci / Bar, ricerca per ingrediente, impasti, coperto. Ogni piatto si tocca e apre la scheda prodotto.
 4. La cucina romagnola: `CUCINA_SCELTA`.

@@ -23,6 +23,13 @@ const INFO = {
   coperto: '1,50',
 };
 
+/* PRENOTAZIONI — il numero WhatsApp che riceve le prenotazioni dei tavoli.
+   Per farle arrivare a Mattia: scrivere qui il suo numero con il 39 davanti,
+   senza spazi né +. Vuoto = numero del locale (INFO.whatsapp). */
+const PRENOTAZIONI = {
+  whatsapp: '',
+};
+
 /* ORDINI ONLINE — l'ordine arriva al locale come messaggio WhatsApp
    strutturato, che il cliente invia dal suo telefono. Nessun pagamento online.
    `consegna`: giorni con la consegna a domicilio (0 = domenica … 6 = sabato).
