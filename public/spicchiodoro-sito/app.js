@@ -578,13 +578,13 @@ function prossimiGiorni(n = 14) {
 const WA_PRENOTA = (typeof PRENOTAZIONI !== 'undefined' && String(PRENOTAZIONI.whatsapp || '').replace(/\D/g, '')) || INFO.whatsapp;
 const INDIETRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 // orari ancora prenotabili per quel giorno (oggi: solo quelli non ancora passati)
-function orariPer(giorno) {
+function orariTavolo(giorno) {
   if (+giorno !== +oggi0()) return INFO.orariPrenota;
   const ora = new Date(), adesso = ora.getHours() * 60 + ora.getMinutes();
   return INFO.orariPrenota.filter((o) => { const [h, m] = o.split(':').map(Number); return h * 60 + m > adesso; });
 }
 function apriPrenota({ serata = null } = {}) {
-  const giorni = prossimiGiorni(12).filter((g) => orariPer(g).length);
+  const giorni = prossimiGiorni(12).filter((g) => orariTavolo(g).length);
   if (serata && !giorni.some((g) => +g === +serata.giorno)) { giorni.push(serata.giorno); giorni.sort((a, b) => a - b); }
   const st = { persone: null, giorno: serata ? serata.giorno : null, ora: null, nome: '', nota: '', serata };
   const oggi = oggi0(), domani = new Date(oggi); domani.setDate(oggi.getDate() + 1);
@@ -613,7 +613,7 @@ function apriPrenota({ serata = null } = {}) {
       <p class="f-nota">Siamo aperti ${INFO.giorniAperti.length === 5 ? 'dal mercoledì alla domenica' : 'nei giorni indicati'}, dalle ${INFO.apre} alle ${INFO.chiude}.</p>`,
     () => `${testa(3, 'A che ora?')}
       <p class="f-desc" style="margin:-12px 0 20px">${esc(esteso(st.giorno))}</p>
-      <div class="pr-griglia" role="group" aria-label="Ora">${orariPer(st.giorno).map((o) => bottone('ora', o, o, o === st.ora)).join('')}</div>`,
+      <div class="pr-griglia" role="group" aria-label="Ora">${orariTavolo(st.giorno).map((o) => bottone('ora', o, o, o === st.ora)).join('')}</div>`,
     () => `${testa(4, 'A nome di chi?')}
       <div class="pr-campi">
         <div><label class="etichetta" for="pr-nome">Nome</label><input class="campo" id="pr-nome" value="${esc(st.nome)}" placeholder="Nome e cognome" autocomplete="name" maxlength="60" enterkeyhint="next"></div>
@@ -668,7 +668,7 @@ function apriPrenota({ serata = null } = {}) {
       if (campo === 'giorno') {
         st.giorno = new Date(Number(o.dataset.v));
         if (st.serata && +st.serata.giorno !== +st.giorno) st.serata = null;
-        if (st.ora && !orariPer(st.giorno).includes(st.ora)) st.ora = null;
+        if (st.ora && !orariTavolo(st.giorno).includes(st.ora)) st.ora = null;
       } else st[campo] = o.dataset.v;
       $$('[data-campo]', o.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === o));
       // un attimo per vedere la scelta, poi avanti (dritti al riepilogo se è tutto compilato)

@@ -38,7 +38,10 @@ const SVG = {
    possono avere lo stesso nome, es. Erdinger alla spina e in bottiglia). */
 const PRODOTTI = new Map();
 const PIATTI = new Map();               // per nome: la prima voce con quel nome
-const FOTO = new Map([...PIZZE_FIRMA, ...(typeof FOTO_PIATTI !== 'undefined' ? FOTO_PIATTI : [])].filter((x) => x.foto).map((x) => [x.nome, x.foto]));
+const FOTO = new Map([
+  ...PIZZE_SCELTE.filter((x) => x.foto).map((x) => [x.nome, [x.foto, x.alt || x.nome, '50% 50%']]),
+  ...FOTO_PIATTI.filter((x) => x.foto).map((x) => [x.nome, x.foto]),
+]);
 MENU.forEach((s) => s.sezioni.forEach((z, zi) => z.piatti.forEach((p, pi) => {
   const v = { id: `${s.id}-${zi}-${pi}`, p, cat: s, sezione: z.titolo || s.nome };
   PRODOTTI.set(v.id, v);
@@ -58,6 +61,7 @@ const prezzoDa = (v) => {
   return x.t ? `da ${euro(Math.min(...x.t.map((t) => cent(t[1]))))}` : euro(cent(v.p[2]));
 };
 const conImpasti = (v) => !!v.cat.impasti;
+const aggiunteDi = (v) => (typeof AGGIUNTE !== 'undefined' && AGGIUNTE[v.cat.id]) || [];
 const ingredienti = (v) => (v.cat.rimozioni && v.p[1]
   ? v.p[1].split(/,\s*/).map((i) => i.replace(/^in uscita:\s*/i, '').trim()).filter(Boolean)
   : []);
@@ -123,10 +127,12 @@ function inCarrello(id) { return CARRELLO.filter((r) => r.id === id).reduce((t, 
 function riga(v) {
   const [n, d, , x = {}] = v.p, q = inCarrello(v.id);
   const formati = x.t ? `<span class="formati">${x.t.map(([fm, pr]) => `<span>${esc(fm)} <b>€${esc(pr)}</b></span>`).join('')}</span>` : '';
-  return `<li class="piatto"><button type="button" class="p-apri" data-prodotto="${v.id}">
-    <span class="p-testa"><span class="p-nome">${esc(n)}${x.q ? ` <small>${esc(x.q)}</small>` : ''}${x.c ? ' <span class="casa">Della casa</span>' : ''}</span>${v.p[2] ? `<span class="p-prezzo">€${esc(v.p[2])}</span>` : ''}</span>
+  const foto = FOTO.get(n);
+  return `<li class="piatto"><button type="button" class="p-apri" data-prodotto="${v.id}"><span class="p-corpo">
+    <span class="p-testa"><span class="p-nome">${esc(n)}${x.q ? ` <small>${esc(x.q)}</small>` : ''}${x.c ? ' <span class="casa">Della casa</span>' : ''}</span><span class="p-destra">${v.p[2] ? `<span class="p-prezzo">€${esc(v.p[2])}</span>` : ''}<span class="p-add" aria-hidden="true">${SVG.piu}</span></span></span>
     ${d ? `<span class="p-desc">${esc(d)}</span>` : ''}${formati}
-    <span class="p-piede"><span class="p-q" data-q-di="${v.id}"${q ? '' : ' hidden'}>${q} nel carrello</span><span class="p-add" aria-hidden="true">${SVG.piu}</span></span>
+    <span class="p-piede"><span class="p-q" data-q-di="${v.id}"${q ? '' : ' hidden'}>${q} nel carrello</span></span></span>
+    ${foto ? `<span class="p-mini"><img src="img/${foto[0]}" alt="" loading="lazy" decoding="async" style="object-position:${foto[2]}"></span>` : ''}
   </button></li>`;
 }
 const impastiHtml = () => `<div class="impasti"><p class="micro">Impasti speciali</p>${IMPASTI.map(([n, pr, d]) => `<div class="impasto"><div class="p-testa"><span class="p-nome">${esc(n)}</span><span class="p-prezzo">${esc(pr)}</span></div>${d ? `<p class="p-desc">${esc(d)}</p>` : ''}</div>`).join('')}<p class="scelta-nota senza-margine">Si scelgono nella scheda di ogni pizza.</p></div>`;
@@ -184,22 +190,33 @@ function vaiAlMenu() {
   scrollTo({ top, behavior: riduci() ? 'auto' : 'smooth' });
 }
 
-/* ---------- le nostre pizze ---------- */
-function montaPizze() {
-  const el = $('[data-pizze]');
-  const inVetrina = new Set((typeof TONDI !== 'undefined' ? TONDI : []).map((t) => t.nome));
-  el.innerHTML = PIZZE_FIRMA.filter(({ nome }) => !inVetrina.has(nome)).map(({ nome, foto }, i) => {
-    const v = PIATTI.get(nome); if (!v) return '';
-    const [n, d, p, x = {}] = v.p;
-    return `<li class="pizza${foto ? ' con-foto' : ''}"><button type="button" class="pizza-apri" data-prodotto="${v.id}" aria-label="${esc(n)}, €${esc(p)}: apri la scheda">
-      ${foto ? `<img src="img/${foto[0]}" alt="${esc(foto[1])}" style="object-position:${foto[2]}" loading="lazy" decoding="async">` : `<span class="pizza-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`}
-      <span class="pizza-testo">
-        <span class="micro${x.c ? ' oro' : ''}">${x.c ? 'La pizza della casa' : esc(v.sezione)}</span>
-        <span class="pizza-nome">${esc(n)}</span>
-        <span class="p-desc">${esc(d)}</span>
-        <span class="pizza-piede"><span class="p-prezzo">€${esc(p)}</span><span class="tondo" aria-hidden="true">${SVG.piu}</span></span>
+/* ---------- dieci pizze da provare ---------- */
+const SCELTE = PIZZE_SCELTE.map((x) => ({ ...x, v: PIATTI.get(x.nome) })).filter((x) => x.v);
+const PIATTO_SVG = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="46" stroke-width="1.5"/><circle cx="50" cy="50" r="36" stroke-width="1.5" stroke-dasharray="3 4"/></svg>';
+function fotoScelta(x, attr = 'loading="lazy" decoding="async"') {
+  return x.foto
+    ? `<img src="img/${x.foto}" alt="${esc(x.alt || x.nome)}" width="1000" height="1250" ${attr}>`
+    : `<span class="segnaposto" style="--tinta:${x.tinta || ''}">${PIATTO_SVG}<small>Foto in arrivo</small></span>`;
+}
+function montaDieci() {
+  const el = $('[data-dieci]'); if (!el) return;
+  el.innerHTML = SCELTE.map((x) => {
+    const [n, d, p, o = {}] = x.v.p, forma = x.forma || '';
+    const grande = forma === 'grande' || forma === 'larga';
+    return `<li class="${forma}"><button type="button" class="scheda" data-prodotto="${x.v.id}" aria-label="${esc(n)}, €${esc(p)}: apri la scheda">
+      <span class="sc-foto">${fotoScelta(x)}</span>
+      <span class="sc-testo">
+        <span class="sc-nome">${esc(n)}${o.c ? '<span class="sc-casa">Della casa</span>' : ''}</span>
+        <span class="sc-desc">${esc(d)}</span>
+        <span class="sc-piede"><span class="sc-prezzo">€${esc(p)}</span>${grande ? `<span class="aggiungi-testo">${SVG.piu}Aggiungi</span>` : `<span class="piu">${SVG.piu}</span>`}</span>
       </span></button></li>`;
   }).join('');
+}
+function montaMosaico() {
+  const el = $('[data-mosaico]'); if (!el) return;
+  const con = SCELTE.filter((x) => x.foto).slice(0, 4); if (!con.length) return;
+  el.innerHTML = con.map((x, i) => `<button type="button" class="m-foto ${i ? 'm-piccola' : 'm-grande'}" data-prodotto="${x.v.id}" aria-label="${esc(x.nome)}, €${esc(x.v.p[2])}: apri la scheda">
+    ${fotoScelta(x, i ? 'loading="lazy" decoding="async"' : 'fetchpriority="high"')}<span class="cartellino">${esc(x.nome)}${i ? '' : ` <span>€${esc(x.v.p[2])}</span>`}</span></button>`).join('');
 }
 
 /* ---------- cucina ---------- */
@@ -226,6 +243,7 @@ function prezzoUnitario(r) {
   const v = PRODOTTI.get(r.id);
   let c = prezzoBase(v, r.formato);
   if (r.impasto != null && IMPASTI[r.impasto]) c += cent(IMPASTI[r.impasto][1]);
+  (r.extra || []).forEach((e) => { const a = aggiunteDi(v).find((x) => x[0] === e); if (a) c += cent(a[1]); });
   return c;
 }
 const totale = () => CARRELLO.reduce((t, r) => t + prezzoUnitario(r) * r.q, 0);
@@ -235,12 +253,13 @@ function dettagli(r) {
   if (x.t && r.formato != null) out.push(x.t[r.formato][0]);
   if (r.variante) out.push(r.variante);
   if (r.impasto != null && IMPASTI[r.impasto]) out.push(`Impasto ${IMPASTI[r.impasto][0].toLowerCase()} (${IMPASTI[r.impasto][1]})`);
+  (r.extra || []).forEach((e) => { const a = aggiunteDi(v).find((x) => x[0] === e); out.push(`Extra ${e.toLowerCase()}${a ? ` (+${euro(cent(a[1]))})` : ''}`); });
   if (r.senza && r.senza.length) out.push(`Senza ${r.senza.join(', ')}`);
   if (r.nota) out.push(`Nota: ${r.nota}`);
   return out;
 }
 const uguali = (a, b) => a.id === b.id && a.formato === b.formato && a.variante === b.variante && a.impasto === b.impasto
-  && (a.senza || []).join('|') === (b.senza || []).join('|') && (a.nota || '') === (b.nota || '');
+  && (a.senza || []).join('|') === (b.senza || []).join('|') && (a.extra || []).join('|') === (b.extra || []).join('|') && (a.nota || '') === (b.nota || '');
 
 const ascoltatori = [];
 function cambiato() { salva(); ascoltatori.forEach((f) => f()); }
@@ -280,11 +299,12 @@ function apriProdotto(id, rigaEsistente = null) {
     variante: x.v ? (r0.variante || x.v[0]) : null,
     impasto: r0.impasto ?? null,
     senza: [...(r0.senza || [])],
+    extra: [...(r0.extra || [])],
     nota: r0.nota || '',
     q: r0.q || 1,
   };
   const foto = FOTO.get(n);
-  const ingr = ingredienti(v);
+  const ingr = ingredienti(v), agg = aggiunteDi(v);
   const radio = (nome, voci) => `<div class="scelte" role="radiogroup">${voci.map(([val, etichetta, extra, sel]) => `<label class="scelta"><input type="radio" name="${nome}" value="${esc(val)}"${sel ? ' checked' : ''}><span class="scelta-testo">${esc(etichetta)}</span>${extra ? `<span class="scelta-extra">${esc(extra)}</span>` : ''}</label>`).join('')}</div>`;
   const f = foglio(`
     ${foto ? `<img class="f-foto" src="img/${foto[0]}" alt="${esc(foto[1])}" style="object-position:${foto[2]}">` : ''}
@@ -296,6 +316,7 @@ function apriProdotto(id, rigaEsistente = null) {
     ${x.v ? `<div class="gruppo"><span class="etichetta">Scegli</span>${radio('variante', x.v.map((o) => [o, o, '', o === st.variante]))}</div>` : ''}
     ${conImpasti(v) ? `<div class="gruppo"><span class="etichetta">Impasto</span>${radio('impasto', [['', 'Normale', 'incluso', st.impasto == null], ...IMPASTI.map(([im, pr], i) => [i, im, pr, i === st.impasto])])}${IMPASTI.filter((i) => i[2]).map(([im, , ds]) => `<p class="scelta-nota"><b>${esc(im)}</b> · ${esc(ds)}</p>`).join('')}</div>` : ''}
     ${ingr.length > 1 ? `<div class="gruppo"><span class="etichetta">Togli ingredienti</span><div class="togli">${ingr.map((i) => `<button type="button" class="chip" data-togli="${esc(i)}" aria-pressed="${st.senza.includes(i)}">${esc(i)}</button>`).join('')}</div><p class="scelta-nota">Gratis. Tocca per toglierlo.</p></div>` : ''}
+    ${agg.length ? `<div class="gruppo"><span class="etichetta">Aggiungi ingredienti</span><div class="extra-lista">${agg.map(([an, ap]) => `<button type="button" class="extra" data-extra="${esc(an)}" aria-pressed="${st.extra.includes(an)}"><span>${esc(an)}</span><em>+${euro(cent(ap))}</em><i aria-hidden="true">${SVG.piu}</i></button>`).join('')}</div></div>` : ''}
     <div class="gruppo"><label class="etichetta" for="nota-p">Nota per la cucina · facoltativa</label><input class="campo" id="nota-p" maxlength="120" placeholder="Es. ben cotta" value="${esc(st.nota)}"></div>
     <div class="aggiungi-barra">
       <div class="passo" aria-label="Quantità"><button type="button" data-q="-1" aria-label="Diminuisci">${SVG.meno}</button><output data-qv>${st.q}</output><button type="button" data-q="1" aria-label="Aumenta">${SVG.piu}</button></div>
@@ -303,7 +324,7 @@ function apriProdotto(id, rigaEsistente = null) {
     </div>`, n);
   const fe = f.foglio;
   const aggiorna = () => {
-    const unit = prezzoUnitario({ id, formato: st.formato, impasto: st.impasto });
+    const unit = prezzoUnitario({ id, formato: st.formato, impasto: st.impasto, extra: st.extra });
     $('[data-qv]', fe).textContent = st.q;
     $('[data-q="-1"]', fe).disabled = st.q <= 1;
     $('[data-aggiungi]', fe).innerHTML = `${rigaEsistente ? 'Aggiorna' : 'Aggiungi'} <span class="btn-prezzo">${euro(unit * st.q)}</span>`;
@@ -323,13 +344,21 @@ function apriProdotto(id, rigaEsistente = null) {
       c.setAttribute('aria-pressed', st.senza.includes(i));
       return;
     }
+    const ex = e.target.closest('[data-extra]');
+    if (ex) {
+      tocco(); const a = ex.dataset.extra;
+      st.extra = st.extra.includes(a) ? st.extra.filter((x) => x !== a) : [...st.extra, a];
+      ex.setAttribute('aria-pressed', st.extra.includes(a)); aggiorna();
+      return;
+    }
     const q = e.target.closest('[data-q]');
     if (q) { tocco(); st.q = Math.max(1, Math.min(99, st.q + Number(q.dataset.q))); aggiorna(); return; }
     if (e.target.closest('[data-aggiungi]')) {
       tocco();
       st.nota = $('#nota-p', fe).value.trim();
       const ordinati = ingr.filter((i) => st.senza.includes(i));
-      metti({ id, nome: n, q: st.q, formato: st.formato, variante: st.variante, impasto: st.impasto, senza: ordinati, nota: st.nota }, rigaEsistente && rigaEsistente.k);
+      const extra = agg.map((a) => a[0]).filter((a) => st.extra.includes(a));
+      metti({ id, nome: n, q: st.q, formato: st.formato, variante: st.variante, impasto: st.impasto, senza: ordinati, extra, nota: st.nota }, rigaEsistente && rigaEsistente.k);
       f.chiudi();
       if (!rigaEsistente) avviso(`${st.q > 1 ? `${st.q} × ` : ''}${n} nel carrello`);
     }
@@ -365,16 +394,17 @@ function giorniPer(modo, n = 10) {
 const giorniConsegna = () => ORDINI.consegna.map((g) => GIORNI[g]).join(', ').replace(/, ([^,]*)$/, ' e $1');
 
 function messaggio() {
-  const righe = [`*Ordine Spicchio d'Oro*`, `${MODI[ordine.modo]} · ${esteso(ordine.giorno)}, ore ${ordine.ora}`, `Nome: ${ordine.nome}`];
+  const righe = [`*NUOVO ORDINE — SPICCHIO D'ORO*`, '', `Nome: ${ordine.nome}`, `Modalità: ${MODI[ordine.modo]}`, `Quando: ${esteso(ordine.giorno)}, ore ${ordine.ora}`];
   if (ordine.modo === 'consegna') {
     righe.push(`Indirizzo: ${ordine.via}, ${ordine.comune}${ordine.citofono ? ` (${ordine.citofono})` : ''}`);
   }
   righe.push('');
   CARRELLO.forEach((r) => {
-    righe.push(`${r.q} × ${r.nome} — ${euro(prezzoUnitario(r) * r.q)}`);
-    dettagli(r).forEach((d) => righe.push(`   · ${d}`));
+    righe.push(`${r.q}x ${r.nome} — ${euro(prezzoUnitario(r) * r.q)}`);
+    dettagli(r).forEach((d) => righe.push(`  - ${d}`));
+    righe.push('');
   });
-  righe.push('', `*Totale prodotti: ${euro(totale())}*`);
+  righe.push(`*Totale prodotti: ${euro(totale())}*`);
   if (ordine.modo === 'consegna') righe.push(ORDINI.costoConsegna != null ? `Consegna: ${euro(cent(ORDINI.costoConsegna))}` : 'Costo di consegna: da confermare');
   if (ordine.pagamento) righe.push(`Pagamento: ${ordine.pagamento}`);
   if (ordine.note) righe.push(`Note: ${ordine.note}`);
@@ -579,15 +609,15 @@ function prossimiGiorni(n = 14) {
 const WA_PRENOTA = (typeof PRENOTAZIONI !== 'undefined' && String(PRENOTAZIONI.whatsapp || '').replace(/\D/g, '')) || INFO.whatsapp;
 const INDIETRO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
 // orari ancora prenotabili per quel giorno (oggi: solo quelli non ancora passati)
-function orariPer(giorno) {
+function orariTavolo(giorno) {
   if (+giorno !== +oggi0()) return INFO.orariPrenota;
   const ora = new Date(), adesso = ora.getHours() * 60 + ora.getMinutes();
   return INFO.orariPrenota.filter((o) => { const [h, m] = o.split(':').map(Number); return h * 60 + m > adesso; });
 }
 function apriPrenota({ serata = null } = {}) {
-  const giorni = prossimiGiorni(12).filter((g) => orariPer(g).length);
+  const giorni = prossimiGiorni(12).filter((g) => orariTavolo(g).length);
   if (serata && !giorni.some((g) => +g === +serata.giorno)) { giorni.push(serata.giorno); giorni.sort((a, b) => a - b); }
-  const st = { persone: null, giorno: serata ? serata.giorno : null, ora: null, nome: '', nota: '', serata };
+  const st = { persone: null, giorno: serata ? serata.giorno : null, ora: null, nome: '', tel: '', nota: '', serata };
   const oggi = oggi0(), domani = new Date(oggi); domani.setDate(oggi.getDate() + 1);
   const PASSI = 4; // persone, giorno, ora, nome — poi il riepilogo
   let passo = 0;
@@ -614,10 +644,11 @@ function apriPrenota({ serata = null } = {}) {
       <p class="f-nota">Siamo aperti ${INFO.giorniAperti.length === 5 ? 'dal mercoledì alla domenica' : 'nei giorni indicati'}, dalle ${INFO.apre} alle ${INFO.chiude}.</p>`,
     () => `${testa(3, 'A che ora?')}
       <p class="f-desc" style="margin:-12px 0 20px">${esc(esteso(st.giorno))}</p>
-      <div class="pr-griglia" role="group" aria-label="Ora">${orariPer(st.giorno).map((o) => bottone('ora', o, o, o === st.ora)).join('')}</div>`,
+      <div class="pr-griglia" role="group" aria-label="Ora">${orariTavolo(st.giorno).map((o) => bottone('ora', o, o, o === st.ora)).join('')}</div>`,
     () => `${testa(4, 'A nome di chi?')}
       <div class="pr-campi">
         <div><label class="etichetta" for="pr-nome">Nome</label><input class="campo" id="pr-nome" value="${esc(st.nome)}" placeholder="Nome e cognome" autocomplete="name" maxlength="60" enterkeyhint="next"></div>
+        <div><label class="etichetta" for="pr-tel">Telefono · facoltativo</label><input class="campo" id="pr-tel" type="tel" value="${esc(st.tel)}" placeholder="Se preferisci essere richiamato" autocomplete="tel" inputmode="tel" maxlength="20"></div>
         <div><label class="etichetta" for="pr-nota">Note · facoltativo</label><textarea class="campo" id="pr-nota" maxlength="200" placeholder="Seggiolone, intolleranze, un compleanno…">${esc(st.nota)}</textarea></div>
       </div>
       <button type="button" class="btn oro largo pr-avanti" data-avanti${st.nome.trim() ? '' : ' disabled'}>Continua</button>`,
@@ -627,6 +658,7 @@ function apriPrenota({ serata = null } = {}) {
         <li><button type="button" data-vai="1"><span>Giorno</span><b>${esc(esteso(st.giorno))}</b><em>Modifica</em></button></li>
         <li><button type="button" data-vai="2"><span>Ora</span><b>${st.ora}</b><em>Modifica</em></button></li>
         <li><button type="button" data-vai="3"><span>Nome</span><b>${esc(st.nome.trim())}</b><em>Modifica</em></button></li>
+        ${st.tel.trim() ? `<li><button type="button" data-vai="3"><span>Telefono</span><b>${esc(st.tel.trim())}</b><em>Modifica</em></button></li>` : ''}
         ${st.nota.trim() ? `<li><button type="button" data-vai="3"><span>Note</span><b>${esc(st.nota.trim())}</b><em>Modifica</em></button></li>` : ''}
         ${st.serata ? `<li><button type="button" data-vai="1"><span>Serata</span><b>${esc(st.serata.titolo)}</b><em>Modifica</em></button></li>` : ''}
       </ul>
@@ -634,11 +666,12 @@ function apriPrenota({ serata = null } = {}) {
       <p class="f-nota">Si apre WhatsApp con il messaggio già scritto: premi invia. Il tavolo è confermato quando ti rispondiamo. Nessun dato viene salvato sul sito.<br>Preferisci chiamare? <a href="tel:${INFO.tel}">${INFO.telVisibile}</a></p>`,
   ];
   function linkWa() {
-    const righe = [`Ciao Spicchio d'Oro! Vorrei prenotare un tavolo.`, '',
+    const righe = [`*RICHIESTA DI PRENOTAZIONE — SPICCHIO D'ORO*`, '',
       `Persone: ${st.persone === '9+' ? 'più di 8' : st.persone}`,
       `Giorno: ${esteso(st.giorno)}`,
       `Ora: ${st.ora}`,
       `Nome: ${st.nome.trim()}`];
+    if (st.tel.trim()) righe.push(`Telefono: ${st.tel.trim()}`);
     if (st.serata) righe.push(`Serata: ${st.serata.titolo}`);
     if (st.nota.trim()) righe.push(`Note: ${st.nota.trim()}`);
     righe.push('', 'Grazie!');
@@ -655,6 +688,7 @@ function apriPrenota({ serata = null } = {}) {
       const nome = $('#pr-nome', corpo), nota = $('#pr-nota', corpo), av = $('[data-avanti]', corpo);
       nome.addEventListener('input', () => { st.nome = nome.value; av.disabled = !st.nome.trim(); });
       nota.addEventListener('input', () => { st.nota = nota.value; });
+      const tel = $('#pr-tel', corpo); tel.addEventListener('input', () => { st.tel = tel.value; });
       nome.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); nota.focus(); } });
       if (!st.nome) setTimeout(() => nome.focus({ preventScroll: true }), riduci() ? 0 : 350);
     } else {
@@ -669,7 +703,7 @@ function apriPrenota({ serata = null } = {}) {
       if (campo === 'giorno') {
         st.giorno = new Date(Number(o.dataset.v));
         if (st.serata && +st.serata.giorno !== +st.giorno) st.serata = null;
-        if (st.ora && !orariPer(st.giorno).includes(st.ora)) st.ora = null;
+        if (st.ora && !orariTavolo(st.giorno).includes(st.ora)) st.ora = null;
       } else st[campo] = o.dataset.v;
       $$('[data-campo]', o.parentElement).forEach((x) => x.setAttribute('aria-pressed', x === o));
       // un attimo per vedere la scelta, poi avanti (dritti al riepilogo se è tutto compilato)
@@ -686,106 +720,16 @@ function apriPrenota({ serata = null } = {}) {
 }
 
 
-/* ==========================================================================
-   STILE NUOVO — giostra in apertura, vetrina che gira, testo che si scrive
-   ========================================================================== */
-const VOCI_TONDI = (typeof TONDI !== 'undefined' ? TONDI : []).map((t) => ({ ...t, v: PIATTI.get(t.nome) })).filter((t) => t.v);
-const pillola = (v) => `<button type="button" class="pillola" data-prodotto="${v.id}" aria-label="Aggiungi ${esc(v.p[0])}: apri la scheda">Aggiungi<i aria-hidden="true">${SVG.piu}</i></button>`;
-
-function montaGiostra() {
-  const el = $('[data-giostra]'); if (!el || !VOCI_TONDI.length) return;
-  const hero = $('[data-hero]'), info = $('[data-hero-info]'), punti = $('[data-punti]'), meta = $('meta[name="theme-color"]');
-  el.innerHTML = VOCI_TONDI.map((t, i) => {
-    const n = t.v.p[0];
-    return `<div class="giro" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} di ${VOCI_TONDI.length}: ${esc(n)}">
-      <svg viewBox="0 0 400 408" aria-hidden="true"><defs><path id="arco${i}" d="M 42 228 A 158 158 0 0 1 358 228"/></defs>
-        <g class="nome-arco"><text text-anchor="middle"><textPath href="#arco${i}" startOffset="50%">${esc(n.toUpperCase())}</textPath></text></g></svg>
-      <div class="disco"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="640" height="640"${i ? ' loading="lazy"' : ' fetchpriority="high"'} draggable="false">
-        <button type="button" data-prodotto="${t.v.id}" aria-label="${esc(n)}: apri la scheda"></button></div></div>`;
-  }).join('');
-  punti.innerHTML = VOCI_TONDI.map((t, i) => `<button type="button" role="tab" data-punto="${i}" aria-label="${esc(t.v.p[0])}"></button>`).join('');
-  const giri = $$('.giro', el), bottoni = $$('[data-punto]', punti);
-  let ora = -1, timer = null, visibile = true;
-  function vai(i) {
-    i = (i + VOCI_TONDI.length) % VOCI_TONDI.length; if (i === ora) return; ora = i;
-    const t = VOCI_TONDI[i], [n, d, p] = t.v.p;
-    giri.forEach((g, k) => { g.classList.toggle('attivo', k === i); g.setAttribute('aria-hidden', k !== i); g.inert = k !== i; });
-    bottoni.forEach((b, k) => b.setAttribute('aria-selected', k === i));
-    hero.style.setProperty('--fondo', t.colore);
-    if (meta) meta.content = t.colore;
-    info.innerHTML = `<p>${esc(d)}</p><div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div>`;
-  }
-  const ferma = () => { clearInterval(timer); timer = null; };
-  const parti = () => { ferma(); if (!riduci() && visibile && !document.hidden) timer = setInterval(() => vai(ora + 1), 5200); };
-  punti.addEventListener('click', (e) => { const b = e.target.closest('[data-punto]'); if (!b) return; tocco(); vai(Number(b.dataset.punto)); parti(); });
-  // scorri col dito per cambiare pizza
-  let x0 = null, y0 = 0;
-  el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  el.addEventListener('touchend', (e) => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { vai(ora + (dx < 0 ? 1 : -1)); parti(); }
-  });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visibile = e.isIntersecting; visibile ? parti() : ferma(); }).observe(el);
-  document.addEventListener('visibilitychange', () => (document.hidden ? ferma() : parti()));
-  vai(0); parti();
-}
-
-function montaVetrina() {
-  const el = $('[data-vetrina]'); if (!el) return;
-  el.innerHTML = VOCI_TONDI.map((t) => {
-    const [n, d, p] = t.v.p;
-    return `<li><div class="disco-v"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="640" height="640" loading="lazy" decoding="async"></div>
-      <div class="v-testo"><span class="v-sez">${esc(t.v.sezione)}</span><h3>${esc(n)}</h3><p class="p-desc">${esc(d)}</p>
-      <div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div></div></li>`;
-  }).join('');
-  if (riduci()) return;
-  // le pizze girano mentre si scorre, una in un verso e una nell'altro
-  const imgs = $$('img', el); let inCorso = false;
-  const gira = () => {
-    inCorso = false; const h = innerHeight;
-    imgs.forEach((im, i) => {
-      const r = im.getBoundingClientRect(); if (r.bottom < -50 || r.top > h + 50) return;
-      im.style.setProperty('--giro', `${((r.top + r.height / 2 - h / 2) / h) * (i % 2 ? -140 : 140)}deg`);
-    });
-  };
-  addEventListener('scroll', () => { if (!inCorso) { inCorso = true; requestAnimationFrame(gira); } }, { passive: true });
-  gira();
-}
-
-function montaScrivi() {
-  const el = $('[data-scrivi]'); if (!el || riduci() || !('IntersectionObserver' in window)) return;
-  const testo = el.textContent.trim();
-  el.style.minHeight = `${el.offsetHeight}px`;
-  el.innerHTML = `<span class="sr">${esc(testo)}</span><span aria-hidden="true" data-out></span><span class="cursore" aria-hidden="true"></span>`;
-  const out = $('[data-out]', el);
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return; io.disconnect();
-    let i = 0; const t = setInterval(() => { out.textContent = testo.slice(0, ++i); if (i >= testo.length) clearInterval(t); }, 34);
-  }, { threshold: .5 });
-  io.observe(el);
-}
-
-
 /* ---------- avvio ---------- */
 const s = stato();
 $$('[data-stato]').forEach((el) => { el.textContent = s.testo; el.classList.toggle('aperto', s.aperto); });
 $('[data-anno]').textContent = new Date().getFullYear();
 $('[data-coperto]').textContent = INFO.coperto;
 const servizio = $('[data-servizio]');
-if (servizio) servizio.textContent = ORDINI.attivo ? `Ordini online: ritiro tutte le sere${ORDINI.consegna.length ? `, consegna ${giorniConsegna()}` : ''}` : '';
+if (servizio) servizio.textContent = ORDINI.attivo ? `Ritiro tutte le sere${ORDINI.consegna.length ? ` · consegna a domicilio ${giorniConsegna()}` : ''}` : '';
 $$('[data-icona-wa]').forEach((a) => a.insertAdjacentHTML('afterbegin', SVG.wa));
 $$('[data-icona-borsa]').forEach((a) => a.insertAdjacentHTML('afterbegin', SVG.borsa));
-// «Ordina la tua pizza» in apertura: attivo solo nei giorni con la consegna a domicilio
-const ctaOrdina = $('[data-ordina-hero]');
-if (ctaOrdina && !(ORDINI.attivo && ORDINI.consegna.includes(new Date().getDay()))) {
-  const spento = document.createElement('button');
-  spento.type = 'button'; spento.className = 'btn spento'; spento.disabled = true;
-  spento.innerHTML = ctaOrdina.innerHTML;
-  $('.cta-testo', spento).insertAdjacentHTML('beforeend', ORDINI.attivo && ORDINI.consegna.length ? `<small>A domicilio solo ${giorniConsegna()}</small>` : '<small>Ordini online non attivi</small>');
-  ctaOrdina.replaceWith(spento);
-}
-montaGiostra(); montaVetrina(); montaScrivi(); montaPizze(); montaCucina(); montaLocale(); montaSerate(); montaDove();
+montaMosaico(); montaDieci(); montaCucina(); montaLocale(); montaSerate(); montaDove();
 const vaiMenu = montaMenu();
 
 /* carrello sempre raggiungibile: icona in alto, barra in basso */

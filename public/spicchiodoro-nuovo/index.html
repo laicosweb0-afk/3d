@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C9851F">
+<meta name="theme-color" content="#16120F">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Spicchio d'Oro — Pizza · Pub · Cucina a Fusignano</title>
@@ -11,13 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spicchio d'Oro — Pizza · Pub · Cucina a Fusignano">
 <meta property="og:description" content="Menù completo, orari e prenotazione su WhatsApp.">
-<meta property="og:image" content="https://spicchiodoro-anteprima.vercel.app/img/hero.jpg">
+<meta property="og:image" content="https://spicchiodoro-nuovo.vercel.app/img/foto/oasi.webp">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" type="image/jpeg" href="img/icona.jpg">
 <link rel="apple-touch-icon" href="img/icona.jpg">
-<link rel="preload" as="image" href="img/tondi/nocina.webp">
-<link rel="preload" as="font" type="font/woff2" href="fonts/anton-normal.woff2" crossorigin>
+<link rel="preload" as="image" href="img/foto/oasi.webp">
 
 <script type="application/ld+json">
 {
@@ -30,19 +29,18 @@
   "address": { "@type": "PostalAddress", "streetAddress": "Via San Savino 50", "addressLocality": "Fusignano", "addressRegion": "RA", "addressCountry": "IT" },
   "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "19:00", "closes": "24:00" }],
   "acceptsReservations": "True",
-  "image": "https://spicchiodoro-anteprima.vercel.app/img/hero.jpg",
+  "image": "https://spicchiodoro-nuovo.vercel.app/img/foto/oasi.webp",
   "sameAs": ["https://www.instagram.com/spicchiodoro/"]
 }
 </script>
 
 <style>
 /* ==========================================================================
-   SPICCHIO D'ORO — il sito, pensato per il telefono.
-   Sistema visivo in un posto solo: i token qui sotto governano colori,
-   tipografia, spazi, raggi e movimento di tutti i componenti.
-   Nero carbone e antracite come base, l'oro del logo solo come accento.
+   SPICCHIO D'ORO — food first.
+   Base bianca come la mozzarella, il colore viene dalle foto delle pizze.
+   Due caratteri: Instrument Serif per i titoli, Inter per tutto il resto.
+   Rosso pomodoro solo per le azioni, verde basilico solo per lo stato e i dettagli.
    ========================================================================== */
-@font-face { font-family: "Anton"; src: url(fonts/anton-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-normal.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url(fonts/instrument-serif-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face {
@@ -52,117 +50,282 @@
 }
 :root {
   /* colori */
-  --nero: #F3EBDD;           /* fondo pagina: crema */
-  --superficie: #FBF7F0;     /* card, foglio */
-  --elevata: #EDE3D3;        /* elementi sopra le card */
-  --testo: #1F1612;          /* bruno quasi nero */
-  --sec: #5F5249;
-  --terz: #75685E;
-  --oro: #A8232B;            /* accento: rosso pomodoro */
-  --oro-chiaro: #E9C9A8;
-  --crema: #FBF4E8;          /* testo sui fondi colorati */
-  --linea: rgba(31, 22, 18, .1);
-  --linea-forte: rgba(31, 22, 18, .2);
-  --linea-oro: rgba(168, 35, 43, .28);
-  --gigante: "Anton", "Impact", "Arial Narrow", sans-serif;
-  --elegante: "Instrument Serif", ui-serif, Georgia, serif;
+  --nero: #FFFDF9;           /* fondo pagina, bianco caldo */
+  --superficie: #FFFFFF;     /* fogli */
+  --elevata: #F3EFE8;        /* campi, scelte, segnaposto */
+  --testo: #1B1815;          /* 16:1 */
+  --sec: #5D5650;            /* 7:1 */
+  --terz: #736C66;           /* 5:1 */
+  --oro: #C1271D;            /* rosso pomodoro: azioni e prezzi in evidenza, 5,6:1 */
+  --basilico: #2E6B3B;
+  --scuro: #16120F;          /* testata, piede: fa risaltare il logo oro */
+  --crema: #FBF6EC;
+  --linea: rgba(27, 24, 21, .1);
+  --linea-forte: rgba(27, 24, 21, .18);
   /* tipografia */
-  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --serif: "Instrument Serif", ui-serif, Georgia, serif;
   /* spazi e forme */
-  --gutter: 22px;
-  --sezione: 104px;
-  --r-s: 10px; --r-m: 14px; --r-l: 20px;
+  --gutter: 20px;
+  --sezione: 72px;
+  --r-s: 8px; --r-m: 12px; --r-l: 14px;
   --safe-b: env(safe-area-inset-bottom, 0px);
-  /* movimento */
+  --testata: 60px;
+  /* movimento: breve */
   --ease: cubic-bezier(.25, .1, .25, 1);
   --ease-ios: cubic-bezier(.32, .72, 0, 1);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 80px; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--testata) + 12px); }
 html.bloccato { overflow: hidden; }
 body {
   margin: 0; background: var(--nero); color: var(--testo);
-  font: 400 17px/1.5 var(--sans); letter-spacing: -.011em;
-  font-feature-settings: "cv11", "ss01"; /* Inter: forme più pulite; ignorato da SF */
+  font: 400 16px/1.5 var(--sans); letter-spacing: -.006em;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent; text-rendering: optimizeLegibility;
 }
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; }
-:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 8px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; letter-spacing: inherit; text-align: inherit; }
+:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 6px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pagina { overflow-x: clip; }
+.largo-max { max-width: 1180px; margin: 0 auto; }
 
-/* il marmo resta, ma come trama appena percepibile: la base è il carbone */
-.marmo {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(10,10,10,.78), rgba(10,10,10,.9)), url(img/marmo.jpg) center / cover no-repeat, var(--nero);
-}
-
-.pagina { max-width: 520px; margin: 0 auto; position: relative; }
-
-/* ---------- testata ---------- */
+/* ---------- testata scura: il logo ufficiale resta leggibile ---------- */
 .testata {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-  padding-top: env(safe-area-inset-top, 0px);
-  border-bottom: .5px solid transparent;
-  background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0));
-  background-origin: border-box; background-repeat: no-repeat;
-  transition: background-color .4s var(--ease), border-color .4s var(--ease);
+  padding-top: env(safe-area-inset-top, 0px); background: var(--scuro); color: var(--crema);
 }
-.testata.piena {
-  background: rgba(10, 10, 10, .78);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  border-bottom-color: var(--linea);
-}
-.testata-dentro { max-width: 520px; margin: 0 auto; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
-.logo-top { display: block; padding: 4px 0; }
-.logo-top img { height: 56px; width: auto; }
-.marchio { font: italic 500 21px/1 var(--serif); color: var(--oro); text-decoration: none; letter-spacing: 0; padding: 11px 0; }
-
-/* ---------- pulsanti: tre varianti, stessa forma ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 50px; padding: 0 22px; border-radius: var(--r-m);
-  font-size: 17px; font-weight: 590; letter-spacing: -.016em; text-decoration: none;
-  transition: opacity .2s var(--ease), background-color .2s var(--ease), transform .2s var(--ease);
-}
-.btn:active { opacity: .72; transform: scale(.985); }
-.btn svg { width: 19px; height: 19px; flex: none; }
-/* primario: chiaro su carbone, come sui prodotti Apple */
-.btn.oro { background: var(--testo); color: #0A0A0A; }
-/* secondario: neutro, solo un filo */
-.btn.vetro { background: rgba(255,255,255,.06); color: var(--testo); border: 1px solid var(--linea-forte); }
-.btn.piccolo { min-height: 44px; padding: 0 16px; font-size: 15px; border-radius: var(--r-s); }
-.btn.largo { width: 100%; }
-.testata .btn { position: relative; min-height: 34px; padding: 0 15px; font-size: 15px; border-radius: 999px; }
-.testata .btn::after { content: ""; position: absolute; inset: -5px -2px; } /* area di tocco 44px */
-.testata-azioni { display: flex; align-items: center; gap: 6px; }
-.testata .btn.vetro { background: rgba(255,255,255,.08); border-color: var(--linea); }
-.borsa { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--testo); text-decoration: none; transition: opacity .2s var(--ease); }
+.testata-dentro { max-width: 1180px; margin: 0 auto; height: var(--testata); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gutter); }
+.logo-top { display: block; }
+.logo-top img { height: 52px; width: auto; }
+.testata-azioni { display: flex; align-items: center; gap: 4px; }
+.testata-link { display: none; }
+.testata .btn { position: relative; min-height: 36px; padding: 0 14px; font-size: 14px; border-radius: 999px; }
+.testata .btn::after { content: ""; position: absolute; inset: -4px -2px; }
+.testata .btn.vetro { color: var(--crema); background: transparent; border-color: rgba(251,246,236,.32); }
+.borsa { position: relative; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--crema); text-decoration: none; }
 .borsa:active { opacity: .6; }
-.borsa svg { width: 23px; height: 23px; }
-.conta { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--oro); color: #0A0A0A; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.borsa svg { width: 22px; height: 22px; }
+.conta { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--oro); color: #fff; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; font-variant-numeric: tabular-nums; }
 .conta[hidden] { display: none; }
 
-/* ---------- hero: come una copertina. Marchio, titolo, azioni, poi la foto ---------- */
-.hero { position: relative; text-align: center; }
-.hero-testo { position: relative; z-index: 1; margin-top: -64px; padding: 0 var(--gutter); }
-.micro { font-size: 13px; font-weight: 500; letter-spacing: .02em; color: var(--sec); margin: 0 0 10px; }
-.micro.oro { color: var(--oro); }
-/* titolo: una riga sola che si adatta alla larghezza, poi il luogo in corsivo, un gradino sotto */
-h1 { font: 500 clamp(26px, calc((100vw - 2 * var(--gutter)) / 8.4), 46px)/1.04 var(--serif); letter-spacing: -.012em; margin: 0; color: var(--testo);
-  white-space: nowrap; font-kerning: normal; font-feature-settings: "kern", "liga"; }
-h1 span { display: block; font-style: italic; font-weight: 400; color: var(--sec); font-size: .58em; line-height: 1.2; margin-top: .34em; letter-spacing: .004em; }
-.hero-sotto { max-width: 30ch; margin: 18px auto 0; color: var(--sec); font-size: 17px; line-height: 1.45; }
-.hero-cta { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 28px; text-align: left; }
-.hero-cta .btn { min-height: 52px; }
-/* «Ordina la tua pizza» spento nei giorni senza domicilio: resta leggibile e dice quando torna */
-.btn.spento { background: rgba(255,255,255,.06); color: var(--sec); border: 1px solid var(--linea); cursor: default; }
-.btn.spento:active { opacity: 1; transform: none; }
-.cta-testo { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.2; }
-.cta-testo small { font-size: 13px; font-weight: 400; letter-spacing: -.005em; color: var(--terz); }
+/* ---------- pulsanti ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 0 20px; border-radius: var(--r-s); border: 1px solid transparent;
+  font-size: 16px; font-weight: 600; letter-spacing: -.01em; text-decoration: none;
+  transition: opacity .15s var(--ease), background-color .15s var(--ease), transform .15s var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn.oro { background: var(--oro); color: #fff; }
+.btn.oro:hover { background: #A91F16; }
+.btn.vetro { background: transparent; color: var(--testo); border-color: var(--linea-forte); }
+.btn.vetro:hover { background: rgba(27,24,21,.04); }
+.btn.piccolo { min-height: 44px; padding: 0 14px; font-size: 15px; }
+.btn.largo { width: 100%; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn:disabled:active { transform: none; }
+
+/* ---------- hero: le pizze prima di tutto ---------- */
+.hero { padding-top: calc(var(--testata) + env(safe-area-inset-top, 0px)); }
+.mosaico { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.mosaico .m-foto { position: relative; display: block; width: 100%; overflow: hidden; background: var(--elevata); }
+.mosaico .m-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.mosaico .m-foto:active img { transform: scale(1.02); }
+.mosaico .m-grande { grid-column: 1 / -1; aspect-ratio: 5 / 4; }
+.mosaico .m-grande img { object-position: 50% 45%; }
+.mosaico .m-piccola { aspect-ratio: 5 / 4; }
+.cartellino { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: baseline; gap: 8px; padding: 7px 12px; border-radius: 6px;
+  background: rgba(255,253,249,.94); color: var(--testo); font-size: 14px; font-weight: 600; }
+.cartellino span { font-weight: 500; color: var(--oro); font-variant-numeric: tabular-nums; }
+.m-piccola .cartellino { left: 6px; bottom: 6px; padding: 4px 7px; font-size: 11px; font-weight: 600; }
+.hero-testo { padding: 20px var(--gutter) 4px; }
+.hero h1 { font: 400 clamp(34px, 10vw, 60px)/1 var(--serif); letter-spacing: -.01em; margin: 0; }
+.hero h1 span { display: block; font: 400 16px/1.4 var(--sans); letter-spacing: -.006em; color: var(--sec); margin-top: 8px; }
+.hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.hero-cta .btn { padding: 0 12px; font-size: 15px; }
+.hero-info { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 16px 0 0; font-size: 14px; color: var(--sec); }
+.stato { display: inline-flex; align-items: center; gap: 7px; color: var(--testo); font-weight: 500; }
+.stato::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9C958E; flex: none; }
+.stato.aperto::before { background: var(--basilico); }
+.servizio { margin: 6px 0 0; font-size: 14px; color: var(--terz); }
+.servizio:empty { display: none; }
+
+/* ---------- sezioni ---------- */
+section.blocco { padding: var(--sezione) var(--gutter) 0; }
+.titolo-sez { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.etichetta-sez { display: block; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--basilico); margin: 0 0 8px; }
+h2 { font: 400 clamp(34px, 9vw, 52px)/1.02 var(--serif); letter-spacing: -.01em; margin: 0; }
+.intro-sez { color: var(--sec); margin: 10px 0 0; max-width: 46ch; }
+.link-oro { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--oro); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.link-oro svg { width: 16px; height: 16px; }
+.appare { opacity: 0; transform: translateY(6px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.appare.visto { opacity: 1; transform: none; }
+
+/* ---------- le dieci pizze: griglia editoriale, non card tutte uguali ---------- */
+.dieci { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+.dieci li { min-width: 0; }
+.dieci .grande, .dieci .larga { grid-column: 1 / -1; }
+.scheda { display: flex; flex-direction: column; width: 100%; height: 100%; }
+.scheda:active .sc-foto img { transform: scale(1.015); }
+.sc-foto { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 6px; background: var(--elevata); }
+.sc-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
+.grande .sc-foto { aspect-ratio: 1 / 1; }
+.sc-testo { display: flex; flex-direction: column; flex: 1; padding-top: 12px; }
+.sc-nome { font-size: 17px; font-weight: 650; letter-spacing: -.015em; line-height: 1.2; }
+.grande .sc-nome { font: 400 34px/1 var(--serif); letter-spacing: -.01em; }
+.sc-desc { margin-top: 5px; font-size: 14px; line-height: 1.42; color: var(--sec); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex: 1; }
+.grande .sc-desc, .larga .sc-desc { -webkit-line-clamp: 3; font-size: 15px; }
+.sc-piede { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.sc-prezzo { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sc-casa { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--basilico); vertical-align: 2px; }
+.piu { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--oro); color: #fff; flex: none; }
+.piu svg { width: 18px; height: 18px; }
+.aggiungi-testo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--oro); color: #fff; font-size: 15px; font-weight: 600; }
+.aggiungi-testo svg { width: 16px; height: 16px; }
+/* larga: foto a sinistra, testo a destra */
+.larga .scheda { flex-direction: row; gap: 14px; align-items: stretch; }
+.larga .sc-foto { width: 46%; flex: none; aspect-ratio: 4 / 5; }
+.larga .sc-testo { padding-top: 2px; }
+/* segnaposto: finché la foto vera non c'è */
+.segnaposto { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 10px; background: var(--tinta, var(--elevata)); color: rgba(27,24,21,.42); }
+.segnaposto svg { width: 46%; max-width: 120px; height: auto; }
+.segnaposto small { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+/* ---------- menù ---------- */
+.menu-testa { max-width: 760px; }
+.cerca { position: relative; display: block; margin-top: 22px; }
+.cerca svg { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--terz); pointer-events: none; }
+.cerca input { width: 100%; height: 46px; border-radius: var(--r-s); border: 1px solid var(--linea-forte); background: var(--superficie); color: var(--testo); font: 16px var(--sans); padding: 0 14px 0 38px; -webkit-appearance: none; appearance: none; }
+.cerca input::placeholder { color: var(--terz); }
+.cerca input:focus { outline: none; border-color: var(--testo); }
+.seg-fermo { position: sticky; top: calc(var(--testata) + env(safe-area-inset-top, 0px)); z-index: 20; margin: 10px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter);
+  background: var(--nero); border-bottom: 1px solid var(--linea); }
+.seg { position: relative; display: flex; overflow-x: auto; scrollbar-width: none; max-width: 760px; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { position: relative; z-index: 1; flex: 1 0 auto; min-height: 48px; padding: 0 12px; font-size: 15px; font-weight: 500; color: var(--sec); white-space: nowrap; }
+.seg button[aria-selected="true"] { color: var(--testo); font-weight: 650; }
+.seg-pollice { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--oro); transition: transform .25s var(--ease-ios), width .25s var(--ease-ios), opacity .15s; }
+.menu-corpo { max-width: 760px; }
+.lead { color: var(--sec); margin: 22px 0 0; font-size: 15px; }
+.sez { font: 400 26px/1.1 var(--serif); margin: 36px 0 4px; }
+.sez-nota { color: var(--terz); font-size: 14px; margin: 0 0 6px; }
+.piatti { list-style: none; margin: 0; padding: 0; }
+.piatto { border-bottom: 1px solid var(--linea); }
+.piatto:last-child { border-bottom: 0; }
+.p-apri { display: flex; gap: 14px; width: 100%; text-align: left; padding: 16px 0; }
+.p-apri:active { opacity: .7; }
+.p-corpo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.p-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.p-nome { font-size: 16px; font-weight: 650; letter-spacing: -.012em; }
+.p-nome small { font-size: 13px; font-weight: 400; color: var(--sec); }
+.casa { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--basilico); vertical-align: 1px; }
+.p-prezzo { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.p-desc { display: block; margin: 3px 0 0; color: var(--sec); font-size: 14px; line-height: 1.45; }
+.formati { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; }
+.formati span { font-size: 14px; color: var(--sec); }
+.formati b { color: var(--testo); font-weight: 600; margin-left: 2px; }
+.p-piede { display: flex; margin-top: 6px; }
+.p-piede:has(.p-q[hidden]) { display: none; }
+.p-destra { display: flex; align-items: center; gap: 10px; flex: none; }
+.p-q { margin-right: auto; font-size: 13px; font-weight: 600; color: var(--basilico); }
+.p-q[hidden] { display: none; }
+.p-add { width: 30px; height: 30px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--linea-forte); color: var(--oro); }
+.p-add svg { width: 15px; height: 15px; }
+.p-mini { position: relative; flex: none; width: 84px; height: 84px; border-radius: 6px; overflow: hidden; background: var(--elevata); }
+.p-mini img { width: 100%; height: 100%; object-fit: cover; }
+.impasti { margin-top: 36px; padding: 20px; border-radius: var(--r-m); background: var(--elevata); }
+.impasti .micro { margin: 0 0 12px; font-weight: 650; }
+.impasto + .impasto { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--linea); }
+.vuoto { color: var(--sec); margin: 28px 0 0; }
+.nota-menu { font-size: 13px; color: var(--terz); margin: 28px 0 0; line-height: 1.5; max-width: 760px; }
+.micro { font-size: 14px; color: var(--sec); margin: 0 0 8px; }
+.micro.oro { color: var(--oro); font-weight: 600; }
+
+/* ---------- cucina ---------- */
+.cucina-griglia { display: grid; gap: 20px; margin-top: 24px; }
+.foto-sez { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 6px; }
+.foto-sez img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- il locale ---------- */
+.locale { list-style: none; margin: 24px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter); display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; }
+.locale::-webkit-scrollbar { display: none; }
+.locale li { scroll-snap-align: start; }
+.locale button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--elevata); }
+.locale img { width: 100%; height: 100%; object-fit: cover; }
+.locale button::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(180deg, transparent, rgba(0,0,0,.45)); }
+.locale span { position: absolute; z-index: 1; left: 12px; bottom: 10px; font-size: 14px; font-weight: 600; color: #fff; }
+
+/* ---------- serate ---------- */
+.serate-box { margin-top: 20px; }
+.serate-box .testo { margin: 0 0 16px; color: var(--sec); }
+.serate { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
+.serate li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+.data { width: 48px; text-align: center; flex: none; }
+.data b { display: block; font: 400 30px/1 var(--serif); }
+.data span { font-size: 12px; color: var(--oro); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+.serata-testo { flex: 1; min-width: 0; }
+.serata-testo h3 { font-size: 16px; font-weight: 650; margin: 0; }
+.serata-testo p { margin: 2px 0 0; font-size: 14px; color: var(--sec); }
+
+/* ---------- dove siamo ---------- */
+.dove-foto { margin: 24px calc(-1 * var(--gutter)) 0; aspect-ratio: 16 / 10; overflow: hidden; }
+.dove-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.indirizzo { font-size: 20px; font-weight: 650; letter-spacing: -.015em; margin: 22px 0 0; line-height: 1.3; }
+.indirizzo span { display: block; color: var(--sec); font-weight: 400; font-size: 16px; }
+.azioni { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 20px; }
+.azioni .largo { grid-column: span 2; }
+.orari { list-style: none; margin: 28px 0 0; padding: 0; }
+.orari li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--linea); color: var(--sec); font-variant-numeric: tabular-nums; }
+.orari li:first-child { border-top: 1px solid var(--linea); }
+.orari li.oggi { color: var(--testo); font-weight: 650; }
+.orari em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--basilico); margin-left: 8px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* ---------- piede ---------- */
+.piede { margin-top: var(--sezione); background: var(--scuro); color: rgba(251,246,236,.7); padding: 40px var(--gutter) calc(96px + var(--safe-b)); text-align: center; font-size: 13px; }
+.piede img { height: 72px; width: auto; margin: 0 auto 14px; }
+.piede p { margin: 4px 0; }
+.piede a { color: var(--crema); }
+
+/* ---------- barra in basso: sottile, non copre ---------- */
+.barra {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+  padding: 8px var(--gutter) calc(8px + var(--safe-b));
+  background: rgba(255,253,249,.97); border-top: 1px solid var(--linea);
+  transform: translateY(110%); transition: transform .3s var(--ease-ios);
+}
+.barra.su { transform: none; }
+html.bloccato .barra { transform: translateY(110%); }
+.barra-dentro { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px; }
+.barra .btn { min-height: 44px; white-space: nowrap; padding: 0 14px; font-size: 15px; }
+.barra [data-azione="carrello"] { justify-content: space-between; }
+
+/* ---------- tablet e computer ---------- */
+@media (min-width: 760px) {
+  :root { --gutter: 32px; --sezione: 96px; }
+  .testata-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: rgba(251,246,236,.8); text-decoration: none; font-size: 14px; font-weight: 500; }
+  .testata-link:hover { color: var(--crema); }
+  .dieci { grid-template-columns: repeat(3, 1fr); gap: 36px 20px; }
+  .dieci .grande { grid-column: span 2; grid-row: span 2; }
+  .dieci .larga { grid-column: span 2; }
+  .grande .sc-foto { aspect-ratio: 4 / 4.2; }
+  .cucina-griglia { grid-template-columns: 1fr 1fr; align-items: start; gap: 40px; }
+  .locale { grid-auto-columns: 32%; }
+  .barra { display: none; }
+}
+@media (min-width: 1000px) {
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); max-width: 1180px; margin: 0 auto; gap: 48px; padding-left: var(--gutter); padding-right: var(--gutter); padding-top: calc(var(--testata) + 32px); align-items: center; }
+  .hero-testo { order: -1; padding: 0; }
+  .mosaico { gap: 8px; }
+  .mosaico .m-foto { border-radius: 6px; }
+  .mosaico .m-grande { aspect-ratio: 16 / 11; }
+  .dieci { grid-template-columns: repeat(4, 1fr); }
+  .dove-griglia { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .dove-foto { margin: 0; border-radius: 6px; }
+}
 
 /* prenotazione a passi */
 .pr-testa { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: -8px 44px 18px 0; }
@@ -193,166 +356,6 @@ textarea.campo { height: 96px; padding: 12px 14px; resize: none; line-height: 1.
 .pr-righe button b { flex: 1; font-weight: 500; overflow-wrap: anywhere; }
 .pr-righe button em { font-style: normal; font-size: 14px; color: var(--oro); }
 .pr-avanti { margin-top: 26px; }
-.btn:disabled { opacity: .35; cursor: default; }
-.btn:disabled:active { transform: none; }
-.hero-luogo { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 6px; margin: 22px 0 0; font-size: 15px; color: var(--sec); }
-.hero-luogo svg { width: 16px; height: 16px; color: var(--oro); flex: none; }
-.stato { display: inline-flex; align-items: center; gap: 7px; color: var(--testo); font-weight: 500; }
-.stato::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6B6964; flex: none; }
-.stato.aperto::before { background: #34C759; }
-/* la foto sfuma nel nero sopra e sotto: niente bordo, fa da scenografia */
-.hero-foto { position: relative; aspect-ratio: 1400 / 1204; overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 0, #000 72%, transparent 100%); }
-.hero-foto img { width: 100%; height: 100%; object-fit: cover; }
-.servizio { margin: 14px var(--gutter) 0; position: relative; font-size: 14px; color: var(--terz); line-height: 1.45; }
-.servizio:empty { display: none; }
-
-/* ---------- sezioni ---------- */
-section.blocco { padding: var(--sezione) var(--gutter) 0; }
-h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; font-weight: 650; margin: 0; }
-.intro-sez { color: var(--sec); margin: 12px 0 0; max-width: 32ch; font-size: 17px; }
-.filo { display: none; } /* lo stacco lo fa lo spazio, non una riga */
-
-/* comparsa: una volta sola, discreta */
-.appare { opacity: 0; transform: translateY(8px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.appare.visto { opacity: 1; transform: none; }
-
-/* ---------- le nostre pizze ---------- */
-.pizze {
-  list-style: none; margin: 32px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 4px;
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(82%, 340px); gap: 12px;
-  overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none;
-}
-.pizze::-webkit-scrollbar { display: none; }
-.pizza {
-  scroll-snap-align: start; position: relative; overflow: hidden;
-  border-radius: var(--r-l); background: var(--superficie); border: 1px solid var(--linea);
-  display: flex; flex-direction: column; min-height: 410px;
-}
-.pizza img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.pizza-num { font: 500 15px/1 var(--sans); color: var(--terz); padding: 24px 24px 0; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
-.pizza-testo { padding: 22px 24px 22px; display: flex; flex-direction: column; flex: 1; }
-.pizza:not(.con-foto) .pizza-testo { padding-top: 64px; }
-.pizza-apri { display: flex; flex-direction: column; flex: 1; width: 100%; text-align: left; }
-.pizza-apri:active .tondo { opacity: .6; }
-.pizza-nome { display: block; font-size: 24px; letter-spacing: -.022em; line-height: 1.15; margin: 0 0 10px; font-weight: 650; }
-.pizza-testo .micro { display: block; }
-.pizza .p-desc { flex: 1; }
-.pizza-piede { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--linea); }
-.pizza-piede .p-prezzo { font-size: 18px; }
-.tondo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--elevata); color: var(--testo); transition: opacity .2s var(--ease); }
-.tondo:active { opacity: .6; }
-.tondo svg { width: 18px; height: 18px; }
-
-/* ---------- menù ---------- */
-.cerca { position: relative; display: block; margin-top: 32px; }
-.cerca svg { position: absolute; left: 13px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--terz); pointer-events: none; }
-.cerca input {
-  width: 100%; height: 44px; border-radius: var(--r-s); border: 0;
-  background: rgba(255,255,255,.07); color: var(--testo); font: 17px var(--sans); letter-spacing: -.011em; padding: 0 14px 0 38px;
-  -webkit-appearance: none; appearance: none; transition: background-color .2s var(--ease), box-shadow .2s var(--ease);
-}
-.cerca input::placeholder { color: var(--terz); }
-.cerca input:focus { outline: none; background: rgba(255,255,255,.1); box-shadow: 0 0 0 1px var(--linea-forte); }
-.seg-fermo { position: sticky; top: calc(64px + env(safe-area-inset-top, 0px)); z-index: 20; margin: 12px calc(-1 * var(--gutter)) 0; padding: 8px var(--gutter);
-  background: rgba(10,10,10,.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-.seg { position: relative; display: flex; padding: 2px; border-radius: 10px; background: rgba(118,118,128,.24); }
-.seg button { position: relative; z-index: 1; flex: 1; min-height: 44px; border-radius: 8px; font-size: 15px; font-weight: 500; color: var(--testo); opacity: .78; transition: opacity .2s var(--ease); }
-.seg button[aria-selected="true"] { opacity: 1; font-weight: 600; }
-.seg-pollice { position: absolute; top: 2px; left: 0; bottom: 2px; border-radius: 8px; background: #636366; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 3px 1px rgba(0,0,0,.04); transition: transform .35s var(--ease-ios), width .35s var(--ease-ios), opacity .2s; }
-.lead { color: var(--sec); margin: 28px 0 0; }
-.sez { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--sec); margin: 44px 0 6px; }
-.sez-nota { color: var(--terz); font-size: 15px; margin: 0 0 6px; }
-.piatti { list-style: none; margin: 0; padding: 0; }
-.piatto { border-bottom: 1px solid var(--linea); }
-.p-apri { display: block; width: 100%; text-align: left; padding: 16px 0 14px; transition: opacity .2s var(--ease); }
-.p-apri:active { opacity: .62; }
-.p-desc { display: block; }
-.p-piede { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 8px; min-height: 30px; }
-.p-q { margin-right: auto; font-size: 13px; font-weight: 600; color: var(--oro); }
-.p-q[hidden] { display: none; }
-.p-add { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--elevata); border: 1px solid var(--linea); color: var(--testo); }
-.p-add svg { width: 15px; height: 15px; }
-.piatto:last-child { border-bottom: 0; }
-.p-testa { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
-.p-nome { font-size: 17px; font-weight: 600; letter-spacing: -.016em; }
-.p-nome small { font-size: 14px; font-weight: 400; color: var(--sec); }
-.casa { display: inline-block; vertical-align: 1px; margin-left: 6px; font-size: 12px; font-weight: 500; letter-spacing: 0; color: var(--oro); }
-.p-prezzo { font-weight: 500; color: var(--testo); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.p-desc { margin: 4px 0 0; color: var(--sec); font-size: 15px; line-height: 1.47; }
-.formati { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
-.formati span { font-size: 15px; color: var(--sec); }
-.formati b { color: var(--testo); font-weight: 500; margin-left: 2px; }
-.impasti { margin-top: 44px; padding: 22px 22px 20px; border-radius: var(--r-l); background: var(--superficie); border: 1px solid var(--linea); }
-.impasti .micro { color: var(--oro); font-weight: 500; }
-.impasto + .impasto { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--linea); }
-.vuoto { color: var(--sec); margin: 32px 0 0; }
-.nota-menu { font-size: 13px; color: var(--terz); margin: 32px 0 0; line-height: 1.5; }
-
-/* ---------- cucina ---------- */
-.foto-sez { margin: 32px 0 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-l); }
-.foto-sez img { width: 100%; height: 100%; object-fit: cover; }
-.cucina { margin-top: 16px; }
-.link-oro { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--oro); font-weight: 500; text-decoration: none; margin-top: 8px; transition: opacity .2s var(--ease); }
-.link-oro:active { opacity: .6; }
-.link-oro svg { width: 16px; height: 16px; }
-
-/* ---------- il locale ---------- */
-.locale { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.locale li:nth-child(1), .locale li:nth-child(4), .locale li:nth-child(5) { grid-column: span 2; }
-.locale button { position: relative; display: block; width: 100%; aspect-ratio: 1; border-radius: var(--r-m); overflow: hidden; background: var(--superficie); }
-.locale li:nth-child(1) button { aspect-ratio: 4 / 3; }
-.locale li:nth-child(4) button, .locale li:nth-child(5) button { aspect-ratio: 16 / 10; }
-.locale img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-.locale button:active img { transform: scale(1.02); }
-.locale button::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(180deg, transparent, rgba(0,0,0,.5)); }
-.locale span { position: absolute; z-index: 1; left: 14px; bottom: 11px; font-size: 14px; font-weight: 500; }
-
-/* ---------- serate ---------- */
-.serate-box { margin-top: 32px; padding: 26px 24px; border-radius: var(--r-l); background: var(--superficie); border: 1px solid var(--linea); }
-.serate-box .testo { margin: 0 0 20px; font-size: 17px; color: var(--sec); }
-.serate { list-style: none; margin: 0; padding: 0; }
-.serate li { display: flex; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
-.serate li:last-child { border-bottom: 0; }
-.data { width: 48px; text-align: center; flex: none; }
-.data b { display: block; font-size: 24px; font-weight: 600; line-height: 1; color: var(--testo); }
-.data span { font-size: 12px; color: var(--oro); text-transform: uppercase; letter-spacing: .04em; }
-.serata-testo { flex: 1; min-width: 0; }
-.serata-testo h3 { font-size: 17px; font-weight: 600; margin: 0; }
-.serata-testo p { margin: 2px 0 0; font-size: 14px; color: var(--sec); }
-
-/* ---------- dove siamo ---------- */
-.indirizzo { font-size: 21px; font-weight: 600; letter-spacing: -.02em; margin: 20px 0 0; line-height: 1.3; }
-.indirizzo span { display: block; color: var(--sec); font-weight: 400; font-size: 17px; letter-spacing: -.011em; }
-.azioni { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
-.azioni .largo { grid-column: span 2; }
-.orari { list-style: none; margin: 40px 0 0; padding: 0; }
-.orari li { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--linea); color: var(--sec); font-variant-numeric: tabular-nums; }
-.orari li:first-child { border-top: 1px solid var(--linea); }
-.orari li.oggi { color: var(--testo); font-weight: 600; }
-.orari em { font-style: normal; font-size: 13px; font-weight: 500; color: var(--oro); margin-left: 8px; }
-
-/* ---------- piede ---------- */
-.piede { padding: 120px var(--gutter) calc(112px + var(--safe-b)); text-align: center; color: var(--terz); font-size: 13px; }
-.piede .marchio { font-size: 26px; display: inline-block; margin-bottom: 8px; }
-.piede p { margin: 2px 0; }
-.piede a { color: var(--sec); display: inline-block; padding: 12px 4px; text-decoration: none; }
-
-/* ---------- barra in basso ---------- */
-.barra {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
-  padding: 10px var(--gutter) calc(10px + var(--safe-b));
-  background: rgba(10,10,10,.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-  border-top: .5px solid var(--linea-forte);
-  transform: translateY(110%); transition: transform .45s var(--ease-ios);
-}
-.barra.su { transform: none; }
-html.bloccato .barra { transform: translateY(110%); }
-.barra-dentro { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
-.barra .btn { min-height: 48px; white-space: nowrap; padding: 0 16px; }
-.barra [data-azione="carrello"] { justify-content: space-between; }
-
 /* ---------- foglio (bottom sheet) ---------- */
 .velo { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0); transition: background-color .4s var(--ease); display: flex; align-items: flex-end; justify-content: center; }
 .velo.su { background: rgba(0,0,0,.6); }
@@ -472,143 +475,46 @@ html.bloccato .barra { transform: translateY(110%); }
 .visore figcaption { text-align: center; color: var(--sec); font-size: 15px; margin-top: 14px; }
 .visore-conta { position: absolute; left: 0; right: 0; bottom: calc(22px + var(--safe-b)); text-align: center; color: var(--terz); font-size: 13px; margin: 0; font-variant-numeric: tabular-nums; }
 
-/* ==========================================================================
-   STILE NUOVO — fondi pieni, crema, caratteri grandi e pizze che girano.
-   Questo blocco ridisegna i componenti di sopra sul fondo chiaro.
-   ========================================================================== */
-body { background: var(--nero); }
-/* le pizze che escono dal bordo non devono allargare la pagina */
-.pagina { overflow-x: clip; }
-.testata { background: transparent; }
-.testata.piena { background: rgba(243, 235, 221, .86); }
-.testata:not(.piena) .btn.vetro { color: var(--crema); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
-.testata:not(.piena) .borsa { color: var(--crema); }
-.testata.piena .btn.vetro { background: rgba(31,22,18,.06); border-color: var(--linea); }
-.conta { color: #fff; }
 
-.btn.oro { background: var(--oro); color: #fff; }
-.btn.vetro { background: rgba(31,22,18,.04); border-color: var(--linea-forte); }
-.btn.spento { background: rgba(0,0,0,.14); color: rgba(251,244,232,.78); border: 1px solid rgba(255,255,255,.2); }
-.btn.spento .cta-testo small { color: rgba(251,244,232,.7); }
-.btn:disabled { opacity: .4; }
-
-h2 { font-weight: 700; }
-.micro { font: italic 400 19px/1.2 var(--elegante); letter-spacing: 0; color: var(--sec); }
-.micro.oro { color: var(--oro); }
-h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transform: uppercase; letter-spacing: -.005em; color: var(--testo); }
-.intro-sez { color: var(--sec); }
-
-/* ---------- hero: fondo pieno che cambia con la pizza ---------- */
-.hero { --fondo: #C9851F; background: var(--fondo); color: var(--crema); transition: background-color .9s var(--ease); overflow: hidden;
-  padding: calc(72px + env(safe-area-inset-top, 0px)) 0 34px; }
-.hero-dentro { max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
-.hero h1 { font: 400 clamp(30px, calc((100vw - 2 * var(--gutter)) / 7.6), 50px)/1 var(--elegante); color: var(--crema); white-space: nowrap; letter-spacing: -.01em; }
-.hero h1 span { color: rgba(251,244,232,.78); font-style: italic; font-weight: 400; font-size: .62em; margin-top: .2em; }
-.giostra { position: relative; margin: 6px calc(-1 * var(--gutter)) 0; aspect-ratio: 1 / 1.02; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.giro { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
-.giro.attivo { opacity: 1; pointer-events: auto; }
-.giro svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.giro text { font: 400 64px var(--gigante); fill: var(--crema); letter-spacing: 1px; text-transform: uppercase; }
-.giro .nome-arco { transform-origin: 200px 228px; transform: rotate(-14deg); transition: transform 1s var(--ease-ios); }
-.giro.attivo .nome-arco { transform: none; }
-.disco { position: absolute; left: 50%; top: 56%; width: 72%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
-  box-shadow: 0 30px 50px -18px rgba(0,0,0,.45), 0 8px 16px -8px rgba(0,0,0,.3);
-  transform: rotate(-90deg) scale(.86); transition: transform 1.1s var(--ease-ios); }
-.giro.attivo .disco { transform: rotate(0) scale(1); }
-.disco img { width: 100%; height: 100%; border-radius: 50%; animation: gira 60s linear infinite; }
-@keyframes gira { to { transform: rotate(360deg); } }
-.disco button { position: absolute; inset: 0; border-radius: 50%; }
-.hero-info { text-align: center; min-height: 112px; }
-.hero-info p { margin: 0 auto; max-width: 30ch; font-size: 15px; line-height: 1.45; color: rgba(251,244,232,.86); }
-.hero-info .riga-prezzo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
-.hero-info b { font: 400 30px/1 var(--gigante); letter-spacing: .01em; color: var(--crema); }
-.pillola { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 18px; border-radius: 999px; background: var(--testo); color: var(--crema); font-size: 15px; font-weight: 600; transition: transform .2s var(--ease); }
-.pillola:active { transform: scale(.96); }
-.pillola i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--crema); color: var(--testo); }
-.pillola i svg { width: 15px; height: 15px; }
-.punti { display: flex; justify-content: center; gap: 2px; margin-top: 4px; }
-.punti button { width: 44px; height: 44px; display: grid; place-items: center; }
-.punti button::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: rgba(251,244,232,.35); transition: background-color .3s var(--ease); }
-.punti button[aria-selected="true"]::before { background: var(--crema); }
-.hero .hero-sotto { color: rgba(251,244,232,.9); margin-top: 22px; }
-.hero .btn.oro { background: var(--crema); color: var(--testo); }
-.hero .btn.vetro { color: var(--crema); background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.42); }
-.hero .hero-luogo { color: rgba(251,244,232,.85); }
-.hero .hero-luogo svg { color: var(--crema); }
-.hero .stato { color: var(--crema); }
-.hero .stato::before { background: rgba(255,255,255,.5); }
-.hero .stato.aperto::before { background: #7CF29A; }
-.hero .servizio { margin: 12px 0 0; text-align: center; color: rgba(251,244,232,.75); }
-
-/* ---------- storia: fondo bruno, testo che si scrive ---------- */
-.storia { background: #1F1612; color: var(--crema); padding: 88px var(--gutter) 0; text-align: center; }
-.storia > * { max-width: 520px; margin-left: auto; margin-right: auto; }
-.storia-micro { font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(251,244,232,.55); margin-bottom: 22px; }
-.storia-testo { font: 400 28px/1.22 var(--elegante); margin-top: 0; margin-bottom: 0; min-height: 5.2em; }
-.storia-testo .cursore { display: inline-block; width: 2px; height: .9em; margin-left: 2px; vertical-align: -.08em; background: var(--crema); animation: lampeggia 1s steps(1) infinite; }
-@keyframes lampeggia { 50% { opacity: 0; } }
-.storia-foto { margin-top: 48px; max-width: none; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%); mask-image: linear-gradient(180deg, transparent 0, #000 28%); }
-.storia-foto img { width: 100%; max-width: 640px; margin: 0 auto; }
-
-/* ---------- vetrina: pizze alternate, girano mentre scorri ---------- */
-.vetrina { list-style: none; margin: 36px 0 0; padding: 0; }
-.vetrina li { position: relative; padding: 0 0 56px; }
-.vetrina .disco-v { position: relative; width: 84%; aspect-ratio: 1; margin-left: -18%; border-radius: 50%;
-  box-shadow: 0 26px 44px -20px rgba(31,22,18,.5); }
-.vetrina li:nth-child(even) .disco-v { margin-left: auto; margin-right: -18%; }
-.vetrina .disco-v img { width: 100%; height: 100%; border-radius: 50%; transform: rotate(var(--giro, 0deg)); will-change: transform; }
-.vetrina .v-testo { margin-top: -14px; position: relative; }
-.vetrina li:nth-child(even) .v-testo { text-align: right; }
-.vetrina .v-sez { font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--sec); }
-.vetrina h3 { font: 400 clamp(44px, 14vw, 64px)/.95 var(--gigante); text-transform: uppercase; color: var(--oro); margin: 8px 0 0; letter-spacing: .005em;
-  padding-bottom: 10px; border-bottom: 1px solid var(--linea-forte); }
-.vetrina .p-desc { margin-top: 12px; font: 400 18px/1.35 var(--elegante); color: var(--sec); }
-.vetrina .riga-prezzo { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
-.vetrina li:nth-child(even) .riga-prezzo { justify-content: flex-end; }
-.vetrina .riga-prezzo b { font: 400 28px/1 var(--gigante); color: var(--testo); }
-.sez-titolo { font: 400 30px/1 var(--gigante); text-transform: uppercase; margin: 24px 0 0; }
-
-/* firme della casa: card chiare */
-.pizza { background: var(--superficie); border-color: var(--linea); box-shadow: 0 1px 0 rgba(31,22,18,.04); }
-.pizza-nome { font: 400 30px/1 var(--gigante); text-transform: uppercase; color: var(--oro); letter-spacing: .005em; }
-.pizza-testo .micro { font-size: 17px; }
-.tondo { background: var(--testo); color: var(--crema); }
-
-/* menù e componenti sul fondo crema */
-.cerca input { background: rgba(31,22,18,.06); }
-.cerca input:focus { background: rgba(31,22,18,.08); }
-.seg-fermo { background: rgba(243,235,221,.9); }
-.seg { background: rgba(31,22,18,.08); }
-.seg-pollice { background: #fff; box-shadow: 0 3px 8px rgba(31,22,18,.12), 0 1px 2px rgba(31,22,18,.08); }
-.p-nome { font-weight: 650; }
-.p-add { background: var(--testo); color: var(--crema); border-color: transparent; }
-.casa { color: var(--oro); }
-.impasti { background: var(--superficie); }
-.locale span { color: #fff; }
-.serate-box { background: var(--superficie); }
-
-/* fogli, scelte, avvisi */
-.velo.su { background: rgba(31,22,18,.45); }
-.maniglia { background: rgba(31,22,18,.2); }
-.chiudi { color: var(--sec); }
-.chiudi svg { background: rgba(251,247,240,.92); color: var(--testo); box-shadow: 0 1px 4px rgba(31,22,18,.18); }
-.foglio { background: var(--superficie); box-shadow: 0 -10px 40px rgba(31,22,18,.18); }
-.f-titolo { font: 400 34px/1 var(--gigante); text-transform: uppercase; letter-spacing: .005em; }
-.f-titolo small { font-family: var(--sans); text-transform: none; }
-.aggiungi-barra { background: rgba(251,247,240,.94); }
-.seg-foglio button[aria-checked="true"] { background: #fff; box-shadow: 0 2px 6px rgba(31,22,18,.12); }
+/* ---------- fogli, configuratore, carrello sul fondo chiaro ---------- */
+.velo.su { background: rgba(22,18,15,.5); }
+.foglio { background: var(--superficie); border-top: 0; box-shadow: 0 -8px 30px rgba(22,18,15,.16); }
+.maniglia { background: rgba(27,24,21,.18); }
+.chiudi { color: var(--testo); }
+.chiudi svg { background: rgba(255,255,255,.94); box-shadow: 0 1px 4px rgba(22,18,15,.2); }
+.f-titolo { font: 400 36px/1.02 var(--serif); letter-spacing: -.01em; }
+.f-titolo small { font: 400 15px var(--sans); color: var(--sec); }
+.f-foto { aspect-ratio: 4 / 3; }
+.f-prezzo { font-weight: 650; }
+.aggiungi-barra { background: rgba(255,255,255,.97); }
+.scelte { background: var(--elevata); }
+.seg-foglio button[aria-checked="true"] { background: #fff; box-shadow: 0 1px 4px rgba(22,18,15,.14); }
 .opt[aria-pressed="true"] { background: var(--testo); color: var(--crema); }
-.opt.giorno[aria-pressed="true"] span { color: rgba(251,244,232,.7); }
-.pr-griglia .opt[aria-pressed="true"] small { color: #F0B9A0; }
-.pr-punti li { background: rgba(31,22,18,.12); }
+.opt.giorno[aria-pressed="true"] span { color: rgba(251,246,236,.72); }
+.pr-griglia .opt[aria-pressed="true"] small { color: #F3B8A8; }
+.pr-griglia .opt small { color: var(--oro); }
+.pr-punti li { background: rgba(27,24,21,.12); }
+.pr-righe button em { color: var(--oro); font-weight: 600; }
 .mancano.scuoti { color: var(--oro); }
-.avviso { background: rgba(31,22,18,.94); color: var(--crema); box-shadow: 0 10px 30px rgba(31,22,18,.3); }
-.chip[aria-pressed="true"] { color: var(--terz); }
-.barra { background: rgba(243,235,221,.86); }
-.marchio { font: italic 400 26px/1 var(--elegante); color: var(--oro); }
-.visore .chiudi svg { background: rgba(255,255,255,.14); }
+.avviso { background: rgba(22,18,15,.95); color: var(--crema); box-shadow: 0 8px 24px rgba(22,18,15,.25); }
+.link-btn { color: var(--oro); }
+.etichetta { color: var(--testo); letter-spacing: .06em; font-size: 12px; }
+/* togli / aggiungi: righe chiare invece di tante caselle */
+.togli { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--superficie); border: 1px solid var(--linea-forte); color: var(--testo); }
+.chip[aria-pressed="true"] { background: var(--elevata); border-color: transparent; color: var(--terz); text-decoration: line-through; }
+.extra-lista { border-radius: var(--r-m); background: var(--elevata); overflow: hidden; }
+.extra { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 14px 0 16px; font-size: 16px; }
+.extra + .extra { border-top: 1px solid var(--linea); }
+.extra span { flex: 1; }
+.extra em { font-style: normal; color: var(--sec); font-size: 15px; font-variant-numeric: tabular-nums; }
+.extra i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--linea-forte); color: var(--testo); transition: background-color .15s var(--ease); }
+.extra i svg { width: 14px; height: 14px; }
+.extra[aria-pressed="true"] i { background: var(--basilico); border-color: var(--basilico); color: #fff; }
+.extra[aria-pressed="true"] span { font-weight: 600; }
+.visore .chiudi svg { background: rgba(255,255,255,.16); box-shadow: none; }
 .visore .chiudi { color: #fff; }
+.visore figcaption { color: rgba(255,255,255,.75); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
@@ -622,6 +528,9 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
   <div class="testata-dentro">
     <a class="logo-top" href="#inizio" aria-label="Spicchio d'Oro, torna su"><img src="img/logo-oro.png" alt="Spicchio d’Oro — pizza · pub · cucina" width="163" height="200"></a>
     <div class="testata-azioni">
+      <a class="testata-link" href="#pizze">Pizze</a>
+      <a class="testata-link" href="#menu">Menù</a>
+      <a class="testata-link" href="#contatti">Dove siamo</a>
       <a class="btn vetro" href="#prenota" data-prenota>Prenota</a>
       <a class="borsa" href="#carrello" data-apri-carrello data-icona-borsa aria-label="Carrello vuoto"><span class="conta" data-conta hidden>0</span></a>
     </div>
@@ -630,122 +539,100 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
 
 <main class="pagina" id="inizio">
 
-  <!-- 1. hero: la giostra delle pizze vere su fondo pieno -->
-  <section class="hero" aria-labelledby="titolo" data-hero>
-    <div class="hero-dentro">
-      <h1 id="titolo">Pizza · Pub · Cucina<span>a Fusignano</span></h1>
-      <div class="giostra" data-giostra aria-roledescription="carosello" aria-label="Le nostre pizze"></div>
-      <div class="hero-info" data-hero-info aria-live="polite"></div>
-      <div class="punti" data-punti role="tablist" aria-label="Scegli la pizza"></div>
-      <p class="hero-sotto">Ordina la tua pizza in pochi tocchi, o prenota il tavolo in un secondo.</p>
+  <!-- 1. hero: le pizze vere, poi nome e le due azioni -->
+  <section class="hero" aria-labelledby="titolo">
+    <div class="mosaico" data-mosaico></div>
+    <div class="hero-testo">
+      <h1 id="titolo">Pizza · Pub · Cucina<span>Forno a legna in Via San Savino 50, Fusignano.</span></h1>
       <div class="hero-cta">
-        <a class="btn oro" href="#menu" data-ordina data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cta-testo">Ordina la tua pizza</span></a>
-        <a class="btn vetro" href="#prenota" data-prenota><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Prenota un tavolo</a>
+        <a class="btn oro" href="#menu" data-ordina data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Ordina online</a>
+        <a class="btn vetro" href="#prenota" data-prenota>Prenota un tavolo</a>
       </div>
-      <p class="hero-luogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Via San Savino 50 · <span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
+      <p class="hero-info"><span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
       <p class="servizio" data-servizio></p>
     </div>
   </section>
 
-  <!-- il locale in due righe vere, scritte una lettera alla volta, poi la facciata -->
-  <section class="storia" aria-labelledby="t-storia">
-    <p class="storia-micro" id="t-storia">Il locale</p>
-    <p class="storia-testo" data-scrivi>Forno a legna acceso dal mercoledì alla domenica, dalle 19 a mezzanotte. Pizza, pub e cucina romagnola in Via San Savino 50, a Fusignano.</p>
-    <div class="storia-foto"><img src="img/hero.jpg" alt="La facciata dello Spicchio d'Oro la sera, con l'insegna accesa e le vetrate illuminate" width="1400" height="1204" loading="lazy" decoding="async"></div>
-  </section>
-
-  <!-- 2. le nostre pizze -->
-  <section class="blocco" id="pizze" aria-labelledby="t-pizze">
-    <div class="appare">
-      <p class="micro">Dal forno a legna</p>
-      <h2 id="t-pizze" class="gigante">Le nostre pizze</h2>
+  <!-- 2. dieci pizze da provare -->
+  <section class="blocco largo-max" id="pizze" aria-labelledby="t-pizze">
+    <div class="titolo-sez">
+      <div>
+        <span class="etichetta-sez">Dal forno a legna</span>
+        <h2 id="t-pizze">Dieci pizze da provare</h2>
+      </div>
+      <a class="link-oro" href="#menu">Tutto il menù <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
-    <ul class="vetrina" data-vetrina></ul>
-    <h3 class="sez-titolo">Le firme della casa</h3>
-    <ul class="pizze appare" data-pizze></ul>
+    <ul class="dieci" data-dieci></ul>
   </section>
-
-  <hr class="filo">
 
   <!-- 3. menù completo -->
-  <section class="blocco" id="menu" aria-labelledby="t-menu">
-    <div class="appare">
-      <p class="micro">Tutto il menù</p>
-      <h2 id="t-menu" class="gigante">Il menù</h2>
+  <section class="blocco largo-max" id="menu" aria-labelledby="t-menu">
+    <div class="menu-testa">
+      <span class="etichetta-sez">Tutto il menù</span>
+      <h2 id="t-menu">Il menù</h2>
       <p class="intro-sez">Tocca un piatto per sceglierlo: impasto, ingredienti da togliere, quantità.</p>
+      <label class="cerca">
+        <span class="sr">Cerca nel menù</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" data-cerca placeholder="Cerca una pizza o un ingrediente" autocomplete="off" enterkeyhint="search">
+      </label>
     </div>
-    <label class="cerca">
-      <span class="sr">Cerca nel menù</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" data-cerca placeholder="Cerca: burrata, porcini, crudo…" autocomplete="off" enterkeyhint="search">
-    </label>
     <div class="seg-fermo"><div class="seg" role="tablist" aria-label="Sezioni del menù" data-seg></div></div>
-    <div data-menu-corpo aria-live="polite"></div>
+    <div class="menu-corpo" data-menu-corpo aria-live="polite"></div>
     <p class="nota-menu">Coperto €<span data-coperto></span>. Per gli allergeni chiedete al personale (Reg. UE 1169/2011).</p>
   </section>
 
-  <hr class="filo">
-
   <!-- 4. cucina -->
-  <section class="blocco" id="cucina" aria-labelledby="t-cucina">
-    <div class="appare">
-      <p class="micro">Non solo pizza</p>
-      <h2 id="t-cucina">La cucina romagnola</h2>
-      <p class="intro-sez">Cappelletti, tagliatelle, il tagliere con lo gnocco fritto fatto in casa.</p>
+  <section class="blocco largo-max" id="cucina" aria-labelledby="t-cucina">
+    <span class="etichetta-sez">Non solo pizza</span>
+    <h2 id="t-cucina">La cucina romagnola</h2>
+    <div class="cucina-griglia">
+      <div class="foto-sez appare"><img src="img/fuoco.jpg" alt="Il fuoco acceso sotto la cappa" style="object-position:50% 62%" loading="lazy" decoding="async"></div>
+      <div>
+        <ul class="piatti cucina" data-cucina></ul>
+        <a class="link-oro" href="#menu" data-vai-menu="cucina">Tutta la cucina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      </div>
     </div>
-    <div class="foto-sez appare"><img src="img/fuoco.jpg" alt="Il fuoco acceso sotto la cappa" style="object-position:50% 62%" loading="lazy" decoding="async"></div>
-    <ul class="piatti cucina" data-cucina></ul>
-    <a class="link-oro" href="#menu" data-vai-menu="cucina">Tutta la cucina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
   </section>
 
-  <hr class="filo">
-
   <!-- 5. il locale -->
-  <section class="blocco" id="locale" aria-labelledby="t-locale">
-    <div class="appare">
-      <p class="micro">Il locale</p>
-      <h2 id="t-locale">Sala, forno, veranda</h2>
-      <p class="intro-sez">Toccate una foto per vederla intera.</p>
-    </div>
-    <ul class="locale appare" data-locale></ul>
+  <section class="blocco largo-max" id="locale" aria-labelledby="t-locale">
+    <span class="etichetta-sez">Il locale</span>
+    <h2 id="t-locale">Sala, forno, veranda</h2>
+    <ul class="locale" data-locale></ul>
   </section>
 
   <!-- 6. serate -->
-  <section class="blocco" id="serate" aria-labelledby="t-serate">
-    <div class="appare">
-      <p class="micro">Serate</p>
-      <h2 id="t-serate">Musica e serate a tema</h2>
-    </div>
-    <div class="serate-box appare" data-serate></div>
+  <section class="blocco largo-max" id="serate" aria-labelledby="t-serate">
+    <span class="etichetta-sez">Serate</span>
+    <h2 id="t-serate">Musica e serate a tema</h2>
+    <div class="serate-box" data-serate></div>
   </section>
-
-  <hr class="filo">
 
   <!-- 7. dove siamo -->
-  <section class="blocco" id="contatti" aria-labelledby="t-dove">
-    <div class="appare">
-      <p class="micro">Dove siamo</p>
-      <h2 id="t-dove">Venite a trovarci</h2>
-      <p class="indirizzo">Via San Savino 50<span>Fusignano (RA)</span></p>
+  <section class="blocco largo-max" id="contatti" aria-labelledby="t-dove">
+    <div class="dove-griglia">
+      <div>
+        <span class="etichetta-sez">Dove siamo</span>
+        <h2 id="t-dove">Venite a trovarci</h2>
+        <p class="indirizzo">Via San Savino 50<span>Fusignano (RA)</span></p>
+        <div class="azioni">
+          <a class="btn oro largo" href="https://www.google.com/maps/search/?api=1&amp;query=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Indicazioni stradali</a>
+          <a class="btn vetro" href="tel:+393275554423">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Chiama</a>
+          <a class="btn vetro" href="https://wa.me/393275554423" target="_blank" rel="noopener" data-icona-wa>WhatsApp</a>
+          <a class="btn vetro largo" href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@spicchiodoro</a>
+        </div>
+        <ul class="orari" data-orari aria-label="Orari di apertura"></ul>
+      </div>
+      <div class="dove-foto"><img src="img/hero.jpg" alt="La facciata dello Spicchio d'Oro la sera, con l'insegna accesa" width="1400" height="1204" loading="lazy" decoding="async"></div>
     </div>
-    <div class="azioni">
-      <a class="btn oro largo" href="https://www.google.com/maps/search/?api=1&amp;query=Spicchio%20d%27Oro%2C%20Via%20San%20Savino%2050%2C%20Fusignano%20RA" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Indicazioni stradali</a>
-      <a class="btn vetro" href="tel:+393275554423">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Chiama</a>
-      <a class="btn vetro" href="https://wa.me/393275554423" target="_blank" rel="noopener" data-icona-wa>WhatsApp</a>
-      <a class="btn vetro largo" href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>@spicchiodoro</a>
-    </div>
-    <ul class="orari" data-orari aria-label="Orari di apertura"></ul>
   </section>
 
-  <!-- FASE 2 «Fatti la tua pizza»: qui andrà la sezione #componi, con il
-       listino in dati.js. Non attiva finché il listino non è confermato. -->
-
   <footer class="piede">
-    <span class="marchio">Spicchio d’Oro</span>
-    <p>Pizza · Pub · Cucina</p>
+    <img src="img/logo-oro.png" alt="Spicchio d’Oro — pizza · pub · cucina" width="163" height="200" loading="lazy">
     <p>Via San Savino 50, Fusignano (RA)</p>
     <p><a href="tel:+393275554423">327 555 4423</a> · <a href="https://www.instagram.com/spicchiodoro/" target="_blank" rel="noopener">Instagram</a></p>
     <p>© <span data-anno></span> Spicchio d’Oro</p>
