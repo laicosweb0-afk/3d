@@ -47,41 +47,34 @@ const ORDINI = {
   orari: ['19:30', '20:00', '20:30', '21:00', '21:30', '22:00'],
 };
 
-/* DIECI PIZZE DA PROVARE — in apertura e nella sezione dopo la hero.
-   `nome`: come nel menù (prezzo e ingredienti si leggono da lì).
-   `foto`: file in img/ (formato 4:5, almeno 1000×1250); null = segnaposto
-   finché non arriva la foto vera. `tinta`: colore del segnaposto.
-   `forma`: 'grande' o 'larga' per variare l'impaginazione, vuoto = normale.
-   Le prime quattro con la foto compongono l'apertura. */
-const PIZZE_SCELTE = [
-  { nome: 'Oasi',              foto: 'foto/oasi.webp',        alt: 'La Oasi: crema di basilico, crudo, bufala e datterini', forma: 'grande' },
-  { nome: 'Nocina',            foto: 'foto/nocina.webp',      alt: 'La Nocina: crudo di Parma, burrata e noci' },
-  { nome: 'Fico d’oro',        foto: 'foto/fico-doro.webp',   alt: 'La Fico d’oro: crema di fichi, crudo e squacquerone' },
-  { nome: 'Regina',            foto: 'foto/regina.webp',      alt: 'La Regina con la burrata, davanti al forno a legna', forma: 'larga' },
-  { nome: 'Vegetariana',       foto: 'foto/vegetariana.webp', alt: 'La Vegetariana con le verdure al forno' },
-  { nome: 'Spicchio d’oro',    foto: null, tinta: '#EFE0C2' },
-  { nome: 'San Savino',        foto: null, tinta: '#E3E9D6' },
-  { nome: 'Focosa',            foto: null, tinta: '#F2DDD3' },
-  { nome: 'Delizia',           foto: null, tinta: '#E6ECDC' },
-  { nome: 'Wurstel e patatine', foto: null, tinta: '#F3E6CB' },
+/* LE NOSTRE PIZZE — i nomi come sono nel menù. `foto` facoltativa (in img/). */
+const PIZZE_FIRMA = [
+  { nome: 'Spicchio d’oro', foto: ['forno.jpg', 'Una pizza appena uscita dal forno a legna', '50% 72%'] },
+  { nome: 'San Savino' },
+  { nome: 'Nocina', foto: ['pizze/nocina.jpg', 'La Nocina: crudo di Parma, burrata e noci', '50% 50%'] },
+  { nome: 'Focosa' },
 ];
 
-/* FOTO DEI PIATTI — foto vere dello Spicchio, solo dove il piatto è riconoscibile
-   con certezza. Si vedono nel menù e nella scheda. */
+/* FOTO DEI PIATTI — foto vere dello Spicchio (galleria), solo dove la pizza è riconoscibile
+   con certezza dagli ingredienti del menù. Si vedono nella scheda prodotto. */
 const FOTO_PIATTI = [
+  { nome: 'Oasi', foto: ['pizze/oasi.jpg', 'La Oasi: crema di basilico, crudo, bufala e datterini', '50% 50%'] },
+  { nome: 'Regina', foto: ['pizze/regina.jpg', 'La Regina con la burrata, davanti al forno', '50% 60%'] },
+  { nome: 'Fico d’oro', foto: ['pizze/fico-doro.jpg', 'La Fico d’oro: crema di fichi, crudo e squacquerone', '50% 50%'] },
+  { nome: 'Vegetariana', foto: ['pizze/vegetariana.jpg', 'La Vegetariana con le verdure al forno', '50% 50%'] },
   { nome: 'Sbriciol’Oro', foto: ['pizze/sbricioloro.jpg', 'La Sbriciol’Oro: Nutella, granella di nocciole e zucchero a velo', '50% 50%'] },
 ];
 
-/* INGREDIENTI EXTRA — si aggiungono nella scheda di pizze e burger.
-   Vuoto finché il locale non conferma ingredienti e prezzi: la sezione
-   «Aggiungi ingredienti» compare da sola appena la lista ha delle voci.
-   Formato: ['Nome', 'prezzo'], es. ['Mozzarella', '1,50'] — solo prezzi veri. */
-const AGGIUNTE = {
-  pizze: [],
-  burger: [],
-};
-
 /* CUCINA — i piatti mostrati nella sezione, presi dal menù. */
+/* TONDI — le pizze vere ritagliate in tondo (stesse foto, solo il bordo),
+   per la giostra in apertura e la vetrina. `colore`: lo sfondo della giostra. */
+const TONDI = [
+  { nome: 'Nocina', img: 'tondi/nocina.webp', colore: '#C9851F' },
+  { nome: 'Oasi', img: 'tondi/oasi.webp', colore: '#4B6631' },
+  { nome: 'Fico d’oro', img: 'tondi/fico-doro.webp', colore: '#9B2230' },
+  { nome: 'Vegetariana', img: 'tondi/vegetariana.webp', colore: '#BF5128' },
+];
+
 const CUCINA_SCELTA = ['Cappelletti', 'Tagliatelle', 'Garganelli alla zingara', 'Tagliere rustico'];
 
 /* IL LOCALE — foto, didascalia, inquadratura. */
