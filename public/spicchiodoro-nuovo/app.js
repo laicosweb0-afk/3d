@@ -715,7 +715,6 @@ function montaGiostra() {
     const t = VOCI_TONDI[i], [n, d, p] = t.v.p;
     giri.forEach((g, k) => { g.classList.toggle('attivo', k === i); g.setAttribute('aria-hidden', k !== i); g.inert = k !== i; });
     bottoni.forEach((b, k) => b.setAttribute('aria-selected', k === i));
-    sez.style.setProperty('--fondo', t.colore);
     info.innerHTML = `<p>${esc(d)}</p><div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div>`;
   }
   const ferma = () => { clearInterval(timer); timer = null; };
@@ -736,20 +735,29 @@ function montaGiostra() {
 
 function montaVetrina() {
   const el = $('[data-vetrina]'); if (!el) return;
-  el.innerHTML = VOCI_TONDI.map((t) => {
-    const [n, d, p] = t.v.p;
-    return `<li><div class="disco-v"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="1400" height="1400" loading="lazy" decoding="async"></div>
-      <div class="v-testo"><span class="v-sez">${esc(t.v.sezione)}</span><h3>${esc(n)}</h3><p class="p-desc">${esc(d)}</p>
-      <div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div></div></li>`;
+  const tot = String(VOCI_TONDI.length).padStart(2, '0');
+  el.innerHTML = VOCI_TONDI.map((t, i) => {
+    const [n, d, p] = t.v.p, num = String(i + 1).padStart(2, '0');
+    // il nome scritto tutto attorno al tondo, due volte, con la sezione in mezzo
+    const giro = `<tspan>${esc(n)}</tspan><tspan class="tenue"> · ${esc(t.v.sezione)} · </tspan>`;
+    return `<li><div class="disco-v">
+        <svg class="anello" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="anello${i}" d="M 50 50 m -46.5 0 a 46.5 46.5 0 1 1 93 0 a 46.5 46.5 0 1 1 -93 0"/></defs>
+          <text><textPath href="#anello${i}" textLength="290" lengthAdjust="spacing">${giro}${giro}</textPath></text></svg>
+        <img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="1400" height="1400" loading="lazy" decoding="async"></div>
+      <div class="v-testo"><span class="v-num" aria-hidden="true">${num}/${tot}</span>
+        <div class="v-corpo"><span class="v-sez">${esc(t.v.sezione)}</span><h3>${esc(n)}</h3><p class="p-desc">${esc(d)}</p>
+        <div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div></div></div></li>`;
   }).join('');
   if (riduci()) return;
-  // le pizze girano mentre si scorre, una in un verso e una nell'altro
-  const imgs = $$('img', el); let inCorso = false;
+  // mentre si scorre la pizza gira in un verso e la scritta attorno nell'altro
+  const dischi = $$('.disco-v', el); let inCorso = false;
   const gira = () => {
     inCorso = false; const h = innerHeight;
-    imgs.forEach((im, i) => {
-      const r = im.getBoundingClientRect(); if (r.bottom < -50 || r.top > h + 50) return;
-      im.style.setProperty('--giro', `${((r.top + r.height / 2 - h / 2) / h) * (i % 2 ? -140 : 140)}deg`);
+    dischi.forEach((dv, i) => {
+      const r = dv.getBoundingClientRect(); if (r.bottom < -50 || r.top > h + 50) return;
+      const k = (r.top + r.height / 2 - h / 2) / h, v = i % 2 ? -1 : 1;
+      dv.style.setProperty('--giro', `${k * 140 * v}deg`);
+      dv.style.setProperty('--anello', `${k * -60 * v}deg`);
     });
   };
   addEventListener('scroll', () => { if (!inCorso) { inCorso = true; requestAnimationFrame(gira); } }, { passive: true });

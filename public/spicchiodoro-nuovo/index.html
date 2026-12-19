@@ -480,10 +480,11 @@ body { background: var(--nero); }
 /* le pizze che escono dal bordo non devono allargare la pagina */
 .pagina { overflow-x: clip; }
 .testata { background: transparent; }
-.testata.piena { background: rgba(243, 235, 221, .86); }
+.testata.piena { background: rgba(21, 16, 12, .86); border-bottom-color: rgba(251,244,232,.1); }
+.testata.piena .borsa { color: var(--crema); }
 .testata:not(.piena) .btn.vetro { color: var(--crema); background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
 .testata:not(.piena) .borsa { color: var(--crema); }
-.testata.piena .btn.vetro { background: rgba(31,22,18,.06); border-color: var(--linea); }
+.testata.piena .btn.vetro { color: var(--crema); background: rgba(255,255,255,.08); border-color: rgba(251,244,232,.3); }
 .conta { color: #fff; }
 
 .btn.oro { background: var(--oro); color: #fff; }
@@ -524,8 +525,8 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
 .hero-pizza img { position: relative; width: 100%; height: 100%; animation: gira 70s linear infinite; }
 
 /* ---------- giostra: le pizze che girano, su fondo scuro con un riflesso caldo ---------- */
-.giro-sez { --fondo: #C9851F; position: relative; color: var(--crema); overflow: hidden;
-  background: radial-gradient(90% 55% at 50% 52%, color-mix(in srgb, var(--fondo) 26%, transparent) 0, transparent 70%), #15100C;
+.giro-sez { --fondo: #B5782A; position: relative; color: var(--crema); overflow: hidden;
+  background: radial-gradient(90% 55% at 50% 52%, color-mix(in srgb, var(--fondo) 16%, transparent) 0, transparent 70%), #15100C;
   padding: 70px 0 44px; scroll-margin-top: 56px; }
 .giro-dentro { position: relative; max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
 .giro-testa { text-align: center; }
@@ -563,32 +564,43 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
 .giro-menu .btn { color: var(--crema); background: rgba(255,255,255,.07); border: 1px solid rgba(251,244,232,.28); min-height: 48px; }
 
 /* ---------- storia: fondo bruno, testo che si scrive ---------- */
-.storia { background: #1F1612; color: var(--crema); padding: 88px var(--gutter) 0; text-align: center; }
+.storia { background: #15100C; color: var(--crema); padding: 64px var(--gutter) 72px; text-align: center; }
 .storia > * { max-width: 520px; margin-left: auto; margin-right: auto; }
 .storia-micro { font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(251,244,232,.55); margin-bottom: 22px; }
 .storia-testo { font: 400 28px/1.22 var(--elegante); margin-top: 0; margin-bottom: 0; min-height: 5.2em; }
 .storia-testo .cursore { display: inline-block; width: 2px; height: .9em; margin-left: 2px; vertical-align: -.08em; background: var(--crema); animation: lampeggia 1s steps(1) infinite; }
 @keyframes lampeggia { 50% { opacity: 0; } }
-.storia-foto { margin-top: 48px; max-width: none; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter));
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 28%); mask-image: linear-gradient(180deg, transparent 0, #000 28%); }
-.storia-foto img { width: 100%; max-width: 640px; margin: 0 auto; }
 
-/* ---------- vetrina: pizze alternate, girano mentre scorri ---------- */
-.vetrina { list-style: none; margin: 36px 0 0; padding: 0; }
-.vetrina li { position: relative; padding: 0 0 56px; }
-.vetrina .disco-v { position: relative; width: 84%; aspect-ratio: 1; margin-left: -18%; border-radius: 50%;
-  box-shadow: 0 26px 44px -20px rgba(31,22,18,.5); }
-.vetrina li:nth-child(even) .disco-v { margin-left: auto; margin-right: -18%; }
-.vetrina .disco-v img { width: 100%; height: 100%; border-radius: 50%; transform: rotate(var(--giro, 0deg)); will-change: transform; }
-.vetrina .v-testo { margin-top: -14px; position: relative; }
-.vetrina li:nth-child(even) .v-testo { text-align: right; }
-.vetrina .v-sez { font: 600 11px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--sec); }
-.vetrina h3 { font: 400 clamp(44px, 14vw, 64px)/.95 var(--gigante); text-transform: uppercase; color: var(--oro); margin: 8px 0 0; letter-spacing: .005em;
-  padding-bottom: 10px; border-bottom: 1px solid var(--linea-forte); }
-.vetrina .p-desc { margin-top: 12px; font: 400 18px/1.35 var(--elegante); color: var(--sec); }
-.vetrina .riga-prezzo { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+/* ---------- vetrina: fondo scuro, il nome gira attorno alla pizza, il resto scritto a lato ---------- */
+.vetrina-sez { background: #15100C; color: var(--crema); padding: 8px var(--gutter) 40px; overflow: hidden; scroll-margin-top: 56px; }
+.vetrina-sez .v-testa { text-align: center; padding-bottom: 6px; }
+.vetrina-sez .v-testa .micro { color: rgba(251,244,232,.6); }
+.vetrina-sez h2.gigante { color: var(--crema); }
+.vetrina { list-style: none; margin: 24px auto 0; padding: 0; max-width: 560px; }
+.vetrina li { position: relative; padding: 0 0 72px; }
+.vetrina .disco-v { position: relative; width: 96%; aspect-ratio: 1; margin-left: -14%; }
+.vetrina li:nth-child(even) .disco-v { margin-left: auto; margin-right: -14%; }
+.vetrina .disco-v::before { content: ""; position: absolute; inset: 11%; border-radius: 50%;
+  box-shadow: 0 40px 70px -18px rgba(0,0,0,.85), 0 0 120px -10px rgba(181,120,42,.16); }
+.vetrina .disco-v img { position: absolute; inset: 9%; width: 82%; height: 82%; transform: rotate(var(--giro, 0deg)); will-change: transform; }
+.vetrina .anello { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: rotate(var(--anello, 0deg)); will-change: transform; }
+.vetrina .anello text { font: 400 4.1px/1 var(--gigante); letter-spacing: .32px; text-transform: uppercase; fill: rgba(251,244,232,.82); }
+.vetrina .anello .tenue { fill: rgba(251,244,232,.34); }
+.vetrina .v-testo { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; margin-top: 6px; }
+.vetrina .v-num { font: 400 15px/1 var(--gigante); letter-spacing: .08em; color: rgba(251,244,232,.45); padding-top: 9px; border-top: 1px solid rgba(251,244,232,.5); align-self: start; }
+.vetrina .v-corpo { border-top: 1px solid rgba(251,244,232,.18); padding-top: 8px; }
+.vetrina .v-sez { display: block; font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: rgba(251,244,232,.5); }
+.vetrina h3 { font: 400 clamp(46px, 14.5vw, 68px)/.92 var(--gigante); text-transform: uppercase; color: var(--crema); margin: 10px 0 0; letter-spacing: .01em; }
+.vetrina .p-desc { margin-top: 12px; font: 400 18px/1.38 var(--elegante); color: rgba(251,244,232,.72); max-width: 30ch; }
+.vetrina .riga-prezzo { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+.vetrina .riga-prezzo b { font: 400 30px/1 var(--gigante); color: var(--crema); }
+.vetrina li:nth-child(even) .v-testo { grid-template-columns: 1fr auto; }
+.vetrina li:nth-child(even) .v-num { order: 2; }
+.vetrina li:nth-child(even) .v-corpo { text-align: right; }
+.vetrina li:nth-child(even) .p-desc { margin-left: auto; }
 .vetrina li:nth-child(even) .riga-prezzo { justify-content: flex-end; }
-.vetrina .riga-prezzo b { font: 400 28px/1 var(--gigante); color: var(--testo); }
+.vetrina-sez .pillola { background: var(--crema); color: var(--testo); }
+.vetrina-sez .pillola i { background: var(--testo); color: var(--crema); }
 .sez-titolo { font: 400 30px/1 var(--gigante); text-transform: uppercase; margin: 24px 0 0; }
 
 /* firme della casa: card chiare */
@@ -627,7 +639,8 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
 .mancano.scuoti { color: var(--oro); }
 .avviso { background: rgba(31,22,18,.94); color: var(--crema); box-shadow: 0 10px 30px rgba(31,22,18,.3); }
 .chip[aria-pressed="true"] { color: var(--terz); }
-.barra { background: rgba(243,235,221,.86); }
+.barra { background: rgba(21,16,12,.88); border-top-color: rgba(251,244,232,.1); }
+.barra .btn:not(.oro) { color: var(--crema); background: rgba(255,255,255,.07); border-color: rgba(251,244,232,.28); }
 .marchio { font: italic 400 26px/1 var(--elegante); color: var(--oro); }
 .visore .chiudi svg { background: rgba(255,255,255,.14); }
 .visore .chiudi { color: #fff; }
@@ -681,21 +694,23 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
     </div>
   </section>
 
-  <!-- il locale in due righe vere, scritte una lettera alla volta, poi la facciata -->
+  <!-- il locale in due righe vere, scritte una lettera alla volta -->
   <section class="storia" aria-labelledby="t-storia">
     <p class="storia-micro" id="t-storia">Il locale</p>
     <p class="storia-testo" data-scrivi>Forno a legna acceso dal mercoledì alla domenica, dalle 19 a mezzanotte. Pizza, pub e cucina romagnola in Via San Savino 50, a Fusignano.</p>
-    <div class="storia-foto"><img src="img/hero.jpg" alt="La facciata dello Spicchio d'Oro la sera, con l'insegna accesa e le vetrate illuminate" width="1400" height="1204" loading="lazy" decoding="async"></div>
   </section>
 
-  <!-- 2. le nostre pizze -->
-  <section class="blocco" id="pizze" aria-labelledby="t-pizze">
-    <div class="appare">
+  <!-- 2. le nostre pizze: fondo scuro, una alla volta -->
+  <section class="vetrina-sez" id="pizze" aria-labelledby="t-pizze">
+    <div class="v-testa appare">
       <p class="micro">Dal forno a legna</p>
       <h2 id="t-pizze" class="gigante">Le nostre pizze</h2>
     </div>
     <ul class="vetrina" data-vetrina></ul>
-    <h3 class="sez-titolo">Le firme della casa</h3>
+  </section>
+
+  <section class="blocco" aria-labelledby="t-firme">
+    <h3 class="sez-titolo" id="t-firme">Le firme della casa</h3>
     <ul class="pizze appare" data-pizze></ul>
   </section>
 
