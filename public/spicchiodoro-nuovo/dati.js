@@ -66,13 +66,18 @@ const FOTO_PIATTI = [
 ];
 
 /* CUCINA — i piatti mostrati nella sezione, presi dal menù. */
-/* TONDI — le pizze vere ritagliate in tondo (stesse foto, solo il bordo),
-   per la giostra in apertura e la vetrina. `colore`: lo sfondo della giostra. */
+/* TONDI — le pizze in alta risoluzione, scontornate (rifatte con l'IA partendo dalle
+   foto vere dello Spicchio: stessi ingredienti, stessa luce, stesso tondo).
+   Girano nella giostra «Le nostre pizze» e nella vetrina.
+   `colore`: il riflesso caldo dietro la pizza. Il nome deve essere quello del menù. */
 const TONDI = [
-  { nome: 'Nocina', img: 'tondi/nocina.webp', colore: '#C9851F' },
-  { nome: 'Oasi', img: 'tondi/oasi.webp', colore: '#4B6631' },
-  { nome: 'Fico d’oro', img: 'tondi/fico-doro.webp', colore: '#9B2230' },
-  { nome: 'Vegetariana', img: 'tondi/vegetariana.webp', colore: '#BF5128' },
+  { nome: 'Nocina', img: 'pizze-hd/nocina.webp', colore: '#C9851F' },
+  { nome: 'Delizia', img: 'pizze-hd/delizia.webp', colore: '#C2566B' },
+  { nome: 'Oasi', img: 'pizze-hd/oasi.webp', colore: '#6E8A3A' },
+  { nome: 'Fico d’oro', img: 'pizze-hd/fico-doro.webp', colore: '#9B2230' },
+  { nome: 'Regina', img: 'pizze-hd/regina.webp', colore: '#C8452E' },
+  { nome: 'Vegetariana', img: 'pizze-hd/vegetariana.webp', colore: '#BF5128' },
+  { nome: 'Sbriciol’Oro', img: 'pizze-hd/sbricioloro.webp', colore: '#7A4A2A' },
 ];
 
 const CUCINA_SCELTA = ['Cappelletti', 'Tagliatelle', 'Garganelli alla zingara', 'Tagliere rustico'];

@@ -179,6 +179,10 @@ function montaMenu() {
   mostra();
   return (id) => { attiva = id; cerca.value = ''; mostra(); };
 }
+function vaiAllaGiostra() {
+  const el = $('#ordina'); if (!el) return vaiAlMenu();
+  scrollTo({ top: el.getBoundingClientRect().top + scrollY - 56, behavior: riduci() ? 'auto' : 'smooth' });
+}
 function vaiAlMenu() {
   const top = $('#menu').getBoundingClientRect().top + scrollY - 68;
   scrollTo({ top, behavior: riduci() ? 'auto' : 'smooth' });
@@ -589,7 +593,7 @@ function apriPrenota({ serata = null } = {}) {
   if (serata && !giorni.some((g) => +g === +serata.giorno)) { giorni.push(serata.giorno); giorni.sort((a, b) => a - b); }
   const st = { persone: null, giorno: serata ? serata.giorno : null, ora: null, nome: '', nota: '', serata };
   const oggi = oggi0(), domani = new Date(oggi); domani.setDate(oggi.getDate() + 1);
-  const PASSI = 4; // persone, giorno, ora, nome — poi il riepilogo
+  const PASSI = 4; // giorno, ora, persone, nome — poi il riepilogo
   let passo = 0;
   const f = foglio(`<div class="pr-testa">
       <button type="button" class="pr-indietro" data-indietro aria-label="Passo precedente" hidden>${INDIETRO}</button>
@@ -603,18 +607,18 @@ function apriPrenota({ serata = null } = {}) {
   const bottone = (campo, v, dentro, scelto) => `<button type="button" class="opt" data-campo="${campo}" data-v="${v}" aria-pressed="${scelto}">${dentro}</button>`;
 
   const viste = [
-    () => `${testa(1, 'Quanti siete?')}
-      <div class="pr-griglia" role="group" aria-label="Persone">${INFO.persone.map((p) => bottone('persone', p, p, p === st.persone)).join('')}</div>
-      <p class="f-nota">Per gruppi più numerosi o feste, scrivici pure: ci organizziamo.</p>`,
-    () => `${testa(2, 'Che giorno?')}
+    () => `${testa(1, 'Che giorno?')}
       <div class="pr-griglia" role="group" aria-label="Giorno">${giorni.map((g) => {
         const sr = st.serata && +st.serata.giorno === +g;
         return `<button type="button" class="opt giorno" data-campo="giorno" data-v="${+g}" aria-pressed="${!!st.giorno && +g === +st.giorno}"><span>${giornoBreve(g)}</span><b>${g.getDate()} ${MESI_BREVI[g.getMonth()]}</b>${sr ? '<small>Serata</small>' : ''}</button>`;
       }).join('')}</div>
       <p class="f-nota">Siamo aperti ${INFO.giorniAperti.length === 5 ? 'dal mercoledì alla domenica' : 'nei giorni indicati'}, dalle ${INFO.apre} alle ${INFO.chiude}.</p>`,
-    () => `${testa(3, 'A che ora?')}
+    () => `${testa(2, 'A che ora?')}
       <p class="f-desc" style="margin:-12px 0 20px">${esc(esteso(st.giorno))}</p>
       <div class="pr-griglia" role="group" aria-label="Ora">${orariTavolo(st.giorno).map((o) => bottone('ora', o, o, o === st.ora)).join('')}</div>`,
+    () => `${testa(3, 'Quanti siete?')}
+      <div class="pr-griglia" role="group" aria-label="Persone">${INFO.persone.map((p) => bottone('persone', p, p, p === st.persone)).join('')}</div>
+      <p class="f-nota">Per gruppi più numerosi o feste, scrivici pure: ci organizziamo.</p>`,
     () => `${testa(4, 'A nome di chi?')}
       <div class="pr-campi">
         <div><label class="etichetta" for="pr-nome">Nome</label><input class="campo" id="pr-nome" value="${esc(st.nome)}" placeholder="Nome e cognome" autocomplete="name" maxlength="60" enterkeyhint="next"></div>
@@ -623,12 +627,12 @@ function apriPrenota({ serata = null } = {}) {
       <button type="button" class="btn oro largo pr-avanti" data-avanti${st.nome.trim() ? '' : ' disabled'}>Continua</button>`,
     () => `<p class="micro oro">Prenota un tavolo</p><h2 class="f-titolo" tabindex="-1">Tutto giusto?</h2>
       <ul class="pr-righe">
-        <li><button type="button" data-vai="0"><span>Persone</span><b>${persTesto()}</b><em>Modifica</em></button></li>
-        <li><button type="button" data-vai="1"><span>Giorno</span><b>${esc(esteso(st.giorno))}</b><em>Modifica</em></button></li>
-        <li><button type="button" data-vai="2"><span>Ora</span><b>${st.ora}</b><em>Modifica</em></button></li>
+        <li><button type="button" data-vai="0"><span>Giorno</span><b>${esc(esteso(st.giorno))}</b><em>Modifica</em></button></li>
+        <li><button type="button" data-vai="1"><span>Ora</span><b>${st.ora}</b><em>Modifica</em></button></li>
+        <li><button type="button" data-vai="2"><span>Persone</span><b>${persTesto()}</b><em>Modifica</em></button></li>
         <li><button type="button" data-vai="3"><span>Nome</span><b>${esc(st.nome.trim())}</b><em>Modifica</em></button></li>
         ${st.nota.trim() ? `<li><button type="button" data-vai="3"><span>Note</span><b>${esc(st.nota.trim())}</b><em>Modifica</em></button></li>` : ''}
-        ${st.serata ? `<li><button type="button" data-vai="1"><span>Serata</span><b>${esc(st.serata.titolo)}</b><em>Modifica</em></button></li>` : ''}
+        ${st.serata ? `<li><button type="button" data-vai="0"><span>Serata</span><b>${esc(st.serata.titolo)}</b><em>Modifica</em></button></li>` : ''}
       </ul>
       <a class="btn oro largo" data-wa href="${linkWa()}" target="_blank" rel="noopener">${SVG.wa} Invia su WhatsApp</a>
       <p class="f-nota">Si apre WhatsApp con il messaggio già scritto: premi invia. Il tavolo è confermato quando ti rispondiamo. Nessun dato viene salvato sul sito.<br>Preferisci chiamare? <a href="tel:${INFO.tel}">${INFO.telVisibile}</a></p>`,
@@ -694,13 +698,13 @@ const pillola = (v) => `<button type="button" class="pillola" data-prodotto="${v
 
 function montaGiostra() {
   const el = $('[data-giostra]'); if (!el || !VOCI_TONDI.length) return;
-  const hero = $('[data-hero]'), info = $('[data-hero-info]'), punti = $('[data-punti]'), meta = $('meta[name="theme-color"]');
+  const sez = $('[data-giro-sez]'), info = $('[data-hero-info]'), punti = $('[data-punti]');
   el.innerHTML = VOCI_TONDI.map((t, i) => {
     const n = t.v.p[0];
     return `<div class="giro" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} di ${VOCI_TONDI.length}: ${esc(n)}">
       <svg viewBox="0 0 400 408" aria-hidden="true"><defs><path id="arco${i}" d="M 42 228 A 158 158 0 0 1 358 228"/></defs>
         <g class="nome-arco"><text text-anchor="middle"><textPath href="#arco${i}" startOffset="50%">${esc(n.toUpperCase())}</textPath></text></g></svg>
-      <div class="disco"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="640" height="640"${i ? ' loading="lazy"' : ' fetchpriority="high"'} draggable="false">
+      <div class="disco"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="1400" height="1400"${i ? ' loading="lazy"' : ''} decoding="async" draggable="false">
         <button type="button" data-prodotto="${t.v.id}" aria-label="${esc(n)}: apri la scheda"></button></div></div>`;
   }).join('');
   punti.innerHTML = VOCI_TONDI.map((t, i) => `<button type="button" role="tab" data-punto="${i}" aria-label="${esc(t.v.p[0])}"></button>`).join('');
@@ -711,8 +715,7 @@ function montaGiostra() {
     const t = VOCI_TONDI[i], [n, d, p] = t.v.p;
     giri.forEach((g, k) => { g.classList.toggle('attivo', k === i); g.setAttribute('aria-hidden', k !== i); g.inert = k !== i; });
     bottoni.forEach((b, k) => b.setAttribute('aria-selected', k === i));
-    hero.style.setProperty('--fondo', t.colore);
-    if (meta) meta.content = t.colore;
+    sez.style.setProperty('--fondo', t.colore);
     info.innerHTML = `<p>${esc(d)}</p><div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div>`;
   }
   const ferma = () => { clearInterval(timer); timer = null; };
@@ -735,7 +738,7 @@ function montaVetrina() {
   const el = $('[data-vetrina]'); if (!el) return;
   el.innerHTML = VOCI_TONDI.map((t) => {
     const [n, d, p] = t.v.p;
-    return `<li><div class="disco-v"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="640" height="640" loading="lazy" decoding="async"></div>
+    return `<li><div class="disco-v"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="1400" height="1400" loading="lazy" decoding="async"></div>
       <div class="v-testo"><span class="v-sez">${esc(t.v.sezione)}</span><h3>${esc(n)}</h3><p class="p-desc">${esc(d)}</p>
       <div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div></div></li>`;
   }).join('');
@@ -813,6 +816,8 @@ document.addEventListener('click', (e) => {
   if (c) { e.preventDefault(); tocco(); apriCarrello(); return; }
   const b = e.target.closest('[data-barra-principale]');
   if (b) { e.preventDefault(); tocco(); if (b.dataset.azione === 'carrello') apriCarrello(); else vaiAlMenu(); return; }
+  const g = e.target.closest('[data-vai-giostra]');
+  if (g) { e.preventDefault(); tocco(); vaiAllaGiostra(); return; }
   const o = e.target.closest('[data-ordina]');
   if (o) { e.preventDefault(); tocco(); vaiAlMenu(); return; }
   const m = e.target.closest('[data-vai-menu]');
@@ -840,5 +845,5 @@ addEventListener('storage', (e) => {
 // link diretti, per Instagram o un QR: #prenota, #ordina, #carrello
 if (location.hash === '#prenota') apriPrenota();
 if (location.hash === '#carrello') apriCarrello();
-if (location.hash === '#ordina') setTimeout(vaiAlMenu, 100);
+if (location.hash === '#ordina') setTimeout(vaiAllaGiostra, 100);
 })();

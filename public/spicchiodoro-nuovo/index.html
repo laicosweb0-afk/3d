@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C9851F">
+<meta name="theme-color" content="#15100C">
 <meta name="color-scheme" content="light">
 <meta name="robots" content="noindex, nofollow">
 <title>Spicchio d'Oro — Pizza · Pub · Cucina a Fusignano</title>
@@ -498,47 +498,69 @@ h2 { font-weight: 700; }
 h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transform: uppercase; letter-spacing: -.005em; color: var(--testo); }
 .intro-sez { color: var(--sec); }
 
-/* ---------- hero: fondo pieno che cambia con la pizza ---------- */
-.hero { --fondo: #C9851F; background: var(--fondo); color: var(--crema); transition: background-color .9s var(--ease); overflow: hidden;
-  padding: calc(72px + env(safe-area-inset-top, 0px)) 0 34px; }
-.hero-dentro { max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
-.hero h1 { font: 400 clamp(30px, calc((100vw - 2 * var(--gutter)) / 7.6), 50px)/1 var(--elegante); color: var(--crema); white-space: nowrap; letter-spacing: -.01em; }
-.hero h1 span { color: rgba(251,244,232,.78); font-style: italic; font-weight: 400; font-size: .62em; margin-top: .2em; }
-.giostra { position: relative; margin: 6px calc(-1 * var(--gutter)) 0; aspect-ratio: 1 / 1.02; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+/* ---------- hero: benvenuto, logo grande, due tasti; sotto spunta una pizza che gira ---------- */
+.hero { --fondo: #C9851F; position: relative; overflow: hidden; color: var(--crema); text-align: center;
+  background: radial-gradient(120% 70% at 50% 108%, color-mix(in srgb, var(--fondo) 30%, transparent) 0, transparent 60%), #15100C;
+  padding: calc(76px + env(safe-area-inset-top, 0px)) 0 0; }
+.testata .logo-top { transition: opacity .4s var(--ease); }
+.testata:not(.piena) .logo-top { opacity: 0; pointer-events: none; }
+.hero-dentro { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
+.hero h1 { margin: 0; font: italic 400 clamp(24px, 7vw, 32px)/1 var(--elegante); color: rgba(251,244,232,.82); letter-spacing: .005em; white-space: normal; }
+.hero h1 img { display: block; width: min(56vw, 232px); height: auto; margin: 18px auto 0; }
+.hero .hero-sotto { color: rgba(251,244,232,.78); margin: 22px auto 0; }
+.hero .hero-cta { margin-top: 26px; }
+.hero .btn.oro { background: var(--crema); color: var(--testo); }
+.hero .btn.vetro { color: var(--crema); background: rgba(255,255,255,.07); border-color: rgba(251,244,232,.32); }
+.hero .btn.spento { color: rgba(251,244,232,.6); background: rgba(255,255,255,.04); border-color: rgba(251,244,232,.14); }
+.hero .btn.spento small { color: rgba(251,244,232,.5); }
+.hero .hero-luogo { color: rgba(251,244,232,.7); }
+.hero .hero-luogo svg { color: rgba(251,244,232,.7); }
+.hero .stato { color: rgba(251,244,232,.85); }
+.hero .stato::before { background: rgba(255,255,255,.4); }
+.hero .stato.aperto::before { background: #7CF29A; }
+.hero .servizio { margin: 10px 0 0; text-align: center; color: rgba(251,244,232,.6); }
+.hero-pizza { position: relative; width: min(118vw, 620px); aspect-ratio: 1; margin: 34px 0 calc(-1 * min(118vw, 620px) * .52) 50%; translate: -50% 0; pointer-events: none; }
+.hero-pizza::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; box-shadow: 0 -30px 90px -20px color-mix(in srgb, var(--fondo) 55%, transparent); }
+.hero-pizza img { position: relative; width: 100%; height: 100%; animation: gira 70s linear infinite; }
+
+/* ---------- giostra: le pizze che girano, su fondo scuro con un riflesso caldo ---------- */
+.giro-sez { --fondo: #C9851F; position: relative; color: var(--crema); overflow: hidden;
+  background: radial-gradient(90% 55% at 50% 52%, color-mix(in srgb, var(--fondo) 26%, transparent) 0, transparent 70%), #15100C;
+  padding: 70px 0 44px; scroll-margin-top: 56px; }
+.giro-dentro { position: relative; max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
+.giro-testa { text-align: center; }
+.giro-testa .micro { color: rgba(251,244,232,.62); }
+.giro-testa h2 { font: 400 clamp(38px, 11.5vw, 64px)/.92 var(--gigante); text-transform: uppercase; color: var(--crema); margin: 8px 0 0; letter-spacing: -.005em; }
+.giostra { position: relative; margin: 2px calc(-1 * var(--gutter)) 0; aspect-ratio: 1 / 1.02; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .giro { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
 .giro.attivo { opacity: 1; pointer-events: auto; }
 .giro svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.giro text { font: 400 64px var(--gigante); fill: var(--crema); letter-spacing: 1px; text-transform: uppercase; }
+.giro text { font: 400 58px var(--gigante); fill: var(--crema); letter-spacing: 1px; text-transform: uppercase; }
 .giro .nome-arco { transform-origin: 200px 228px; transform: rotate(-14deg); transition: transform 1s var(--ease-ios); }
 .giro.attivo .nome-arco { transform: none; }
-.disco { position: absolute; left: 50%; top: 56%; width: 72%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
-  box-shadow: 0 30px 50px -18px rgba(0,0,0,.45), 0 8px 16px -8px rgba(0,0,0,.3);
+.disco { position: absolute; left: 50%; top: 56%; width: 74%; aspect-ratio: 1; translate: -50% -50%;
   transform: rotate(-90deg) scale(.86); transition: transform 1.1s var(--ease-ios); }
+.disco::before { content: ""; position: absolute; inset: 3%; border-radius: 50%; box-shadow: 0 34px 60px -16px rgba(0,0,0,.7), 0 10px 22px -10px rgba(0,0,0,.5); }
 .giro.attivo .disco { transform: rotate(0) scale(1); }
-.disco img { width: 100%; height: 100%; border-radius: 50%; animation: gira 60s linear infinite; }
+.disco img { position: relative; width: 100%; height: 100%; animation: gira 60s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 .disco button { position: absolute; inset: 0; border-radius: 50%; }
 .hero-info { text-align: center; min-height: 112px; }
-.hero-info p { margin: 0 auto; max-width: 30ch; font-size: 15px; line-height: 1.45; color: rgba(251,244,232,.86); }
+.hero-info p { margin: 0 auto; max-width: 30ch; font-size: 15px; line-height: 1.45; color: rgba(251,244,232,.8); }
 .hero-info .riga-prezzo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 14px; }
 .hero-info b { font: 400 30px/1 var(--gigante); letter-spacing: .01em; color: var(--crema); }
 .pillola { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 8px 0 18px; border-radius: 999px; background: var(--testo); color: var(--crema); font-size: 15px; font-weight: 600; transition: transform .2s var(--ease); }
+.giro-sez .pillola { background: var(--crema); color: var(--testo); }
+.giro-sez .pillola i { background: var(--testo); color: var(--crema); }
 .pillola:active { transform: scale(.96); }
 .pillola i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--crema); color: var(--testo); }
 .pillola i svg { width: 15px; height: 15px; }
 .punti { display: flex; justify-content: center; gap: 2px; margin-top: 4px; }
 .punti button { width: 44px; height: 44px; display: grid; place-items: center; }
-.punti button::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: rgba(251,244,232,.35); transition: background-color .3s var(--ease); }
+.punti button::before { content: ""; width: 22px; height: 3px; border-radius: 2px; background: rgba(251,244,232,.28); transition: background-color .3s var(--ease); }
 .punti button[aria-selected="true"]::before { background: var(--crema); }
-.hero .hero-sotto { color: rgba(251,244,232,.9); margin-top: 22px; }
-.hero .btn.oro { background: var(--crema); color: var(--testo); }
-.hero .btn.vetro { color: var(--crema); background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.42); }
-.hero .hero-luogo { color: rgba(251,244,232,.85); }
-.hero .hero-luogo svg { color: var(--crema); }
-.hero .stato { color: var(--crema); }
-.hero .stato::before { background: rgba(255,255,255,.5); }
-.hero .stato.aperto::before { background: #7CF29A; }
-.hero .servizio { margin: 12px 0 0; text-align: center; color: rgba(251,244,232,.75); }
+.giro-menu { display: flex; justify-content: center; margin-top: 14px; }
+.giro-menu .btn { color: var(--crema); background: rgba(255,255,255,.07); border: 1px solid rgba(251,244,232,.28); min-height: 48px; }
 
 /* ---------- storia: fondo bruno, testo che si scrive ---------- */
 .storia { background: #1F1612; color: var(--crema); padding: 88px var(--gutter) 0; text-align: center; }
@@ -630,20 +652,32 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
 
 <main class="pagina" id="inizio">
 
-  <!-- 1. hero: la giostra delle pizze vere su fondo pieno -->
+  <!-- 1. hero: benvenuto, logo, due tasti; sotto spunta una pizza vera che gira -->
   <section class="hero" aria-labelledby="titolo" data-hero>
     <div class="hero-dentro">
-      <h1 id="titolo">Pizza · Pub · Cucina<span>a Fusignano</span></h1>
-      <div class="giostra" data-giostra aria-roledescription="carosello" aria-label="Le nostre pizze"></div>
-      <div class="hero-info" data-hero-info aria-live="polite"></div>
-      <div class="punti" data-punti role="tablist" aria-label="Scegli la pizza"></div>
+      <h1 id="titolo">Benvenuto da<img src="img/logo-oro-hd.png" alt="Spicchio d’Oro — pizza · pub · cucina" width="396" height="488" fetchpriority="high"></h1>
       <p class="hero-sotto">Ordina la tua pizza in pochi tocchi, o prenota il tavolo in un secondo.</p>
       <div class="hero-cta">
-        <a class="btn oro" href="#menu" data-ordina data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cta-testo">Ordina la tua pizza</span></a>
+        <a class="btn oro" href="#ordina" data-vai-giostra data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cta-testo">Ordina la tua pizza</span></a>
         <a class="btn vetro" href="#prenota" data-prenota><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Prenota un tavolo</a>
       </div>
       <p class="hero-luogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Via San Savino 50 · <span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
       <p class="servizio" data-servizio></p>
+    </div>
+    <div class="hero-pizza" aria-hidden="true"><img src="img/pizze-hd/nocina.webp" alt="" width="1400" height="1400" decoding="async"></div>
+  </section>
+
+  <!-- 2. le pizze che girano: qui si sceglie e si ordina -->
+  <section class="giro-sez" id="ordina" aria-labelledby="t-giro" data-giro-sez>
+    <div class="giro-dentro">
+      <div class="giro-testa">
+        <p class="micro">Dal forno a legna</p>
+        <h2 id="t-giro">Scegli la tua pizza</h2>
+      </div>
+      <div class="giostra" data-giostra aria-roledescription="carosello" aria-label="Le nostre pizze"></div>
+      <div class="hero-info" data-hero-info aria-live="polite"></div>
+      <div class="punti" data-punti role="tablist" aria-label="Scegli la pizza"></div>
+      <div class="giro-menu"><a class="btn" href="#menu" data-ordina>Tutto il menù</a></div>
     </div>
   </section>
 
