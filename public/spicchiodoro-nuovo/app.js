@@ -839,14 +839,16 @@ const servizio = $('[data-servizio]');
 if (servizio) servizio.textContent = ORDINI.attivo ? `Ordini online: ritiro tutte le sere${ORDINI.consegna.length ? `, consegna ${giorniConsegna()}` : ''}` : '';
 $$('[data-icona-wa]').forEach((a) => a.insertAdjacentHTML('afterbegin', SVG.wa));
 $$('[data-icona-borsa]').forEach((a) => a.insertAdjacentHTML('afterbegin', SVG.borsa));
-// «Ordina la tua pizza» in apertura: attivo solo nei giorni con la consegna a domicilio
+// «Ordina la tua pizza» in apertura: si entra sempre; la consegna si sceglie solo nei giorni del domicilio
 const ctaOrdina = $('[data-ordina-hero]');
-if (ctaOrdina && !(ORDINI.attivo && ORDINI.consegna.includes(new Date().getDay()))) {
+if (ctaOrdina && !ORDINI.attivo) {
   const spento = document.createElement('button');
   spento.type = 'button'; spento.className = 'btn spento'; spento.disabled = true;
   spento.innerHTML = ctaOrdina.innerHTML;
-  $('.cta-testo', spento).insertAdjacentHTML('beforeend', ORDINI.attivo && ORDINI.consegna.length ? `<small>A domicilio solo ${giorniConsegna()}</small>` : '<small>Ordini online non attivi</small>');
+  $('.cta-testo', spento).insertAdjacentHTML('beforeend', '<small>Ordini online non attivi</small>');
   ctaOrdina.replaceWith(spento);
+} else if (ctaOrdina && ORDINI.consegna.length && !ORDINI.consegna.includes(new Date().getDay())) {
+  $('.cta-testo', ctaOrdina).insertAdjacentHTML('beforeend', `<small>A domicilio ${giorniConsegna()}</small>`);
 }
 montaGiostra(); montaVetrina(); montaScrivi(); montaPizze(); montaCucina(); montaLocale(); montaSerate(); montaDove();
 const vaiMenu = montaMenu();

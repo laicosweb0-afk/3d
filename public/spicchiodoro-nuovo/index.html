@@ -515,6 +515,7 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 .ingresso .hero-cta { display: grid; gap: 10px; margin: 0; }
 .ingresso .btn { min-height: 52px; font-size: 17px; }
 .ingresso .btn.oro { background: #C4A267; color: #15100C; }
+.ingresso .btn.oro .cta-testo small { color: rgba(21,16,12,.68); font-weight: 500; }
 .ingresso .btn.vetro { color: var(--crema); background: rgba(14,11,9,.45); border: 1px solid rgba(196,162,103,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .ingresso .btn.spento { color: rgba(251,244,232,.6); background: rgba(14,11,9,.45); border: 1px solid rgba(251,244,232,.16); }
 .ingresso .btn.spento small { color: rgba(251,244,232,.5); }
@@ -635,8 +636,10 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 .chiudi { color: var(--sec); }
 .chiudi svg { background: rgba(251,247,240,.92); color: var(--testo); box-shadow: 0 1px 4px rgba(31,22,18,.18); }
 .foglio { background: var(--superficie); box-shadow: 0 -10px 40px rgba(31,22,18,.18); }
-.f-titolo { font: 400 34px/1 var(--gigante); text-transform: uppercase; letter-spacing: .005em; }
+/* titoli dei fogli (prenota, ordine, scheda): stile Apple, carattere di sistema */
+.f-titolo { font: 700 30px/1.12 var(--sans); text-transform: none; letter-spacing: -.03em; }
 .f-titolo small { font-family: var(--sans); text-transform: none; }
+.foglio .micro { font: 600 13px/1.3 var(--sans); letter-spacing: -.005em; color: var(--sec); margin-bottom: 6px; }
 .aggiungi-barra { background: rgba(251,247,240,.94); }
 .seg-foglio button[aria-checked="true"] { background: #fff; box-shadow: 0 2px 6px rgba(31,22,18,.12); }
 .opt[aria-pressed="true"] { background: var(--testo); color: var(--crema); }
