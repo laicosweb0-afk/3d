@@ -499,30 +499,37 @@ h2 { font-weight: 700; }
 h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transform: uppercase; letter-spacing: -.005em; color: var(--testo); }
 .intro-sez { color: var(--sec); }
 
-/* ---------- hero: benvenuto, logo grande, due tasti; sotto spunta una pizza che gira ---------- */
-.hero { --fondo: #C9851F; position: relative; overflow: hidden; color: var(--crema); text-align: center;
-  background: radial-gradient(120% 70% at 50% 108%, color-mix(in srgb, var(--fondo) 30%, transparent) 0, transparent 60%), #15100C;
-  padding: calc(76px + env(safe-area-inset-top, 0px)) 0 0; }
-.testata .logo-top { transition: opacity .4s var(--ease); }
-.testata:not(.piena) .logo-top { opacity: 0; pointer-events: none; }
-.hero-dentro { position: relative; z-index: 1; max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
-.hero h1 { margin: 0; font: italic 400 clamp(24px, 7vw, 32px)/1 var(--elegante); color: rgba(251,244,232,.82); letter-spacing: .005em; white-space: normal; }
-.hero h1 img { display: block; width: min(56vw, 232px); height: auto; margin: 18px auto 0; }
-.hero .hero-sotto { color: rgba(251,244,232,.78); margin: 22px auto 0; }
-.hero .hero-cta { margin-top: 26px; }
-.hero .btn.oro { background: var(--crema); color: var(--testo); }
-.hero .btn.vetro { color: var(--crema); background: rgba(255,255,255,.07); border-color: rgba(251,244,232,.32); }
-.hero .btn.spento { color: rgba(251,244,232,.6); background: rgba(255,255,255,.04); border-color: rgba(251,244,232,.14); }
-.hero .btn.spento small { color: rgba(251,244,232,.5); }
-.hero .hero-luogo { color: rgba(251,244,232,.7); }
-.hero .hero-luogo svg { color: rgba(251,244,232,.7); }
-.hero .stato { color: rgba(251,244,232,.85); }
-.hero .stato::before { background: rgba(255,255,255,.4); }
-.hero .stato.aperto::before { background: #7CF29A; }
-.hero .servizio { margin: 10px 0 0; text-align: center; color: rgba(251,244,232,.6); }
-.hero-pizza { position: relative; width: min(118vw, 620px); aspect-ratio: 1; margin: 34px 0 calc(-1 * min(118vw, 620px) * .52) 50%; translate: -50% 0; pointer-events: none; }
-.hero-pizza::before { content: ""; position: absolute; inset: 4%; border-radius: 50%; box-shadow: 0 -30px 90px -20px color-mix(in srgb, var(--fondo) 55%, transparent); }
-.hero-pizza img { position: relative; width: 100%; height: 100%; animation: gira 70s linear infinite; }
+/* ---------- ingresso: immagine a tutto schermo, due tasti in basso, non si scorre ---------- */
+html.in-ingresso, html.in-ingresso body { overflow: hidden; overscroll-behavior: none; }
+html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
+.ingresso { position: fixed; inset: 0; z-index: 40; display: flex; flex-direction: column; justify-content: flex-end;
+  background: #0B0A08; color: var(--crema); text-align: center; transition: opacity .55s var(--ease), transform .7s var(--ease); }
+.ingresso.via { opacity: 0; transform: scale(1.06); pointer-events: none; }
+/* l'immagine intera in larghezza, in alto; sotto sfuma nel nero dove stanno i tasti */
+.ingresso-fondo { --w: min(100vw, 100dvh * .563); position: absolute; left: 50%; translate: -50% 0; width: var(--w); height: auto;
+  /* sugli schermi bassi sale quanto basta perché la scritta resti sopra i tasti */
+  top: min(0px, 100dvh - 262px - var(--w) * 1.777 * .665);
+  -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 99%); mask-image: linear-gradient(180deg, #000 78%, transparent 99%); }
+@media (min-aspect-ratio: 9/14) { .ingresso-fondo { -webkit-mask-image: radial-gradient(75% 60% at 50% 45%, #000 60%, transparent 100%); mask-image: radial-gradient(75% 60% at 50% 45%, #000 60%, transparent 100%); } }
+.ingresso .hero-dentro { position: relative; z-index: 1; width: 100%; max-width: 460px; margin: 0 auto; padding: 0 var(--gutter) calc(22px + var(--safe-b)); }
+.ingresso .hero-cta { display: grid; gap: 10px; margin: 0; }
+.ingresso .btn { min-height: 52px; font-size: 17px; }
+.ingresso .btn.oro { background: #C4A267; color: #15100C; }
+.ingresso .btn.vetro { color: var(--crema); background: rgba(14,11,9,.45); border: 1px solid rgba(196,162,103,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.ingresso .btn.spento { color: rgba(251,244,232,.6); background: rgba(14,11,9,.45); border: 1px solid rgba(251,244,232,.16); }
+.ingresso .btn.spento small { color: rgba(251,244,232,.5); }
+.entra-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 8px; padding: 0 10px; font: 500 15px/1 var(--sans); letter-spacing: .02em; color: #D9BD86; }
+.entra-link svg { width: 17px; height: 17px; }
+.ingresso .hero-luogo { margin: 4px 0 0; font-size: 13px; color: rgba(251,244,232,.6); justify-content: center; }
+.ingresso .stato { color: rgba(251,244,232,.8); }
+.ingresso .stato::before { background: rgba(255,255,255,.4); }
+.ingresso .stato.aperto::before { background: #7CF29A; }
+
+/* ---------- parata: entrando, tutte le pizze girano attorno al logo ---------- */
+.parata { position: fixed; inset: 0; z-index: 39; background: radial-gradient(70% 50% at 50% 50%, rgba(181,120,42,.14), transparent 70%), #15100C; overflow: hidden; transition: opacity .5s var(--ease); }
+.parata.via { opacity: 0; pointer-events: none; }
+.parata img { position: absolute; left: 50%; top: 50%; opacity: 0; will-change: transform, opacity; filter: drop-shadow(0 18px 22px rgba(0,0,0,.55)); }
+.parata .p-logo { width: min(36vw, 160px); height: auto; filter: none; translate: -50% -50%; }
 
 /* ---------- giostra: le pizze che girano, su fondo scuro con un riflesso caldo ---------- */
 .giro-sez { --fondo: #B5782A; position: relative; color: var(--crema); overflow: hidden;
@@ -650,6 +657,7 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
   .appare { opacity: 1; transform: none; }
 }
 </style>
+<script>if (!location.hash || location.hash === '#prenota') document.documentElement.classList.add('in-ingresso');</script>
 </head>
 <body>
 
@@ -665,19 +673,18 @@ h2.gigante { font: 400 clamp(52px, 17vw, 84px)/.92 var(--gigante); text-transfor
 
 <main class="pagina" id="inizio">
 
-  <!-- 1. hero: benvenuto, logo, due tasti; sotto spunta una pizza vera che gira -->
-  <section class="hero" aria-labelledby="titolo" data-hero>
+  <!-- 1. ingresso: la schermata d'apertura a tutto schermo, non si scorre; da qui si entra -->
+  <section class="hero ingresso" aria-labelledby="titolo" data-hero>
+    <img class="ingresso-fondo" src="img/ingresso.webp" alt="" width="941" height="1672" fetchpriority="high" decoding="async">
+    <h1 id="titolo" class="sr">Benvenuto da Spicchio d’Oro — pizza, pub, cucina</h1>
     <div class="hero-dentro">
-      <h1 id="titolo">Benvenuto da<img src="img/logo-oro-hd.png" alt="Spicchio d’Oro — pizza · pub · cucina" width="396" height="488" fetchpriority="high"></h1>
-      <p class="hero-sotto">Ordina la tua pizza in pochi tocchi, o prenota il tavolo in un secondo.</p>
       <div class="hero-cta">
-        <a class="btn oro" href="#ordina" data-vai-giostra data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cta-testo">Ordina la tua pizza</span></a>
+        <a class="btn oro" href="#ordina" data-entra data-ordina-hero><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cta-testo">Ordina la tua pizza</span></a>
         <a class="btn vetro" href="#prenota" data-prenota><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Prenota un tavolo</a>
       </div>
-      <p class="hero-luogo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Via San Savino 50 · <span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
-      <p class="servizio" data-servizio></p>
+      <a class="entra-link" href="#ordina" data-entra>Guarda le nostre pizze<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="hero-luogo">Via San Savino 50, Fusignano · <span class="stato" data-stato>Mercoledì–domenica, 19–24</span></p>
     </div>
-    <div class="hero-pizza" aria-hidden="true"><img src="img/pizze-hd/nocina.webp" alt="" width="1400" height="1400" decoding="async"></div>
   </section>
 
   <!-- 2. le pizze che girano: qui si sceglie e si ordina -->
