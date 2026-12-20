@@ -36,6 +36,8 @@ const REPARTI = [
 /** Prima i nuovi arrivi disponibili, in fondo gli ultimi pezzi. */
 const ORDINE = (a, b) => ({ disponibile: 0, undefined: 1, ultimi: 2 }[a.stato] - { disponibile: 0, undefined: 1, ultimi: 2 }[b.stato]);
 SET.sort(ORDINE);
+/** In vetrina solo quel che c'è: i venduti hanno ancora la loro pagina, ma non compaiono negli elenchi. */
+const VIS = SET.filter((s) => s.stato !== 'venduto');
 const COLLEZIONI = [...new Map(SET.map((s) => [s.stile, { stile: s.stile, nome: s.collezione, pranzo: s.tipo === 'pranzo', complemento: s.tipo === 'complemento' }])).values()];
 /** L'etichetta sopra il nome: «Collezione Capitonné», oppure «Sala da pranzo». */
 const etichetta = (s) => (s.tipo === 'pranzo' ? 'Sala da pranzo' : s.tipo === 'complemento' ? 'Complemento d’arredo' : `Collezione ${s.collezione}`);
@@ -69,7 +71,7 @@ const jsonLdNegozio = (root) => ({
 /** La novità «35 kg»: popup all'ingresso (una volta per visita) e pillola
  *  fissa in basso, così resta raggiungibile anche dopo averlo chiuso. */
 function promo(root) {
-  const off = SET.filter((x) => x.offerta);
+  const off = VIS.filter((x) => x.offerta);
   const p = off.length ? eur(off[0].prezzo) : '';
   return `<div class="promo-pop" data-promo hidden>
   <div class="promo-pop__bg" data-promo-chiudi></div>
@@ -78,9 +80,9 @@ function promo(root) {
     <div class="promo-pop__copy">
       <p class="promo-pop__eyebrow promo-pop__eyebrow--offerta">In offerta</p>
       <h2 class="promo-pop__title" id="promo-titolo">Set completo a ${p}.</h2>
-      <p class="promo-pop__sub">2 divani da 3 posti e 2 poltrone, tutto a ${p}. Scegli il colore: grigio chiaro, marrone o grigio scuro.</p>
+      <p class="promo-pop__sub">${off.length === 1 ? `Ultimo set rimasto: ${esc(off[0].nome)}, ${esc(off[0].colore.nome.toLowerCase())}. ` : ''}2 divani da 3 posti e 2 poltrone, tutto a ${p}.</p>
     </div>
-    <ul class="promo-pop__list promo-pop__list--3">${off.map((x) => `<li><a href="${root}salotti/${x.slug}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${x.slug}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}<b class="promo-pop__prezzo">${eur(x.prezzo)}</b></a></li>`).join('')}</ul>
+    <ul class="promo-pop__list promo-pop__list--${off.length}">${off.map((x) => `<li><a href="${root}salotti/${x.slug}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${x.slug}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}<b class="promo-pop__prezzo">${eur(x.prezzo)}</b></a></li>`).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
       <div class="pills"><a class="pill" href="${root}#offerte" data-promo-chiudi-link>Vedi le offerte</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
     </div>
@@ -349,7 +351,7 @@ const TIPI = [
 const tipoSet = (s) => (s.tipo === 'pranzo' ? 'tavoli' : s.tipo === 'complemento' ? (s.slug.startsWith('consolle') ? 'consolle' : s.slug.startsWith('mobile-tv') ? 'mobili-tv' : 'tavolini') : 'salotti');
 function finder(root) {
   const voci = [
-    ...SET.map((s) => ({ p: setP(s, root), fam: famDi(s.colore.id), tipo: tipoSet(s) })),
+    ...VIS.map((s) => ({ p: setP(s, root), fam: famDi(s.colore.id), tipo: tipoSet(s) })),
     ...ARTICOLI.complementi.map((a) => ({ p: artP(a, root, 'collezioni/complementi/'), fam: a.fam || '', tipo: a.tipo })),
     ...ARTICOLI.decorazioni.map((a) => ({ p: artP(a, root, 'decorazioni/'), fam: a.fam || '', tipo: 'decorazioni' })),
     ...ARTICOLI.profumi.map((a) => ({ p: artP(a, root, 'profumi/'), fam: '', tipo: 'profumi' })),
@@ -457,8 +459,8 @@ ${mappaSheet()}
 
 <section class="shop-sec shop-sec--offerte" id="offerte" aria-labelledby="h-offerte"><div class="wrap">
   <div class="shop-sec__head"><h2 class="shop-sec__title" id="h-offerte">Set completo a ${eur(1490)}. <span>In offerta.</span></h2></div>
-  <p class="offerte__sub">Ogni set: 2 divani da 3 posti e 2 poltrone, a € 1.490. Tre colori a scelta.</p>
-  <div class="pgrid">${SET.filter((s) => s.offerta).map((s) => pcard(setP(s, root), root)).join('')}</div>
+  <p class="offerte__sub">Ultimo set rimasto: 2 divani da 3 posti e 2 poltrone, a € 1.490.</p>
+  <div class="pgrid">${VIS.filter((s) => s.offerta).map((s) => pcard(setP(s, root), root)).join('')}</div>
 </div></section>
 ${finder('')}
 
@@ -469,7 +471,7 @@ ${finder('')}
 
 <section class="shop-sec" id="salotti" aria-labelledby="h-nuovi"><div class="wrap">
   <div class="shop-sec__head"><h2 class="shop-sec__title" id="h-nuovi">Nuovi arrivi. <span>Disponibili ora.</span></h2><a class="shop-sec__link" href="collezioni/">Tutti i salotti ›</a></div>
-  <div class="pgrid">${SET.filter((s) => s.stato === 'disponibile').map((s) => pcard(setP(s, root), root)).join('')}</div>
+  <div class="pgrid">${VIS.filter((s) => s.stato === 'disponibile').map((s) => pcard(setP(s, root), root)).join('')}</div>
 </div></section>
 
 <section class="shop-sec shop-sec--grey" aria-labelledby="h-ultimi"><div class="wrap">
@@ -520,7 +522,7 @@ page('collezioni/', catalogo({
   root: '../', path: 'collezioni/', nav: 'collezioni',
   title: 'Salotti — Divani e composizioni | Bazar Marrakech',
   h1: 'Salotti', lead: 'Divani, poltrone e composizioni complete. Prezzo e spedizione su richiesta: chiedi il preventivo a Salah su WhatsApp.',
-  lista: SET.filter((s) => !s.tipo), cat: 'salotti', crumbs: '<li><a href="../">Home</a></li><li aria-current="page">Salotti</li>',
+  lista: VIS.filter((s) => !s.tipo), cat: 'salotti', crumbs: '<li><a href="../">Home</a></li><li aria-current="page">Salotti</li>',
 }));
 for (const c of COLLEZIONI) {
   page(`collezioni/${c.stile}/`, catalogo({
@@ -528,7 +530,7 @@ for (const c of COLLEZIONI) {
     title: c.pranzo ? 'Sale da pranzo — Tavoli e sedie | Bazar Marrakech' : c.complemento ? 'Complementi d’arredo | Bazar Marrakech' : `Collezione ${c.nome} — Salotti | Bazar Marrakech`,
     h1: c.pranzo ? 'Sale da pranzo' : c.complemento ? 'Complementi' : `Collezione ${c.nome}`,
     lead: c.pranzo ? 'Tavoli effetto marmo e sedie in velluto, con i dettagli color oro e acciaio.' : c.complemento ? 'Consolle, mobili TV, tavolini e poltrone che completano la casa.' : `I salotti della collezione ${c.nome}.`,
-    lista: SET.filter((s) => s.stile === c.stile), cat: c.stile, extra: c.complemento ? ARTICOLI.complementi : [],
+    lista: VIS.filter((s) => s.stile === c.stile), cat: c.stile, extra: c.complemento ? ARTICOLI.complementi : [],
     crumbs: c.pranzo || c.complemento ? `<li><a href="../../">Home</a></li><li aria-current="page">${c.pranzo ? 'Sale da pranzo' : 'Complementi'}</li>` : `<li><a href="../../">Home</a></li><li><a href="../">Salotti</a></li><li aria-current="page">${c.nome}</li>`,
   }));
 }
@@ -542,11 +544,11 @@ for (const [slug, h1, lead] of [['decorazioni', 'Decorazioni', 'Sculture, vasi e
 // PRODOTTI: la scheda di un e-commerce, con il preventivo su WhatsApp
 for (const s of SET) {
   const root = '../../';
-  const altri = [...SET.filter((x) => x.slug !== s.slug && x.tipo === s.tipo), ...SET.filter((x) => x.slug !== s.slug && x.tipo !== s.tipo)].slice(0, 4);
+  const altri = [...VIS.filter((x) => x.slug !== s.slug && x.tipo === s.tipo), ...VIS.filter((x) => x.slug !== s.slug && x.tipo !== s.tipo)].slice(0, 4);
   const foto = s.foto.map(prodImg);
   const wa = waPreventivo(s);
   const [catHref, catNome] = categoriaDi(s);
-  const badge = s.offerta ? '<p class="pcard__badge pcard__badge--offerta">In offerta</p>' : s.stato === 'disponibile' ? '<p class="pcard__badge pcard__badge--disponibile">Nuovo arrivo · Disponibile</p>' : s.stato === 'ultimi' ? '<p class="pcard__badge pcard__badge--ultimi">Ultimi pezzi</p>' : '';
+  const badge = s.stato === 'venduto' ? '<p class="pcard__badge pcard__badge--venduto">Venduto</p>' : s.offerta ? '<p class="pcard__badge pcard__badge--offerta">In offerta</p>' : s.stato === 'disponibile' ? '<p class="pcard__badge pcard__badge--disponibile">Nuovo arrivo · Disponibile</p>' : s.stato === 'ultimi' ? '<p class="pcard__badge pcard__badge--ultimi">Ultimi pezzi</p>' : '';
   page(`salotti/${s.slug}/`, layout({
     path: `salotti/${s.slug}/`, root, nav: 'collezioni', image: `og/${s.slug}.jpg`, bodyClass: 'has-sticky-buy',
     title: `${s.nome} — ${catNome} | Bazar Marrakech`,
@@ -565,7 +567,7 @@ for (const s of SET) {
     <div class="pinfo" data-pdp>
       ${badge}
       <h1 class="pinfo__name">${esc(s.nome)}</h1>
-      <p class="pinfo__price">${s.prezzo ? eur(s.prezzo) : 'Prezzo su richiesta'}</p>
+      <p class="pinfo__price">${s.stato === 'venduto' ? 'Venduto' : s.prezzo ? eur(s.prezzo) : 'Prezzo su richiesta'}</p>
       ${s.offerta ? `<p class="pinfo__nota">${esc(s.offerta)}</p>` : ''}
       <p class="pinfo__intro">${esc(s.breve)}</p>
       <p class="pinfo__color"><span>Colore</span><i class="swatch" style="background:${s.colore.hex}"></i>${esc(s.colore.nome)}</p>
@@ -849,7 +851,7 @@ const perClient = {
   orari: ORARI,
   web3formsKey: WEB3FORMS_KEY,
   whatsapp: WHATSAPP,
-  set: SET.map((s) => ({ slug: s.slug, nome: s.nome, collezione: s.collezione, prezzo: s.prezzo, foto: s.copertina || s.foto[0], composizione: s.composizioneFoto, configurazioni: s.configurazioni })),
+  set: VIS.map((s) => ({ slug: s.slug, nome: s.nome, collezione: s.collezione, prezzo: s.prezzo, foto: s.copertina || s.foto[0], composizione: s.composizioneFoto, configurazioni: s.configurazioni })),
 };
 writeFileSync(join(OUT, 'assets/catalogo.js'), `/* Generato da tools/bazar-shop/build.mjs — non modificare a mano. */\nwindow.BM = ${JSON.stringify(perClient, null, 2)};\n`);
 
