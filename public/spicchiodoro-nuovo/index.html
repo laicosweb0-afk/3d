@@ -534,7 +534,8 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 
 /* ---------- giostra: le pizze che girano, su fondo scuro con un riflesso caldo ---------- */
 .giro-sez { --fondo: #B5782A; position: relative; color: var(--crema); overflow: hidden;
-  background: radial-gradient(90% 55% at 50% 52%, color-mix(in srgb, var(--fondo) 16%, transparent) 0, transparent 70%), #15100C;
+  /* la stessa pietra nera con le venature d'oro dell'ingresso; al centro più scura, la pizza risalta */
+  background: radial-gradient(60% 38% at 50% 50%, rgba(11,10,8,.7) 0, rgba(11,10,8,0) 100%), url("img/sfondo-oro.webp") center / cover no-repeat, #0B0A08;
   padding: 70px 0 44px; scroll-margin-top: 56px; }
 .giro-dentro { position: relative; max-width: 520px; margin: 0 auto; padding: 0 var(--gutter); }
 .giro-testa { text-align: center; }
@@ -549,16 +550,17 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 .giro-freccia.dx { right: 10px; }
 .giro-conta { margin: 10px 0 0; text-align: center; font: 500 13px/1.2 var(--sans); color: rgba(251,244,232,.55); }
 .giro-conta span { color: var(--crema); font-variant-numeric: tabular-nums; }
-.giro { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
-.giro.attivo { opacity: 1; pointer-events: auto; }
+.giro { position: absolute; inset: 0; visibility: hidden; pointer-events: none; transition: visibility 0s linear 1s; }
+.giro.attivo { visibility: visible; pointer-events: auto; transition: none; }
 .giro svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .giro text { font: 400 58px var(--gigante); fill: var(--crema); letter-spacing: 1px; text-transform: uppercase; }
-.giro .nome-arco { transform-origin: 200px 228px; transform: rotate(-14deg); transition: transform 1s var(--ease-ios); }
-.giro.attivo .nome-arco { transform: none; }
+.giro .nome-arco { opacity: 0; transform-origin: 200px 228px; transform: translateY(14px); transition: opacity .25s ease, transform .25s ease; }
+.giro.attivo .nome-arco { opacity: 1; transform: none; transition: opacity .55s ease .5s, transform .7s var(--ease-ios) .5s; }
 .disco { position: absolute; left: 50%; top: 56%; width: 74%; aspect-ratio: 1; translate: -50% -50%;
-  transform: rotate(-90deg) scale(.86); transition: transform 1.1s var(--ease-ios); }
+  transform: translateX(var(--da, 115vw)) rotate(var(--rot, 240deg)); transition: transform 1s cubic-bezier(.66,0,.24,1); }
+.giro.fermo .disco { transition: none; }
 .disco::before { content: ""; position: absolute; inset: 3%; border-radius: 50%; box-shadow: 0 34px 60px -16px rgba(0,0,0,.7), 0 10px 22px -10px rgba(0,0,0,.5); }
-.giro.attivo .disco { transform: rotate(0) scale(1); }
+.giro.attivo .disco { transform: none; }
 .disco img { position: relative; width: 100%; height: 100%; animation: gira 60s linear infinite; }
 @keyframes gira { to { transform: rotate(360deg); } }
 .disco button { position: absolute; inset: 0; border-radius: 50%; }
@@ -580,7 +582,7 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 .giro-menu .btn { color: var(--crema); background: rgba(255,255,255,.07); border: 1px solid rgba(251,244,232,.28); min-height: 48px; }
 
 /* ---------- storia: fondo bruno, testo che si scrive ---------- */
-.storia { background: #15100C; color: var(--crema); padding: 64px var(--gutter) 72px; text-align: center; }
+.storia { background: #0B0A08; color: var(--crema); padding: 64px var(--gutter) 72px; text-align: center; }
 .storia > * { max-width: 520px; margin-left: auto; margin-right: auto; }
 .storia-micro { font: 600 12px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: rgba(251,244,232,.55); margin-bottom: 22px; }
 .storia-testo { font: 400 28px/1.22 var(--elegante); margin-top: 0; margin-bottom: 0; min-height: 5.2em; }
@@ -588,7 +590,7 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 @keyframes lampeggia { 50% { opacity: 0; } }
 
 /* ---------- vetrina: fondo scuro, il nome gira attorno alla pizza, il resto scritto a lato ---------- */
-.vetrina-sez { background: #15100C; color: var(--crema); padding: 8px var(--gutter) 40px; overflow: hidden; scroll-margin-top: 56px; }
+.vetrina-sez { background: linear-gradient(180deg, #0B0A08 0, rgba(11,10,8,.55) 30%, rgba(11,10,8,.55) 70%, #0B0A08 100%), url("img/sfondo-oro.webp") center / 100% auto repeat-y, #0B0A08; color: var(--crema); padding: 8px var(--gutter) 40px; overflow: hidden; scroll-margin-top: 56px; }
 .vetrina-sez .v-testa { text-align: center; padding-bottom: 6px; }
 .vetrina-sez .v-testa .micro { color: rgba(251,244,232,.6); }
 .vetrina-sez h2.gigante { color: var(--crema); }

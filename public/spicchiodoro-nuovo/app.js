@@ -762,29 +762,37 @@ function montaGiostra() {
   punti.innerHTML = VOCI_TONDI.map((t, i) => `<button type="button" role="tab" data-punto="${i}" aria-label="${esc(t.v.p[0])}"></button>`).join('');
   const giri = $$('.giro', el), bottoni = $$('[data-punto]', punti), conta = $('[data-giro-conta]');
   let ora = -1, timer = null, visibile = true;
-  function vai(i) {
-    i = (i + VOCI_TONDI.length) % VOCI_TONDI.length; if (i === ora) return; ora = i;
+  // cambio pizza: quella vecchia rotola fuori da un lato, la nuova entra rotolando dall'altro; non si incrociano mai
+  function vai(i, dir) {
+    i = (i + VOCI_TONDI.length) % VOCI_TONDI.length; if (i === ora) return;
+    if (!dir) dir = i > ora ? 1 : -1;
+    const vecchia = giri[ora], nuova = giri[i]; ora = i;
     const t = VOCI_TONDI[i], [n, d, p] = t.v.p;
+    if (vecchia) { vecchia.style.setProperty('--da', `${-dir * 115}vw`); vecchia.style.setProperty('--rot', `${-dir * 240}deg`); }
+    nuova.classList.add('fermo');
+    nuova.style.setProperty('--da', `${dir * 115}vw`); nuova.style.setProperty('--rot', `${dir * 240}deg`);
+    void nuova.offsetWidth; nuova.classList.remove('fermo');
     giri.forEach((g, k) => { g.classList.toggle('attivo', k === i); g.setAttribute('aria-hidden', k !== i); g.inert = k !== i; });
+    if (vecchia && info.animate && !riduci()) info.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 300, easing: 'ease-out', fill: 'backwards' });
     bottoni.forEach((b, k) => b.setAttribute('aria-selected', k === i));
     if (conta) conta.textContent = `${i + 1} / ${VOCI_TONDI.length}`;
     info.innerHTML = `<p>${esc(d)}</p><div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div>`;
   }
   const ferma = () => { clearInterval(timer); timer = null; };
-  const parti = () => { ferma(); if (!riduci() && visibile && !document.hidden) timer = setInterval(() => vai(ora + 1), 5200); };
+  const parti = () => { ferma(); if (!riduci() && visibile && !document.hidden) timer = setInterval(() => vai(ora + 1, 1), 5200); };
   punti.addEventListener('click', (e) => { const b = e.target.closest('[data-punto]'); if (!b) return; tocco(); vai(Number(b.dataset.punto)); parti(); });
   // frecce ai lati: si vede subito che ci sono altre pizze
   const chev = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
   el.insertAdjacentHTML('beforeend', `<button type="button" class="giro-freccia sx" data-giro="-1" aria-label="Pizza precedente">${chev('M15 5l-7 7 7 7')}</button>
     <button type="button" class="giro-freccia dx" data-giro="1" aria-label="Pizza successiva">${chev('M9 5l7 7-7 7')}</button>`);
-  el.addEventListener('click', (e) => { const b = e.target.closest('[data-giro]'); if (!b) return; tocco(); vai(ora + Number(b.dataset.giro)); parti(); });
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-giro]'); if (!b) return; tocco(); vai(ora + Number(b.dataset.giro), Number(b.dataset.giro)); parti(); });
   // scorri col dito per cambiare pizza
   let x0 = null, y0 = 0;
   el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   el.addEventListener('touchend', (e) => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { vai(ora + (dx < 0 ? 1 : -1)); parti(); }
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { vai(ora + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); parti(); }
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visibile = e.isIntersecting; visibile ? parti() : ferma(); }).observe(el);
   document.addEventListener('visibilitychange', () => (document.hidden ? ferma() : parti()));
