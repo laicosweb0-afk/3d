@@ -99,7 +99,7 @@ window.BM = {
       "slug": "salotto-ghiaccio",
       "nome": "Salotto Ghiaccio",
       "collezione": "Chesterfield",
-      "prezzo": null,
+      "prezzo": 1490,
       "foto": {
         "file": "nuovi/salotto-ghiaccio-1",
         "w": 896,
@@ -117,7 +117,7 @@ window.BM = {
       "slug": "salotto-ardesia",
       "nome": "Salotto Ardesia",
       "collezione": "Chesterfield",
-      "prezzo": null,
+      "prezzo": 1490,
       "foto": {
         "file": "nuovi/salotto-ardesia-1",
         "w": 896,
@@ -153,7 +153,7 @@ window.BM = {
       "slug": "salotto-taupe",
       "nome": "Salotto Taupe",
       "collezione": "Chesterfield",
-      "prezzo": null,
+      "prezzo": 1490,
       "foto": {
         "file": "nuovi/salotto-taupe-1",
         "w": 896,
