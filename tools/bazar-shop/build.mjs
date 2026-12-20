@@ -77,8 +77,8 @@ function promo(root) {
     <button class="promo-pop__x" type="button" data-promo-chiudi aria-label="Chiudi">×</button>
     <div class="promo-pop__copy">
       <p class="promo-pop__eyebrow promo-pop__eyebrow--offerta">In offerta</p>
-      <h2 class="promo-pop__title" id="promo-titolo">${off.length} salotti a ${p}.</h2>
-      <p class="promo-pop__sub">Set completo: 2 divani da 3 posti e 2 poltrone. Scoprili online o vieni a vederli a Lugo.</p>
+      <h2 class="promo-pop__title" id="promo-titolo">Set completo a ${p}.</h2>
+      <p class="promo-pop__sub">2 divani da 3 posti e 2 poltrone, tutto a ${p}. Scegli il colore: grigio chiaro, marrone o grigio scuro.</p>
     </div>
     <ul class="promo-pop__list promo-pop__list--3">${off.map((x) => `<li><a href="${root}salotti/${x.slug}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${x.slug}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}<b class="promo-pop__prezzo">${eur(x.prezzo)}</b></a></li>`).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
@@ -86,7 +86,7 @@ function promo(root) {
     </div>
   </div>
 </div>
-<a class="promo-fab" href="${root}#offerte" data-promo-fab aria-label="Offerta: ${off.length} salotti a ${p}"><img src="${root}img/mini/${off[0] ? off[0].slug : 'salotto-perla'}.webp" width="400" height="300" alt=""><span><small>In offerta</small>Salotti a ${p}</span></a>`;
+<a class="promo-fab" href="${root}#offerte" data-promo-fab aria-label="Offerta: set completo a ${p}"><img src="${root}img/mini/${off[0] ? off[0].slug : 'salotto-perla'}.webp" width="400" height="300" alt=""><span><small>In offerta</small>Set completo ${p}</span></a>`;
 }
 
 function layout({ path, title, description, body, root, nav = '', image = 'salotto-completo', jsonLd = null, noindex = false, bodyClass = '', heroOver = false, scripts = '' }) {
@@ -456,8 +456,8 @@ ${mappaSheet()}
 <p class="promo">Showroom a Lugo, consegne in tutta Italia. <a href="showroom/">Orari e indicazioni ›</a></p>
 
 <section class="shop-sec shop-sec--offerte" id="offerte" aria-labelledby="h-offerte"><div class="wrap">
-  <div class="shop-sec__head"><h2 class="shop-sec__title" id="h-offerte">In offerta. <span>${eur(1490)} il set completo.</span></h2></div>
-  <p class="offerte__sub">2 divani da 3 posti e 2 poltrone, in velluto capitonné.</p>
+  <div class="shop-sec__head"><h2 class="shop-sec__title" id="h-offerte">Set completo a ${eur(1490)}. <span>In offerta.</span></h2></div>
+  <p class="offerte__sub">Ogni set: 2 divani da 3 posti e 2 poltrone, a € 1.490. Tre colori a scelta.</p>
   <div class="pgrid">${SET.filter((s) => s.offerta).map((s) => pcard(setP(s, root), root)).join('')}</div>
 </div></section>
 ${finder('')}
