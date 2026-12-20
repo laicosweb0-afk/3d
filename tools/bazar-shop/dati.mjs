@@ -132,7 +132,8 @@ export const SET = [
     finiture: ['Velluto grigio chiaro', 'Lavorazione capitonné', 'Profili e piedi color argento'],
     configurazioni: [],
     misure: [],
-    prezzo: null,
+    prezzo: 1490,
+    offerta: 'Set completo: 2 divani da 3 posti e 2 poltrone',
     copertina: img('nuovi/salotto-ghiaccio-1', 896, 672, 'Salotto Ghiaccio: due divani capitonné, due poltrone e tavolino tondo nero'),
     foto: [
       img('nuovi/salotto-ghiaccio-1', 896, 672, 'Salotto Ghiaccio: due divani capitonné, due poltrone e tavolino tondo nero'),
@@ -156,7 +157,8 @@ export const SET = [
     finiture: ['Velluto ardesia', 'Lavorazione capitonné e a rombi', 'Profili e piedi color argento'],
     configurazioni: [],
     misure: [],
-    prezzo: null,
+    prezzo: 1490,
+    offerta: 'Set completo: 2 divani da 3 posti e 2 poltrone',
     copertina: img('nuovi/salotto-ardesia-1', 896, 672, 'Salotto Ardesia: due divani capitonné, due poltrone a orecchioni e tavolino effetto marmo nero'),
     foto: [
       img('nuovi/salotto-ardesia-1', 896, 672, 'Salotto Ardesia: due divani capitonné, due poltrone a orecchioni e tavolino effetto marmo nero'),
@@ -204,7 +206,8 @@ export const SET = [
     finiture: ['Velluto taupe', 'Lavorazione capitonné', 'Profili e piedi color oro'],
     configurazioni: [],
     misure: [],
-    prezzo: null,
+    prezzo: 1490,
+    offerta: 'Set completo: 2 divani da 3 posti e 2 poltrone',
     copertina: img('nuovi/salotto-taupe-1', 896, 672, 'Salotto Taupe: due divani capitonné, due poltrone a orecchioni e tavolini'),
     foto: [
       img('nuovi/salotto-taupe-1', 896, 672, 'Salotto Taupe: due divani capitonné, due poltrone a orecchioni e tavolini'),
