@@ -1165,9 +1165,3 @@ html.intro .promo-fab { display: none; }
 .pcard__badge--offerta { color: #B3261E; }
 .pcard__nota { margin-top: .15rem; font-size: .875rem; color: #6e6e73; }
 .pinfo__nota { margin-top: .35rem; font-size: 1.0625rem; font-weight: 600; color: #1d1d1f; }
-
-.promo-pop__eyebrow--offerta { color: #E0645A; }
-.promo-pop__prezzo { display: block; margin-top: .1rem; font-weight: 700; color: #D9BC85; }
-.promo-pop__list--3 { grid-template-columns: repeat(3, 1fr) !important; } .promo-pop__list--3 a { font-size: .875rem; }
-.offerte__sub { margin: -.5rem 0 1.25rem; font-size: 1.0625rem; color: #6e6e73; }
-.shop-sec--offerte .shop-sec__title span { color: #B3261E; }

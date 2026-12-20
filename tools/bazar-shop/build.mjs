@@ -69,24 +69,22 @@ const jsonLdNegozio = (root) => ({
 /** La novità «35 kg»: popup all'ingresso (una volta per visita) e pillola
  *  fissa in basso, così resta raggiungibile anche dopo averlo chiuso. */
 function promo(root) {
-  const off = SET.filter((x) => x.offerta);
-  const p = off.length ? eur(off[0].prezzo) : '';
   return `<div class="promo-pop" data-promo hidden>
   <div class="promo-pop__bg" data-promo-chiudi></div>
   <div class="promo-pop__card" role="dialog" aria-modal="true" aria-labelledby="promo-titolo">
     <button class="promo-pop__x" type="button" data-promo-chiudi aria-label="Chiudi">×</button>
     <div class="promo-pop__copy">
-      <p class="promo-pop__eyebrow promo-pop__eyebrow--offerta">In offerta</p>
-      <h2 class="promo-pop__title" id="promo-titolo">${off.length} salotti a ${p}.</h2>
-      <p class="promo-pop__sub">Set completo: 2 divani da 3 posti e 2 poltrone. Scoprili online o vieni a vederli a Lugo.</p>
+      <p class="promo-pop__eyebrow">Nuovi arrivi</p>
+      <h2 class="promo-pop__title" id="promo-titolo">Salotti nuovi.</h2>
+      <p class="promo-pop__sub">Sei salotti capitonné in velluto, con oro o argento. Scoprili online o vieni a vederli a Lugo.</p>
     </div>
-    <ul class="promo-pop__list promo-pop__list--3">${off.map((x) => `<li><a href="${root}salotti/${x.slug}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${x.slug}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}<b class="promo-pop__prezzo">${eur(x.prezzo)}</b></a></li>`).join('')}</ul>
+    <ul class="promo-pop__list">${SET.filter((x) => x.stato === 'disponibile' && !x.tipo).map((x) => x.slug).map((k) => { const x = SET.find((y) => y.slug === k); return `<li><a href="${root}salotti/${k}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${k}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}</a></li>`; }).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
-      <div class="pills"><a class="pill" href="${root}#offerte" data-promo-chiudi-link>Vedi le offerte</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
+      <div class="pills"><a class="pill" href="${root}#salotti" data-promo-chiudi-link>Scopri i nuovi arrivi</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
     </div>
   </div>
 </div>
-<a class="promo-fab" href="${root}#offerte" data-promo-fab aria-label="Offerta: ${off.length} salotti a ${p}"><img src="${root}img/mini/${off[0] ? off[0].slug : 'salotto-perla'}.webp" width="400" height="300" alt=""><span><small>In offerta</small>Salotti a ${p}</span></a>`;
+<a class="promo-fab" href="${root}#salotti" data-promo-fab aria-label="Nuovi arrivi"><img src="${root}img/mini/salotto-perla.webp" width="400" height="300" alt=""><span><small>Novità</small>Nuovi arrivi</span></a>`;
 }
 
 function layout({ path, title, description, body, root, nav = '', image = 'salotto-completo', jsonLd = null, noindex = false, bodyClass = '', heroOver = false, scripts = '' }) {
@@ -446,7 +444,7 @@ function mappaSheet() {
   <div class="hero-poster__frame">
     <img class="hero-poster__img" src="img/hero-poster-1200.webp" srcset="img/hero-poster-1200.webp 1200w, img/hero-poster.webp 1882w" sizes="(min-width: 700px) 600px, 100vw" width="1882" height="3124" alt="" fetchpriority="high" decoding="async">
     <h1 class="sr-only" id="hero-titolo">Bazar Marrakech — L’eleganza che arreda casa. Salotti, sale da pranzo e complementi: acquista online o vieni nello showroom di Lugo. Consegna in tutta Italia.</h1>
-    <a class="hero-poster__hit hero-poster__hit--shop" href="#offerte" data-entra aria-label="Acquista online"></a>
+    <a class="hero-poster__hit hero-poster__hit--shop" href="#aiuto" data-entra aria-label="Acquista online"></a>
     <a class="hero-poster__hit hero-poster__hit--showroom" href="showroom/" data-mappa-apri aria-label="Visita lo showroom"></a>
   </div>
 </section>
@@ -454,12 +452,6 @@ ${mappaSheet()}
 
 <!-- Fascia sotto la hero -->
 <p class="promo">Showroom a Lugo, consegne in tutta Italia. <a href="showroom/">Orari e indicazioni ›</a></p>
-
-<section class="shop-sec shop-sec--offerte" id="offerte" aria-labelledby="h-offerte"><div class="wrap">
-  <div class="shop-sec__head"><h2 class="shop-sec__title" id="h-offerte">In offerta. <span>${eur(1490)} il set completo.</span></h2></div>
-  <p class="offerte__sub">2 divani da 3 posti e 2 poltrone, in velluto capitonné.</p>
-  <div class="pgrid">${SET.filter((s) => s.offerta).map((s) => pcard(setP(s, root), root)).join('')}</div>
-</div></section>
 ${finder('')}
 
 <section class="shop-sec shop-sec--cats" id="categorie" aria-labelledby="h-cat"><div class="wrap">

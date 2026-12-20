@@ -29,7 +29,7 @@
     const eraIntro = root.classList.contains('intro');
     root.classList.remove('intro');
     dispatchEvent(new Event('bm:entra'));
-    const dove = document.getElementById('offerte') || document.getElementById('aiuto');
+    const dove = document.getElementById('aiuto');
     if (dove) setTimeout(() => {
       const y = dove.getBoundingClientRect().top + scrollY - header.offsetHeight + 1;
       scrollTo({ top: y, behavior: eraIntro && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'auto' });
