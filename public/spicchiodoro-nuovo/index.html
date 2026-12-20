@@ -541,6 +541,14 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 .giro-testa .micro { color: rgba(251,244,232,.62); }
 .giro-testa h2 { font: 400 clamp(38px, 11.5vw, 64px)/.92 var(--gigante); text-transform: uppercase; color: var(--crema); margin: 8px 0 0; letter-spacing: -.005em; }
 .giostra { position: relative; margin: 2px calc(-1 * var(--gutter)) 0; aspect-ratio: 1 / 1.02; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.giro-freccia { position: absolute; top: 56%; z-index: 3; translate: 0 -50%; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--crema); background: rgba(21,16,12,.55); border: 1px solid rgba(251,244,232,.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .2s var(--ease); }
+.giro-freccia:active { transform: scale(.92); }
+.giro-freccia svg { width: 20px; height: 20px; }
+.giro-freccia.sx { left: 10px; }
+.giro-freccia.dx { right: 10px; }
+.giro-conta { margin: 10px 0 0; text-align: center; font: 500 13px/1.2 var(--sans); color: rgba(251,244,232,.55); }
+.giro-conta span { color: var(--crema); font-variant-numeric: tabular-nums; }
 .giro { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); pointer-events: none; }
 .giro.attivo { opacity: 1; pointer-events: auto; }
 .giro svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -700,6 +708,7 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
       <div class="giostra" data-giostra aria-roledescription="carosello" aria-label="Le nostre pizze"></div>
       <div class="hero-info" data-hero-info aria-live="polite"></div>
       <div class="punti" data-punti role="tablist" aria-label="Scegli la pizza"></div>
+      <p class="giro-conta"><span data-giro-conta>1 / 7</span> · scorri per le altre pizze</p>
       <div class="giro-menu"><a class="btn" href="#menu" data-ordina>Tutto il menù</a></div>
     </div>
   </section>

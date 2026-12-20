@@ -760,18 +760,24 @@ function montaGiostra() {
         <button type="button" data-prodotto="${t.v.id}" aria-label="${esc(n)}: apri la scheda"></button></div></div>`;
   }).join('');
   punti.innerHTML = VOCI_TONDI.map((t, i) => `<button type="button" role="tab" data-punto="${i}" aria-label="${esc(t.v.p[0])}"></button>`).join('');
-  const giri = $$('.giro', el), bottoni = $$('[data-punto]', punti);
+  const giri = $$('.giro', el), bottoni = $$('[data-punto]', punti), conta = $('[data-giro-conta]');
   let ora = -1, timer = null, visibile = true;
   function vai(i) {
     i = (i + VOCI_TONDI.length) % VOCI_TONDI.length; if (i === ora) return; ora = i;
     const t = VOCI_TONDI[i], [n, d, p] = t.v.p;
     giri.forEach((g, k) => { g.classList.toggle('attivo', k === i); g.setAttribute('aria-hidden', k !== i); g.inert = k !== i; });
     bottoni.forEach((b, k) => b.setAttribute('aria-selected', k === i));
+    if (conta) conta.textContent = `${i + 1} / ${VOCI_TONDI.length}`;
     info.innerHTML = `<p>${esc(d)}</p><div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div>`;
   }
   const ferma = () => { clearInterval(timer); timer = null; };
   const parti = () => { ferma(); if (!riduci() && visibile && !document.hidden) timer = setInterval(() => vai(ora + 1), 5200); };
   punti.addEventListener('click', (e) => { const b = e.target.closest('[data-punto]'); if (!b) return; tocco(); vai(Number(b.dataset.punto)); parti(); });
+  // frecce ai lati: si vede subito che ci sono altre pizze
+  const chev = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  el.insertAdjacentHTML('beforeend', `<button type="button" class="giro-freccia sx" data-giro="-1" aria-label="Pizza precedente">${chev('M15 5l-7 7 7 7')}</button>
+    <button type="button" class="giro-freccia dx" data-giro="1" aria-label="Pizza successiva">${chev('M9 5l7 7-7 7')}</button>`);
+  el.addEventListener('click', (e) => { const b = e.target.closest('[data-giro]'); if (!b) return; tocco(); vai(ora + Number(b.dataset.giro)); parti(); });
   // scorri col dito per cambiare pizza
   let x0 = null, y0 = 0;
   el.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
