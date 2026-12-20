@@ -185,6 +185,7 @@ function fineIngresso() {
   const ing = $('[data-hero]'); if (ing) ing.remove();
   document.documentElement.classList.remove('in-ingresso');
   dopoHero = true; aggiornaCarrelloUI();
+  dispatchEvent(new Event('ingresso-finito'));
 }
 function entra() {
   if (entrato) return; entrato = true;
@@ -193,9 +194,23 @@ function entra() {
   const g = $('#ordina'); if (g) scrollTo({ top: g.getBoundingClientRect().top + scrollY - 56, behavior: 'auto' });
   document.documentElement.classList.add('in-ingresso'); // fermo finché sfuma l'ingresso
   if (!ing || riduci()) { fineIngresso(); return; }
-  // per ora una dissolvenza pulita: l'animazione d'entrata vera arriverà col video
-  ing.classList.add('via');
-  setTimeout(fineIngresso, 600);
+  // il video d'entrata con le pizze vere; se non parte subito, dissolvenza pulita
+  const v = document.createElement('video');
+  v.className = 'intro-video'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+  v.innerHTML = '<source src="video/intro.mp4" type="video/mp4">';
+  document.body.appendChild(v);
+  let chiuso = false;
+  const chiudi = () => {
+    if (chiuso) return; chiuso = true;
+    fineIngresso(); v.classList.add('via'); setTimeout(() => v.remove(), 600);
+  };
+  const via = setTimeout(() => { if (v.paused) { ing.classList.add('via'); setTimeout(chiudi, 600); } }, 1500);
+  v.addEventListener('playing', () => { clearTimeout(via); ing.classList.add('via'); }, { once: true });
+  v.addEventListener('ended', chiudi);
+  v.addEventListener('error', () => { clearTimeout(via); ing.classList.add('via'); setTimeout(chiudi, 600); });
+  v.addEventListener('click', chiudi);
+  const pr = v.play(); if (pr && pr.catch) pr.catch(() => { clearTimeout(via); ing.classList.add('via'); setTimeout(chiudi, 600); });
 }
 function vaiAllaGiostra() {
   const el = $('#ordina'); if (!el) return vaiAlMenu();
@@ -745,7 +760,7 @@ function montaGiostra() {
     info.innerHTML = `<p>${esc(d)}</p><div class="riga-prezzo"><b>€${esc(p)}</b>${pillola(t.v)}</div>`;
   }
   const ferma = () => { clearInterval(timer); timer = null; };
-  const parti = () => { ferma(); if (!riduci() && visibile && !document.hidden) timer = setInterval(() => vai(ora + 1, 1), 5200); };
+  const parti = () => { ferma(); if (!riduci() && visibile && !document.hidden && !document.documentElement.classList.contains('in-ingresso')) timer = setInterval(() => vai(ora + 1, 1), 5200); };
   punti.addEventListener('click', (e) => { const b = e.target.closest('[data-punto]'); if (!b) return; tocco(); vai(Number(b.dataset.punto)); parti(); });
   // frecce ai lati: si vede subito che ci sono altre pizze
   const chev = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -763,6 +778,8 @@ function montaGiostra() {
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { visibile = e.isIntersecting; visibile ? parti() : ferma(); }).observe(el);
   document.addEventListener('visibilitychange', () => (document.hidden ? ferma() : parti()));
   vai(0); parti();
+  // finché c'è l'ingresso (o il video) resta ferma sulla prima, come finisce il video
+  addEventListener('ingresso-finito', parti);
 }
 
 function montaVetrina() {
@@ -888,6 +905,7 @@ addEventListener('storage', (e) => {
 // link diretti, per Instagram o un QR: #prenota, #ordina, #carrello
 const ing = $('[data-hero]');
 if (ing && !document.documentElement.classList.contains('in-ingresso')) ing.remove();
+else if (ing && !riduci()) addEventListener('load', () => setTimeout(() => { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = 'video/intro.mp4'; l.type = 'video/mp4'; document.head.appendChild(l); }, 300));
 if (location.hash === '#prenota') apriPrenota();
 if (location.hash === '#carrello') apriCarrello();
 if (location.hash === '#ordina') setTimeout(vaiAllaGiostra, 100);

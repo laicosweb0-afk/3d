@@ -526,6 +526,10 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
 .ingresso .stato::before { background: rgba(255,255,255,.4); }
 .ingresso .stato.aperto::before { background: #7CF29A; }
 
+/* ---------- video d'entrata: a tutto schermo, sopra l'ingresso, poi sfuma sulle pizze ---------- */
+.intro-video { position: fixed; inset: 0; z-index: 39; width: 100%; height: 100%; object-fit: cover; background: #0B0A08; transition: opacity .55s var(--ease); }
+.intro-video.via { opacity: 0; pointer-events: none; }
+
 /* ---------- giostra: le pizze che girano, su fondo scuro con un riflesso caldo ---------- */
 .giro-sez { --fondo: #B5782A; position: relative; color: var(--crema); overflow: hidden;
   /* la stessa pietra nera con le venature d'oro dell'ingresso; al centro più scura, la pizza risalta */
