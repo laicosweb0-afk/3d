@@ -1173,3 +1173,7 @@ html.intro .promo-fab { display: none; }
 .shop-sec--offerte .shop-sec__title span { color: #B3261E; }
 .promo-pop__list--1 { grid-template-columns: 1fr !important; max-width: 20rem; margin: 0 auto; } .promo-pop__list--1 a { font-size: 1rem; }
 .pcard__badge--venduto { color: #6e6e73; }
+.pcard--venduto .pcard__media img { opacity: .55; filter: grayscale(.3); }
+.pcard--venduto .pcard__price { color: #6e6e73; }
+.promo-pop__list li.is-venduto img { opacity: .45; }
+.promo-pop__list li.is-venduto .promo-pop__prezzo { color: #9a9a9e; }

@@ -20,7 +20,7 @@ const BASE_URL = 'https://bazar-marrakech.vercel.app/';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const tel = (n) => 'tel:+39' + n.replace(/\D/g, '');
-const eur = (n) => '€ ' + String(Math.round(n * 100) / 100).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const eur = (n) => '€\u00a0' + String(Math.round(n * 100) / 100).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const prezzo = (p) => (p == null ? '<span class="price price--req">Prezzo su richiesta</span>' : `<span class="price">${eur(p)}</span>`);
 const indirizzo = `${NEGOZIO.via}, ${NEGOZIO.cap} ${NEGOZIO.citta} (${NEGOZIO.provincia})`;
 const fasce = (o) => o.fasce.map(([a, b]) => `${a} – ${b}`).join(' · ');
@@ -36,8 +36,8 @@ const REPARTI = [
 /** Prima i nuovi arrivi disponibili, in fondo gli ultimi pezzi. */
 const ORDINE = (a, b) => ({ disponibile: 0, undefined: 1, ultimi: 2 }[a.stato] - { disponibile: 0, undefined: 1, ultimi: 2 }[b.stato]);
 SET.sort(ORDINE);
-/** In vetrina solo quel che c'è: i venduti hanno ancora la loro pagina, ma non compaiono negli elenchi. */
-const VIS = SET.filter((s) => s.stato !== 'venduto');
+/** I venduti restano in vetrina con la scritta «Venduto», in fondo agli elenchi. */
+const VIS = [...SET.filter((s) => s.stato !== 'venduto'), ...SET.filter((s) => s.stato === 'venduto')];
 const COLLEZIONI = [...new Map(SET.map((s) => [s.stile, { stile: s.stile, nome: s.collezione, pranzo: s.tipo === 'pranzo', complemento: s.tipo === 'complemento' }])).values()];
 /** L'etichetta sopra il nome: «Collezione Capitonné», oppure «Sala da pranzo». */
 const etichetta = (s) => (s.tipo === 'pranzo' ? 'Sala da pranzo' : s.tipo === 'complemento' ? 'Complemento d’arredo' : `Collezione ${s.collezione}`);
@@ -72,6 +72,7 @@ const jsonLdNegozio = (root) => ({
  *  fissa in basso, così resta raggiungibile anche dopo averlo chiuso. */
 function promo(root) {
   const off = VIS.filter((x) => x.offerta);
+  const liberi = off.filter((x) => x.stato !== 'venduto');
   const p = off.length ? eur(off[0].prezzo) : '';
   return `<div class="promo-pop" data-promo hidden>
   <div class="promo-pop__bg" data-promo-chiudi></div>
@@ -80,15 +81,15 @@ function promo(root) {
     <div class="promo-pop__copy">
       <p class="promo-pop__eyebrow promo-pop__eyebrow--offerta">In offerta</p>
       <h2 class="promo-pop__title" id="promo-titolo">Set completo a ${p}.</h2>
-      <p class="promo-pop__sub">${off.length === 1 ? `Ultimo set rimasto: ${esc(off[0].nome)}, ${esc(off[0].colore.nome.toLowerCase())}. ` : ''}2 divani da 3 posti e 2 poltrone, tutto a ${p}.</p>
+      <p class="promo-pop__sub">${liberi.length === 1 ? `Ultimo set rimasto: ${esc(liberi[0].nome)}, ${esc(liberi[0].colore.nome.toLowerCase())}. ` : ''}2 divani da 3 posti e 2 poltrone, tutto a ${p}.</p>
     </div>
-    <ul class="promo-pop__list promo-pop__list--${off.length}">${off.map((x) => `<li><a href="${root}salotti/${x.slug}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${x.slug}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}<b class="promo-pop__prezzo">${eur(x.prezzo)}</b></a></li>`).join('')}</ul>
+    <ul class="promo-pop__list promo-pop__list--${off.length}">${off.map((x) => `<li${x.stato === 'venduto' ? ' class="is-venduto"' : ''}><a href="${root}salotti/${x.slug}/"><span class="promo-pop__thumb"><img src="${root}img/mini/${x.slug}.webp" width="400" height="300" alt="" decoding="async"></span>${esc(x.nome)}<b class="promo-pop__prezzo">${x.stato === 'venduto' ? 'Venduto' : eur(x.prezzo)}</b></a></li>`).join('')}</ul>
     <div class="promo-pop__copy promo-pop__copy--foot">
-      <div class="pills"><a class="pill" href="${root}#offerte" data-promo-chiudi-link>Vedi le offerte</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
+      <div class="pills"><a class="pill" href="${root}#offerte" data-promo-chiudi-link>Vedi l’offerta</a><button class="pill pill--line" type="button" data-promo-chiudi>Più tardi</button></div>
     </div>
   </div>
 </div>
-<a class="promo-fab" href="${root}#offerte" data-promo-fab aria-label="Offerta: set completo a ${p}"><img src="${root}img/mini/${off[0] ? off[0].slug : 'salotto-perla'}.webp" width="400" height="300" alt=""><span><small>In offerta</small>Set completo ${p}</span></a>`;
+<a class="promo-fab" href="${root}#offerte" data-promo-fab aria-label="Offerta: set completo a ${p}"><img src="${root}img/mini/${liberi[0] ? liberi[0].slug : 'salotto-perla'}.webp" width="400" height="300" alt=""><span><small>In offerta</small>Set completo ${p}</span></a>`;
 }
 
 function layout({ path, title, description, body, root, nav = '', image = 'salotto-completo', jsonLd = null, noindex = false, bodyClass = '', heroOver = false, scripts = '' }) {
@@ -257,7 +258,7 @@ const prodImg = (f) => {
 const SALAH = NEGOZIO.telefoni.find((t) => t.nome === 'Salah') || NEGOZIO.telefoni[0];
 /** Il messaggio per Salah: nome, colore e il link del prodotto. WhatsApp mostra
  *  da solo l'anteprima con la foto (og:image della scheda). */
-const waPreventivo = (s) => waLink(s.offerta && s.prezzo
+const waPreventivo = (s) => waLink(s.offerta && s.prezzo && s.stato !== 'venduto'
   ? `Ciao Salah! Mi interessa il ${s.nome} in offerta a ${eur(s.prezzo)} (2 divani da 3 posti e 2 poltrone). Vorrei sapere il costo della spedizione.\n${BASE_URL}salotti/${s.slug}/`
   : `Ciao Salah! Vorrei un preventivo per: ${s.nome} (${s.colore.nome}), con la spedizione.\n${BASE_URL}salotti/${s.slug}/`);
 const waArticolo = (nome, pagina) => waLink(`Ciao Salah! Vorrei informazioni e un preventivo per: ${nome}.\n${BASE_URL}${pagina}`);
@@ -278,21 +279,21 @@ const categoriaDi = (s) => (s.tipo === 'pranzo' ? ['collezioni/sale-da-pranzo/',
 function pcard(p, root) {
   const media = `<img src="${root}img/${p.img.file}.webp" alt="${esc(p.img.alt || p.nome)}" loading="lazy" decoding="async">`;
   const cls = `pcard__media${p.img.studio ? '' : ' pcard__media--foto'}`;
-  return `<article class="pcard" data-tags="${p.tags || ''}">
+  return `<article class="pcard${p.venduto ? ' pcard--venduto' : ''}" data-tags="${p.tags || ''}">
   ${p.href ? `<a class="${cls}" href="${p.href}" tabindex="-1" aria-hidden="true">${media}</a>` : `<div class="${cls}">${media}</div>`}
   <div class="pcard__body">
     ${p.badge ? `<p class="pcard__badge pcard__badge--${p.badgeTipo}">${p.badge}</p>` : ''}
     <h3 class="pcard__name">${p.href ? `<a href="${p.href}">${esc(p.nome)}</a>` : esc(p.nome)}</h3>
     <p class="pcard__meta">${p.meta}</p>
-    <p class="pcard__price">${p.prezzo ? eur(p.prezzo) : 'Prezzo su richiesta'}</p>
+    <p class="pcard__price">${p.venduto ? 'Venduto' : p.prezzo ? eur(p.prezzo) : 'Prezzo su richiesta'}</p>
     ${p.nota ? `<p class="pcard__nota">${esc(p.nota)}</p>` : ''}
-    <a class="pcard__cta" href="${p.wa}" target="_blank" rel="noopener">${ICON_WA}<span>Chiedi preventivo</span></a>
+    <a class="pcard__cta" href="${p.wa}" target="_blank" rel="noopener">${ICON_WA}<span>${p.venduto ? 'Chiedi disponibilità' : 'Chiedi preventivo'}</span></a>
   </div>
 </article>`;
 }
 const setP = (s, root) => ({
   nome: s.nome, href: `${root}salotti/${s.slug}/`, img: prodImg(s.copertina || s.foto[0]),
-  badge: s.offerta ? 'In offerta' : s.stato === 'disponibile' ? 'Nuovo arrivo' : s.stato === 'ultimi' ? 'Ultimi pezzi' : '', badgeTipo: s.offerta ? 'offerta' : s.stato, nota: s.offerta || '',
+  badge: s.stato === 'venduto' ? 'Venduto' : s.offerta ? 'In offerta' : s.stato === 'disponibile' ? 'Nuovo arrivo' : s.stato === 'ultimi' ? 'Ultimi pezzi' : '', badgeTipo: s.stato === 'venduto' ? 'venduto' : s.offerta ? 'offerta' : s.stato, nota: s.stato === 'venduto' ? '' : s.offerta || '', venduto: s.stato === 'venduto',
   meta: `<i class="swatch" style="background:${s.colore.hex}"></i>${esc(s.colore.nome)} · ${esc(s.tipo === 'pranzo' ? 'Sala da pranzo' : s.tipo === 'complemento' ? 'Complemento' : s.collezione)}`,
   tags: `${s.colore.id} ${s.stato || ''}${s.offerta ? ' offerta' : ''}`, wa: waPreventivo(s), prezzo: s.prezzo,
 });
@@ -568,7 +569,7 @@ for (const s of SET) {
       ${badge}
       <h1 class="pinfo__name">${esc(s.nome)}</h1>
       <p class="pinfo__price">${s.stato === 'venduto' ? 'Venduto' : s.prezzo ? eur(s.prezzo) : 'Prezzo su richiesta'}</p>
-      ${s.offerta ? `<p class="pinfo__nota">${esc(s.offerta)}</p>` : ''}
+      ${s.offerta && s.stato !== 'venduto' ? `<p class="pinfo__nota">${esc(s.offerta)}</p>` : ''}
       <p class="pinfo__intro">${esc(s.breve)}</p>
       <p class="pinfo__color"><span>Colore</span><i class="swatch" style="background:${s.colore.hex}"></i>${esc(s.colore.nome)}</p>
       <div class="pinfo__cta" data-buy-main>

@@ -571,6 +571,42 @@ window.BM = {
         "Due poltrone"
       ],
       "configurazioni": []
+    },
+    {
+      "slug": "salotto-ardesia",
+      "nome": "Salotto Ardesia",
+      "collezione": "Chesterfield",
+      "prezzo": 1490,
+      "foto": {
+        "file": "nuovi/salotto-ardesia-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Ardesia: due divani capitonné, due poltrone a orecchioni e tavolino effetto marmo nero"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolino effetto marmo nero"
+      ],
+      "configurazioni": []
+    },
+    {
+      "slug": "salotto-taupe",
+      "nome": "Salotto Taupe",
+      "collezione": "Chesterfield",
+      "prezzo": 1490,
+      "foto": {
+        "file": "nuovi/salotto-taupe-1",
+        "w": 896,
+        "h": 672,
+        "alt": "Salotto Taupe: due divani capitonné, due poltrone a orecchioni e tavolini"
+      },
+      "composizione": [
+        "Due divani capitonné",
+        "Due poltrone a orecchioni",
+        "Tavolini effetto marmo bianco"
+      ],
+      "configurazioni": []
     }
   ]
 };
