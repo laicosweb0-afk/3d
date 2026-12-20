@@ -179,11 +179,7 @@ function montaMenu() {
   mostra();
   return (id) => { attiva = id; cerca.value = ''; mostra(); };
 }
-/* ---------- ingresso e parata ---------- */
-// tutte le pizze vere dello Spicchio (anche quelle ancora senza nome: qui si vedono soltanto, senza nome né prezzo)
-const PARATA = ['nocina', 'delizia', 'oasi', 'fico-doro', 'regina', 'vegetariana', 'sbricioloro',
-  'altra-01', 'altra-02', 'altra-03', 'altra-04', 'altra-05', 'altra-06', 'altra-07', 'altra-08'].map((n) => `img/pizze-giro/${n}.webp`);
-function precaricaParata() { PARATA.forEach((src) => { const im = new Image(); im.decoding = 'async'; im.src = src; }); }
+/* ---------- ingresso ---------- */
 let entrato = false;
 function fineIngresso() {
   const ing = $('[data-hero]'); if (ing) ing.remove();
@@ -195,41 +191,11 @@ function entra() {
   const ing = $('[data-hero]');
   document.documentElement.classList.remove('in-ingresso');
   const g = $('#ordina'); if (g) scrollTo({ top: g.getBoundingClientRect().top + scrollY - 56, behavior: 'auto' });
-  document.documentElement.classList.add('in-ingresso'); // fermo finché gira la parata
-  if (!ing || riduci() || !Element.prototype.animate) { fineIngresso(); return; }
-  const W = innerWidth, H = innerHeight, S = Math.min(W, H * .62);
-  const par = document.createElement('div'); par.className = 'parata'; par.setAttribute('aria-hidden', 'true');
-  const logo = `<img class="p-logo" src="img/logo-oro-hd.png" alt="" width="396" height="488">`;
-  par.innerHTML = logo + PARATA.map((src) => `<img src="${src}" alt="" width="560" height="560" decoding="async">`).join('');
-  document.body.appendChild(par);
+  document.documentElement.classList.add('in-ingresso'); // fermo finché sfuma l'ingresso
+  if (!ing || riduci()) { fineIngresso(); return; }
+  // per ora una dissolvenza pulita: l'animazione d'entrata vera arriverà col video
   ing.classList.add('via');
-  const imgs = $$('img:not(.p-logo)', par), pl = $('.p-logo', par);
-  const D = 3600, anim = [];
-  // due anelli: dentro le 7 con il nome, fuori le altre 8, girano in versi opposti
-  imgs.forEach((im, i) => {
-    const dentro = i < 7, n = dentro ? 7 : 8, k = dentro ? i : i - 7;
-    const P = S * (dentro ? .3 : .24), R = S * (dentro ? .5 : .86), v = dentro ? 1 : -1;
-    const a = (k / n) * 360 + (dentro ? 0 : 22), giro = 150 * v;
-    im.style.width = im.style.height = `${P}px`; im.style.margin = `${-P / 2}px 0 0 ${-P / 2}px`;
-    const t = (ang, r, sp, sc) => `rotate(${ang}deg) translateY(${-r}px) rotate(${-ang + sp}deg) scale(${sc})`;
-    const primo = i === 0, fin = primo ? Math.min(W * .82, 420) / P : .3;
-    anim.push(im.animate([
-      { transform: t(a - 40 * v, R * 1.5, -90, .6), opacity: 0, offset: 0 },
-      { transform: t(a, R, 0, 1), opacity: 1, offset: .26 + k * .012 },
-      { transform: t(a + giro, R, 200 * v, 1), opacity: 1, offset: .72 },
-      { transform: t(a + giro * 1.25, primo ? 0 : R * .2, 320 * v, fin), opacity: primo ? 1 : 0, offset: 1 },
-    ], { duration: D, easing: 'cubic-bezier(.55,.05,.35,1)', fill: 'forwards', delay: 250 }));
-  });
-  anim.push(pl.animate([{ opacity: 0, scale: .8 }, { opacity: 1, scale: 1, offset: .16 }, { opacity: 1, scale: 1, offset: .7 }, { opacity: 0, scale: .9 }],
-    { duration: D, easing: 'ease-in-out', fill: 'forwards', delay: 250 }));
-  let finito = false;
-  const chiudi = () => {
-    if (finito) return; finito = true;
-    fineIngresso(); par.classList.add('via'); setTimeout(() => par.remove(), 520);
-  };
-  anim[0].finished.then(chiudi).catch(chiudi);
-  par.addEventListener('click', () => { anim.forEach((x) => x.finish()); chiudi(); });
-  setTimeout(() => { if (ing.isConnected) ing.remove(); }, 700);
+  setTimeout(fineIngresso, 600);
 }
 function vaiAllaGiostra() {
   const el = $('#ordina'); if (!el) return vaiAlMenu();
@@ -922,7 +888,6 @@ addEventListener('storage', (e) => {
 // link diretti, per Instagram o un QR: #prenota, #ordina, #carrello
 const ing = $('[data-hero]');
 if (ing && !document.documentElement.classList.contains('in-ingresso')) ing.remove();
-else if (ing) addEventListener('load', () => setTimeout(precaricaParata, 400));
 if (location.hash === '#prenota') apriPrenota();
 if (location.hash === '#carrello') apriCarrello();
 if (location.hash === '#ordina') setTimeout(vaiAllaGiostra, 100);
