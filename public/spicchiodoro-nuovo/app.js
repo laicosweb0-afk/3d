@@ -195,23 +195,13 @@ function entra() {
   const g = $('#ordina'); if (g) scrollTo({ top: g.getBoundingClientRect().top + scrollY - 56, behavior: 'auto' });
   document.documentElement.classList.add('in-ingresso'); // fermo finché sfuma l'ingresso
   if (!ing || riduci()) { fineIngresso(); return; }
-  // il video d'entrata con le pizze vere; se non parte subito, dissolvenza pulita
-  const v = document.createElement('video');
-  v.className = 'intro-video'; v.muted = true; v.playsInline = true; v.preload = 'auto';
-  v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
-  v.innerHTML = '<source src="video/intro.mp4" type="video/mp4">';
-  document.body.appendChild(v);
-  let chiuso = false;
-  const chiudi = () => {
-    if (chiuso) return; chiuso = true;
-    fineIngresso(); v.classList.add('via'); setTimeout(() => v.remove(), 600);
-  };
-  const via = setTimeout(() => { if (v.paused) { ing.classList.add('via'); setTimeout(chiudi, 600); } }, 1500);
-  v.addEventListener('playing', () => { clearTimeout(via); ing.classList.add('via'); }, { once: true });
-  v.addEventListener('ended', chiudi);
-  v.addEventListener('error', () => { clearTimeout(via); ing.classList.add('via'); setTimeout(chiudi, 600); });
-  v.addEventListener('click', chiudi);
-  const pr = v.play(); if (pr && pr.catch) pr.catch(() => { clearTimeout(via); ing.classList.add('via'); setTimeout(chiudi, 600); });
+  // ingresso che sfuma piano; la pizza arriva dal buio, poi i testi
+  const sez = $('[data-giro-sez]');
+  if (sez) { sez.classList.add('arrivo'); void sez.offsetWidth; }
+  ing.classList.add('via');
+  setTimeout(() => sez && sez.classList.add('arriva'), 280);
+  setTimeout(fineIngresso, 900);
+  setTimeout(() => sez && sez.classList.remove('arrivo', 'arriva'), 2400);
 }
 function vaiAllaGiostra() {
   const el = $('#ordina'); if (!el) return vaiAlMenu();
@@ -908,7 +898,6 @@ addEventListener('storage', (e) => {
 // link diretti, per Instagram o un QR: #prenota, #ordina, #carrello
 const ing = $('[data-hero]');
 if (ing && !document.documentElement.classList.contains('in-ingresso')) ing.remove();
-else if (ing && !riduci()) addEventListener('load', () => setTimeout(() => { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = 'video/intro.mp4'; l.type = 'video/mp4'; document.head.appendChild(l); }, 300));
 if (location.hash === '#prenota') apriPrenota();
 if (location.hash === '#carrello') apriCarrello();
 if (location.hash === '#ordina') setTimeout(vaiAllaGiostra, 100);
