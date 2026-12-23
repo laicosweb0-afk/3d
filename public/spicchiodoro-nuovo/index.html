@@ -667,6 +667,81 @@ html.in-ingresso .testata, html.in-ingresso .barra { visibility: hidden; }
   *, *::before, *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
   .appare { opacity: 1; transform: none; }
 }
+
+/* ================= menù e scheda del piatto: scuri, come il resto del sito ================= */
+#menu { background: #0B0A08; color: var(--crema); padding-bottom: 64px; }
+#menu .micro { color: rgba(251,244,232,.55); }
+#menu h2.gigante { color: var(--crema); }
+#menu .intro-sez { color: rgba(251,244,232,.6); }
+#menu .cerca svg { color: rgba(251,244,232,.45); }
+#menu .cerca input { background: rgba(255,255,255,.05); border: 1px solid rgba(251,244,232,.1); color: var(--crema); border-radius: 12px; }
+#menu .cerca input::placeholder { color: rgba(251,244,232,.4); }
+#menu .cerca input:focus { background: rgba(255,255,255,.07); border-color: rgba(196,162,103,.5); box-shadow: none; }
+/* sezioni: testo con un filo d'oro sotto, niente pillole */
+#menu .seg-fermo { background: rgba(11,10,8,.9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(251,244,232,.08); padding-top: 4px; padding-bottom: 0; }
+#menu .seg { background: none; padding: 0; border-radius: 0; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+#menu .seg::-webkit-scrollbar { display: none; }
+#menu .seg button { flex: 1 0 auto; min-height: 48px; border-radius: 0; padding: 0 6px; font: 500 15px/1 var(--sans); letter-spacing: -.005em; color: rgba(251,244,232,.5); opacity: 1; }
+#menu .seg button[aria-selected="true"] { color: var(--crema); font-weight: 600; }
+#menu .seg-pollice { top: auto; bottom: 0; height: 2px; border-radius: 2px; background: #C4A267; box-shadow: none; }
+/* titolo di sezione: corsivo elegante e un filo */
+#menu .sez { font: italic 400 30px/1.05 var(--elegante); letter-spacing: 0; text-transform: none; color: var(--crema); margin: 46px 0 4px; padding-bottom: 12px; border-bottom: 1px solid rgba(196,162,103,.35); }
+#menu .sez-nota, #menu .lead { color: rgba(251,244,232,.55); }
+/* righe */
+#menu .piatto { border-bottom: 1px solid rgba(251,244,232,.07); }
+#menu .p-apri { position: relative; padding: 18px 50px 18px 0; color: var(--crema); }
+#menu .p-testa { gap: 14px; }
+#menu .p-nome { font: 600 17px/1.25 var(--sans); letter-spacing: -.015em; color: var(--crema); }
+#menu .p-nome small { color: rgba(251,244,232,.5); }
+#menu .casa { color: #C4A267; }
+#menu .p-prezzo { font: 500 15px/1.25 var(--sans); color: rgba(251,244,232,.7); }
+#menu .p-desc { color: rgba(251,244,232,.52); font-size: 14.5px; line-height: 1.45; margin-top: 5px; }
+#menu .formati span { color: rgba(251,244,232,.52); }
+#menu .formati b { color: rgba(251,244,232,.8); }
+#menu .p-add { position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 34px; height: 34px; background: transparent; border: 1px solid rgba(196,162,103,.55); color: #D9BD86; }
+#menu .p-add svg { width: 14px; height: 14px; }
+#menu .p-q { position: absolute; top: -7px; right: -7px; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; display: grid; place-items: center; margin: 0; background: #C4A267; color: #15100C; font: 700 11px/1 var(--sans); }
+#menu .p-q[hidden] { display: none; }
+#menu .impasti { background: rgba(255,255,255,.03); border: 1px solid rgba(251,244,232,.08); }
+#menu .impasti .micro { color: #C4A267; }
+#menu .impasto + .impasto { border-top-color: rgba(251,244,232,.07); }
+#menu .impasti .p-nome { font-weight: 600; }
+#menu .scelta-nota, #menu .vuoto { color: rgba(251,244,232,.5); }
+#menu .nota-menu { color: rgba(251,244,232,.4); }
+
+/* scheda del piatto */
+.foglio.scheda { background: #100E0C; color: var(--crema); box-shadow: 0 -10px 50px rgba(0,0,0,.6); }
+.scheda .maniglia { background: rgba(251,244,232,.18); }
+.scheda .chiudi svg { background: rgba(255,255,255,.1); color: var(--crema); box-shadow: none; }
+.scheda .s-disco { position: relative; width: min(74%, 330px); aspect-ratio: 1; margin: -6px auto 22px; }
+.scheda .s-disco::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 30px 50px -14px rgba(0,0,0,.85), 0 0 90px -10px rgba(196,162,103,.18); }
+.scheda .s-disco img { position: relative; width: 100%; height: 100%; animation: gira 70s linear infinite; }
+.scheda .s-foto { margin: -30px calc(-1 * var(--gutter)) 18px; }
+.scheda .s-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+.scheda .micro { font: 600 11px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: #C4A267; margin-bottom: 10px; }
+.scheda .f-titolo { font: 400 46px/.98 var(--elegante); letter-spacing: -.01em; color: var(--crema); padding-right: 0; }
+.scheda .f-titolo small { color: rgba(251,244,232,.5); }
+.scheda .f-desc { color: rgba(251,244,232,.68); font-size: 16px; line-height: 1.5; margin-top: 14px; }
+.scheda .f-prezzo { font: 500 16px/1 var(--sans); color: rgba(251,244,232,.6); margin-top: 14px; }
+.scheda .etichetta { font: 600 11px/1 var(--sans); letter-spacing: .2em; color: rgba(251,244,232,.45); margin-bottom: 12px; }
+.scheda .scelte { background: transparent; border: 1px solid rgba(251,244,232,.1); border-radius: 14px; }
+.scheda .scelta + .scelta { border-top-color: rgba(251,244,232,.07); }
+.scheda .scelta::before { border-color: rgba(251,244,232,.3); }
+.scheda .scelta:has(input:checked)::before { border: 6px solid #C4A267; }
+.scheda .scelta-testo { color: var(--crema); }
+.scheda .scelta-extra { color: rgba(251,244,232,.5); }
+.scheda .scelta-nota { color: rgba(251,244,232,.45); }
+.scheda .scelta-nota b { color: rgba(251,244,232,.7); }
+.scheda .chip { background: transparent; border: 1px solid rgba(251,244,232,.16); color: var(--crema); }
+.scheda .chip[aria-pressed="true"] { border-color: rgba(251,244,232,.08); color: rgba(251,244,232,.35); }
+.scheda .campo { background: rgba(255,255,255,.04); border: 1px solid rgba(251,244,232,.1); color: var(--crema); }
+.scheda .campo::placeholder { color: rgba(251,244,232,.35); }
+.scheda .campo:focus { border-color: rgba(196,162,103,.5); }
+.scheda .aggiungi-barra { background: rgba(16,14,12,.94); border-top: 1px solid rgba(251,244,232,.08); }
+.scheda .passo { background: transparent; border: 1px solid rgba(251,244,232,.16); }
+.scheda .passo button { color: var(--crema); }
+.scheda .passo output { color: var(--crema); }
+.scheda .aggiungi-barra .btn.oro { background: #C4A267; color: #15100C; }
 </style>
 <script>if (!location.hash || location.hash === '#prenota') document.documentElement.classList.add('in-ingresso');</script>
 </head>

@@ -38,6 +38,7 @@ const SVG = {
    possono avere lo stesso nome, es. Erdinger alla spina e in bottiglia). */
 const PRODOTTI = new Map();
 const PIATTI = new Map();               // per nome: la prima voce con quel nome
+const SCONTORNATE = new Map((typeof TONDI !== 'undefined' ? TONDI : []).map((t) => [t.nome, t.img.split('/').pop()]));
 const FOTO = new Map([...PIZZE_FIRMA, ...(typeof FOTO_PIATTI !== 'undefined' ? FOTO_PIATTI : [])].filter((x) => x.foto).map((x) => [x.nome, x.foto]));
 MENU.forEach((s) => s.sezioni.forEach((z, zi) => z.piatti.forEach((p, pi) => {
   const v = { id: `${s.id}-${zi}-${pi}`, p, cat: s, sezione: z.titolo || s.nome };
@@ -126,7 +127,7 @@ function riga(v) {
   return `<li class="piatto"><button type="button" class="p-apri" data-prodotto="${v.id}">
     <span class="p-testa"><span class="p-nome">${esc(n)}${x.q ? ` <small>${esc(x.q)}</small>` : ''}${x.c ? ' <span class="casa">Della casa</span>' : ''}</span>${v.p[2] ? `<span class="p-prezzo">€${esc(v.p[2])}</span>` : ''}</span>
     ${d ? `<span class="p-desc">${esc(d)}</span>` : ''}${formati}
-    <span class="p-piede"><span class="p-q" data-q-di="${v.id}"${q ? '' : ' hidden'}>${q} nel carrello</span><span class="p-add" aria-hidden="true">${SVG.piu}</span></span>
+    <span class="p-add" aria-hidden="true">${SVG.piu}<span class="p-q" data-q-di="${v.id}"${q ? '' : ' hidden'}>${q}</span></span>
   </button></li>`;
 }
 const impastiHtml = () => `<div class="impasti"><p class="micro">Impasti speciali</p>${IMPASTI.map(([n, pr, d]) => `<div class="impasto"><div class="p-testa"><span class="p-nome">${esc(n)}</span><span class="p-prezzo">${esc(pr)}</span></div>${d ? `<p class="p-desc">${esc(d)}</p>` : ''}</div>`).join('')}<p class="scelta-nota senza-margine">Si scelgono nella scheda di ogni pizza.</p></div>`;
@@ -137,7 +138,7 @@ function pannello(s) {
     ${s.impasti ? impastiHtml() : ''}`;
 }
 function aggiornaQuantitaRighe() {
-  $$('[data-q-di]').forEach((el) => { const q = inCarrello(el.dataset.qDi); el.hidden = !q; el.textContent = `${q} nel carrello`; });
+  $$('[data-q-di]').forEach((el) => { const q = inCarrello(el.dataset.qDi); el.hidden = !q; el.textContent = q; });
 }
 
 /* ---------- il menù, in pagina ---------- */
@@ -324,7 +325,8 @@ function apriProdotto(id, rigaEsistente = null) {
   const ingr = ingredienti(v);
   const radio = (nome, voci) => `<div class="scelte" role="radiogroup">${voci.map(([val, etichetta, extra, sel]) => `<label class="scelta"><input type="radio" name="${nome}" value="${esc(val)}"${sel ? ' checked' : ''}><span class="scelta-testo">${esc(etichetta)}</span>${extra ? `<span class="scelta-extra">${esc(extra)}</span>` : ''}</label>`).join('')}</div>`;
   const f = foglio(`
-    ${foto ? `<img class="f-foto" src="img/${foto[0]}" alt="${esc(foto[1])}" style="object-position:${foto[2]}">` : ''}
+    ${SCONTORNATE.get(n) ? `<div class="s-disco"><img src="img/pizze-hd/${SCONTORNATE.get(n)}" alt="La ${esc(n)} vista dall’alto" width="1400" height="1400" decoding="async"></div>`
+      : foto ? `<div class="s-foto"><img src="img/${foto[0]}" alt="${esc(foto[1])}" style="object-position:${foto[2]}"></div>` : ''}
     <p class="micro oro">${esc(v.sezione)}</p>
     <h2 class="f-titolo">${esc(n)}${x.q ? ` <small>${esc(x.q)}</small>` : ''}</h2>
     ${d ? `<p class="f-desc">${esc(d)}</p>` : ''}
@@ -339,6 +341,7 @@ function apriProdotto(id, rigaEsistente = null) {
       <button type="button" class="btn oro" data-aggiungi></button>
     </div>`, n);
   const fe = f.foglio;
+  fe.classList.add('scheda');
   const aggiorna = () => {
     const unit = prezzoUnitario({ id, formato: st.formato, impasto: st.impasto });
     $('[data-qv]', fe).textContent = st.q;
