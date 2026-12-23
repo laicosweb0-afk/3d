@@ -51,8 +51,7 @@ const ORDINI = {
 const PIZZE_FIRMA = [
   { nome: 'Spicchio d’oro', foto: ['forno.jpg', 'Una pizza appena uscita dal forno a legna', '50% 72%'] },
   { nome: 'San Savino' },
-  { nome: 'Nocina', foto: ['pizze/nocina.jpg', 'La Nocina: crudo di Parma, burrata e noci', '50% 50%'] },
-  { nome: 'Focosa' },
+  { nome: 'Nocina', foto: ['pizze/nocina.jpg', 'La Nocina con la burrata e le noci', '50% 50%'] },
 ];
 
 /* FOTO DEI PIATTI — foto vere dello Spicchio (galleria), solo dove la pizza è riconoscibile
@@ -80,7 +79,7 @@ const TONDI = [
   { nome: 'Sbriciol’Oro', img: 'pizze-hd/sbricioloro.webp', colore: '#7A4A2A' },
 ];
 
-const CUCINA_SCELTA = ['Cappelletti', 'Tagliatelle', 'Garganelli alla zingara', 'Tagliere rustico'];
+const CUCINA_SCELTA = ['Cappelletti', 'Tagliatelle al ragù', 'Garganelli alla carbonara', 'Tagliere rustico'];
 
 /* IL LOCALE — foto, didascalia, inquadratura. */
 const LOCALE = [
@@ -109,79 +108,99 @@ const IMPASTI = [
 ];
 
 /* IL MENÙ — piatto: [nome, ingredienti, prezzo, { q: quantità, c: della casa, t: formati, v: scelte }]
-   `v` elenca le alternative già scritte nel menù (es. «al ragù oppure panna e
-   prosciutto»): il cliente ne sceglie una, senza differenza di prezzo.
+   Copiato dal menù sul sito del locale (spicchiodoro.it), dicembre 2026.
+   `v` elenca le alternative già scritte nel menù: il cliente ne sceglie una,
+   senza differenza di prezzo.
    `rimozioni: true` su una categoria: nella scheda si possono togliere gli
-   ingredienti elencati, gratis.
-   I `lead` sono le frasi del menù cartaceo, riportate così come sono. */
+   ingredienti elencati, gratis. `impasti: false` su una sezione: lì niente
+   scelta dell'impasto (es. le schiacciatine). */
 const MENU = [
   { id: 'pizze', nome: 'Pizze', rimozioni: true,
     lead: 'Cotte nel forno a legna. Lenta maturazione, passione artigianale e ingredienti selezionati: una pizza leggera, profumata e fragrante ad ogni morso.',
     impasti: true,
     sezioni: [
-      { titolo: 'Le classiche', piatti: [
-        ['Margherita', 'Pomodoro Cirio, fiordilatte, basilico', '6'],
+      { titolo: 'La nostra pizza', piatti: [
+        ['Margherita', 'Una stesa Cirio, fiordilatte, basilico', '6'],
         ['Marinara', 'Pomodoro Cirio, aglio, origano, olio', '5'],
         ['Napoli', 'Pomodoro Cirio, fiordilatte, acciughe, origano', '8'],
-        ['Diavola', 'Pomodoro Cirio, fiordilatte, salame piccante', '8,50'],
+        ['Diavola', 'Pomodoro Cirio, fiordilatte, salame piccante', '8'],
         ['Wurstel e patatine', 'Pomodoro Cirio, fiordilatte, wurstel, patatine fritte Extra Wonders', '9'],
-        ['Capricciosa', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, funghi freschi, carciofi, salsiccia', '10'],
+        ['Capricciosa', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, funghi freschi, carciofi, salsiccia', '11'],
         ['Quattro stagioni', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, funghi freschi, carciofi, olive', '10'],
-        ['Romana', 'Pomodoro Cirio, fiordilatte, acciughe, capperi, origano', '9'],
+        ['Romana', 'Pomodoro Cirio, fiordilatte, acciughe, capperi, origano', '8'],
         ['Vegetariana', 'Pomodoro Cirio, fiordilatte, verdure miste al forno', '9'],
-        ['Tonno cipolla', 'Pomodoro Cirio, fiordilatte, tonno, cipolla', '8,50'],
+        ['Trevigiana', 'Pomodoro Cirio, fiordilatte, radicchio, pancetta arrotolata', '8'],
+        ['Tonno e cipolla', 'Pomodoro Cirio, fiordilatte, tonno, cipolla', '8'],
         ['Crudo', 'Pomodoro Cirio, fiordilatte, crudo di Parma in uscita', '9'],
         ['Speck e gorgonzola', 'Pomodoro Cirio, fiordilatte, speck, gorgonzola', '10'],
         ['Speck e provola', 'Pomodoro Cirio, fiordilatte, speck, provola', '10'],
-        ['Trevigiana', 'Pomodoro Cirio, fiordilatte, radicchio, pancetta arrotolata', '9'],
-        ['Boscaiola', 'Pomodoro Cirio, fiordilatte, porcini, pancetta arrotolata, grana', '11'],
-        ['Affumicata', 'Pomodoro Cirio, fiordilatte, pancetta arrotolata, scamorza', '10'],
+        ['Parmigiana', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, melanzane, Grana a scaglie', '11'],
+        ['Boscaiola', 'Pomodoro Cirio, fiordilatte, porcini, pancetta arrotolata, Grana a scaglie', '11'],
+        ['Affumicata', 'Pomodoro Cirio, fiordilatte, scamorza affumicata, salsiccia', '10'],
         ['Manara caibo', 'Pomodoro Cirio, fiordilatte, salame piccante, cipolla, gorgonzola, olive nere', '11'],
-        ['Pataca', 'Pomodoro Cirio, fiordilatte, salsiccia, patate al forno', '9'] ] },
-      { titolo: 'Della casa', piatti: [
-        ['Spicchio d’oro', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, patate al forno, salsiccia, grana a scaglie', '11', { c: true }],
-        ['Duchessa', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, rucola, grana, aceto balsamico', '13'],
-        ['Rustica caramellata', 'Pomodoro Cirio, fiordilatte, pancetta arrotolata, cipolla caramellata, grana a scaglie in cottura', '10'],
-        ['Speciale', 'Pomodoro Cirio, bufala campana DOP, pomodorini, basilico', '9,50'],
-        ['Campestre', 'Pomodoro Cirio, funghi freschi, bufala campana DOP, in uscita: crudo di Parma, pomodorini, basilico', '13'],
-        ['Golosa', 'Pomodoro, fior di latte, pancetta, porcini, scamorza, patate al forno', '13'],
-        ['Tartufata', 'Crema di tartufo, fior di latte, pancetta, grana', '14'],
-        ['Sottobosco', 'Fior di latte, patate al forno, scamorza, in uscita: speck, ciuffetti di crema ai porcini', '13'],
-        ['Calorosa', 'Fior di latte, patate al forno, scamorza, porchetta artigianale', '14'] ] },
-      { titolo: 'Con la burrata', piatti: [
-        ['Sogno di Parma', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, burrata 100 g, rucola', '12'],
-        ['Delizia', 'Datterini, fiordilatte, in uscita: mortadella Favola, burrata 100 g, granella di pistacchi', '12'],
-        ['Regina', 'Datterini, fiordilatte, in uscita: burrata 100 g, basilico, olio d’oliva', '10'],
-        ['San Savino', 'Datterini, fiordilatte, salsiccia, in uscita: crudo di Parma, rucola, parmigiano a scaglie, glassa d’aceto balsamico', '14'],
-        ['Burrata suprema', 'Pomodoro Cirio, fiordilatte, salsiccia, in uscita: burrata 125 g, velatura d’olio tartufato', '13'],
+        ['Duchessa', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, rucola, Grana, aceto balsamico', '13'],
+        ['Spicchio d’oro', 'Pomodoro Cirio, fiordilatte, cotto alta qualità, patate al forno, salsiccia, Grana a scaglie', '11', { c: true }],
+        ['Patacca', 'Pomodoro Cirio, fiordilatte, salsiccia, patate al forno', '9'],
+        ['Rustica caramellata', 'Pomodoro Cirio, fiordilatte, pancetta arrotolata, cipolla caramellata, Grana a scaglie', '10'],
+        ['Speciale', 'Pomodoro Cirio, bufala campana DOP, pomodorini, basilico', '10'],
+        ['Campestre', 'Pomodoro Cirio, funghi freschi, bufala campana DOP, crudo di Parma in uscita, pomodorini, basilico', '13'],
+        ['Sogno di Parma', 'Pomodoro Cirio, fiordilatte, crudo di Parma in uscita, burrata 100 g, rucola', '14'],
+        ['Lugo', 'Pomodoro Cirio, fiordilatte, salsiccia, peperoni, funghi freschi', '11'],
+        ['Fusignano', 'Fiordilatte, speck, gorgonzola, noci, cipolla caramellata', '12'],
+        ['Alfonsine', 'Fiordilatte, mortadella Favola, burrata, pistacchio', '12'],
+        ['Delizia', 'Datterini, fiordilatte, in uscita: mortadella Favola, burrata 100 g, granella di pistacchio', '13', { q: 'con cornice ripiena di robiola' }],
+        ['Regina', 'Datterini, fiordilatte, burrata 100 g, basilico, olio d’oliva', '11', { q: 'con cornice ripiena di robiola' }],
+        ['San Savino', 'Datterini, fior di latte, salsiccia, crudo di Parma in uscita, rucola, Grana a scaglie, glassa d’aceto balsamico', '15', { q: 'con cornice ripiena di robiola' }],
+        ['Burrata suprema', 'Pomodoro Cirio, fiordilatte, salsiccia, burrata 125 g, vellutata d’olio al tartufo', '13'],
         ['Fico d’oro', 'Crema di fichi, fiordilatte, in uscita: crudo di Parma, chiazze di squacquerone', '13'],
-        ['Nocina', 'Crema ai porcini, fiordilatte, in uscita: crudo di Parma, burrata 125 g, cascata di noci croccanti', '14'],
-        ['Cirio special', 'Pomodoro Cirio, fiordilatte, in uscita: crudo di Parma, burrata 100 g, rucola', '14'],
-        ['Oasi', 'Crema di basilico, fior di latte, in uscita: crudo di Parma, gocce di bufala, datterini, basilico', '15'],
+        ['Nocina', 'Crema di porcini, fiordilatte, salsiccia, burrata 125 g, granella di noci croccanti', '14'],
+        ['Golosa', 'Pomodoro Cirio, fiordilatte, pancetta, porcini, scamorza, patate al forno', '13'],
+        ['Oasi', 'Crema di basilico, fiordilatte, crudo di Parma in uscita, gocce di bufala, datterini, basilico', '15'],
         ['Ligure', 'Fior di latte, patate schiacciate, salsiccia, scamorza, in uscita: stracciatella di burrata, datterini, crema di basilico', '15'],
-        ['Focosa', 'Fior di latte, porchetta artigianale, datterini, in uscita: burrata 125 g, gocce di pesto di basilico', '16'],
-        ['Crudo tartufata', 'Fior di latte, in uscita: crudo di Parma, stracciatella di burrata, crema al tartufo, olio extra vergine d’oliva', '16'] ] }] },
+        ['Tartufata', 'Crema di tartufo, fior di latte, pancetta, Grana', '14'],
+        ['Sottobosco', 'Fior di latte, patate al forno, scamorza, speck in uscita, ciuffetti di crema ai porcini', '13'],
+        ['Crudo tartufata', 'Fior di latte, crudo di Parma in uscita, stracciatella di burrata, crema al tartufo, olio EVO, Grana a scaglie', '16'] ] },
+      { titolo: 'Fuori menù', nota: 'Alla crema di zucca e alla crema di rapa rossa.', piatti: [
+        ['Spaziale', 'Crema di zucca, fiordilatte, pancetta, patate al forno', '10,50'],
+        ['Bosco d’oro', 'Crema di zucca, fiordilatte, salsiccia, porcini', '12'],
+        ['Rubina', 'Crema di rapa rossa, fiordilatte, stracciata di burrata, speck, noci', '12,50'],
+        ['Rossissima', 'Crema di rapa rossa, fiordilatte, salsiccia, salame piccante, cipolla, pomodorini', '12'] ] },
+      { titolo: 'Le nostre schiacciatine', impasti: false, nota: 'Le schiacciatine sono più piccole delle pizze normali per mantenerle più soffici.', piatti: [
+        ['Classica', 'Olio, sale grosso, rosmarino', '3'],
+        ['Aromatica', 'Olio, pepe, rosmarino, origano', '3,50'],
+        ['Pomodorina', 'Olio, pomodorini, rosmarino', '5'],
+        ['Rustica', 'Prosciutto crudo', '6,50'],
+        ['Pugliese', 'Olio, pancetta, bufala, porcini', '7,50'] ] }] },
   { id: 'cucina', nome: 'Cucina',
     sezioni: [
-      { titolo: 'Per cominciare', piatti: [
+      { titolo: 'Antipasti', piatti: [
         ['Tagliere rustico', 'Crudo di Parma, porchetta artigianale, salame Felino, mortadella Favola, gnocco fritto fatto in casa', '16'],
-        ['Crostini misti', 'Spinaci, melanzane, funghi, salsiccia, tuorlo e pancetta', '10', { q: '5 pz' }],
-        ['Degustazione di formaggi', 'Con squacquerone, miele e gnocco fritto', '16'] ] },
+        ['Crostini misti', 'Spinacio, melanzane, funghi, salsiccia, tuorlo e pancetta', '10', { q: '5 pz' }],
+        ['Mix tagliere', 'Tagliere rustico più degustazione di formaggi', '16'] ] },
       { titolo: 'Primi', piatti: [
-        ['Cappelletti', 'Al ragù oppure panna e prosciutto', '12', { v: ['Al ragù', 'Panna e prosciutto'] }],
-        ['Garganelli alla zingara', 'Peperoni, funghi e pancetta', '12'],
-        ['Tagliatelle', 'Funghi porcini', '12'],
-        ['Spätzle', 'Crema di parmigiano, funghi e speck', '12', { c: true }] ] },
+        ['Cappelletti', 'Ragù oppure panna e prosciutto', '12', { v: ['Al ragù', 'Panna e prosciutto'] }],
+        ['Garganelli alla carbonara', 'Uova, guanciale, pecorino e pepe', '12'],
+        ['Tagliatelle al ragù', 'Ragù di carne della tradizione', '12'],
+        ['Spätzle', 'Crema di Parmigiano, funghi e speck', '12', { c: true }],
+        ['Spätzle alla diavola', 'Rapa rossa, cipolla, bacon, aglio, peperoncino, pomodoro, panna, salame piccante fritto sbriciolato', '12'],
+        ['Spätzle alla zucca', 'Zucca, gorgonzola, noci, amaretto', '12'],
+        ['Spoja lorda', 'Burro e salvia con ripieno agli spinaci', '12', { q: 'fuori menù' }] ] },
       { titolo: 'Secondi', piatti: [
-        ['Arrosticini casarecci', 'Salsa di pomodoro alle erbe aromatiche e patate al forno', '16'],
+        ['Arrosticini caserecci', 'Salsa di pomodoro alle erbe aromatiche e patate al forno', '16'],
         ['Stinco', 'Arrosto con patate al forno', '16'],
-        ['Cotoletta', 'Maxi cotoletta di maiale da 300 g con patate al forno', '18'] ] }] },
+        ['Cotoletta', 'Maxi cotoletta di maiale da 300 g con patate al forno', '18'] ] },
+      { titolo: 'Bruspizze', nota: 'Disponibili sia con impasto classico che multicereale: scrivetelo nella nota per la cucina.', piatti: [
+        ['Viola rossa', 'Radicchio rosso, pancetta affumicata, scamorza, aceto balsamico', '10'],
+        ['Tricolore', 'Bufala, datterini, basilico, olio d’oliva', '9'],
+        ['Bacio agliato', 'Aglio, olio, datterini, origano', '9'],
+        ['Goccia d’oro', 'Crema di zucca, scamorza, salsiccia, noci, fiordilatte', '12'],
+        ['Brustadella', 'Fior di latte, mortadella, stracciata di burrata, pioggia di pistacchi', '12'] ] }] },
   { id: 'burger', nome: 'Burger', rimozioni: true,
     lead: 'Hamburger di manzo 100% italiano e di chianina, pollo selezionato, sempre preparati al momento. Ogni hamburger è servito con le patate Extra Wonders.',
     sezioni: [
-      { piatti: [
-        ['Maestro junior', 'Burger da 100 g di manzo 100% italiano, bacon, cheddar', '10'],
-        ['Chicken burger', 'Filetto di pollo croccante da 200 g, insalata iceberg, pomodoro, cheddar, maionese, bacon', '13'],
+      { nota: 'Disponibili anche in versione smash, +€1: scrivetelo nella nota per la cucina.', piatti: [
+        ['Maestro junior', 'Burger da 100 g di manzo 100% Italia, bacon, cheddar', '10'],
+        ['Chicken burger', 'Burger da 200 g di filetto di pollo crunch, insalata iceberg, pomodoro, cheddar, majo, bacon', '13'],
         ['Chianina burger', 'Chianina 200 g, insalata iceberg, bacon, cheddar, salsa BBQ', '13'] ] },
       { titolo: 'Sfizi e contorni', piatti: [
         ['Patatine fritte, patate al forno o gnocco fritto', '', '5', { v: ['Patatine fritte', 'Patate al forno', 'Gnocco fritto'] }],
@@ -190,7 +209,7 @@ const MENU = [
   { id: 'dolci', nome: 'Dolci',
     sezioni: [
       { titolo: 'Dalla pizzeria', piatti: [
-        ['Spicchio al bacio', 'Pizza con mascarpone artigianale, giro di crema alla nocciola, spolverata di zucchero a velo', '13', { c: true }],
+        ['Spicchio al bacio', 'Pizza con mascarpone artigianale, granella di nocciole, zucchero a velo', '13', { c: true }],
         ['Sbriciol’Oro', 'Pizza con Nutella, granella di nocciole, zucchero a velo', '13'] ] },
       { titolo: 'Dalla cucina', piatti: [
         ['Bombette d’oro', 'Tris di bignè con diversa farcitura a seconda della disponibilità', '8'],
@@ -201,24 +220,25 @@ const MENU = [
   { id: 'bar', nome: 'Bar',
     lead: 'Cocktail e birre, al tavolo o al bancone.',
     sezioni: [
-      { titolo: 'Cocktail', piatti: [
+      { titolo: 'I nostri drink', piatti: [
         ['Il Dorato', 'Vodka, limoncello, ananas', '5', { c: true }],
         ['Spritz Aperol', 'Prosecco, Aperol', '5'],
         ['Spritz Campari', 'Prosecco, Campari', '7'],
         ['Gin tonic', 'Gin, tonica', '7'],
         ['Gin tonic premium', 'Gin premium, tonica', '10'],
-        ['Moscow mule', 'Vodka, limone, zenzero', '8'],
+        ['Moscow mule', 'Vodka, lime, zenzero', '8'],
         ['Negroni', 'Martini, Campari, gin', '8'],
         ['Americano', 'Martini, Campari, angostura, soda', '8'],
-        ['Hugo', 'Prosecco, sciroppo di fiori di sambuco', '5'],
+        ['Hugo', 'Prosecco, sciroppo ai fiori di sambuco', '5'],
         ['Mojito', 'Lime, zucchero, menta, rum, soda', '8'] ] },
       { titolo: 'Alla spina', piatti: [
-        ['Heineken', 'Lager chiara olandese dal 5%, fresca e leggera', '', { t: [['1,5 l', '14,50'], ['1 l', '9,50'], ['0,5 l', '5'], ['0,25 l', '3']] }],
-        ['Erdinger Weizen', 'Birra di frumento tedesca al 5,3%, note delicate di banana e chiodi di garofano', '', { t: [['1 l', '13,50'], ['0,5 l', '7'], ['0,3 l', '4']] }],
-        ['Affligem Rouge', 'Rossa belga dall’8%, corpo pieno, sentori di frutti rossi e caramello', '', { t: [['1 l', '15,50'], ['0,5 l', '8'], ['0,33 l', '5']] }],
+        ['Heineken', 'Lager chiara olandese dal 5% di gradazione, fresca e leggera, è perfetta per chi cerca un sorso dissetante che esalti senza sovrastare i sapori.', '', { t: [['1,5 l', '14,50'], ['1 l', '9,50'], ['0,5 l', '5'], ['0,25 l', '3']] }],
+        ['Erdinger Weizen', 'Per gli amanti delle birre di frumento tedesche, con il suo 5,3% di alcol sorprende con note delicate di banana e chiodi di garofano, una frizzantezza morbida e un corpo rotondo.', '', { t: [['1 l', '13,50'], ['0,5 l', '7,50'], ['0,3 l', '4']] }],
+        ['Affligem Rouge', 'Rossa belga dall’8% di gradazione, dal corpo pieno e dai sentori di frutti rossi e caramello, leggermente dolce e speziata.', '', { t: [['1 l', '15,50'], ['0,5 l', '8'], ['0,33 l', '5']] }],
+        ['Märzen/Festbier', 'Fuori menù. Grado alcolico medio. Nel profilo aromatico si ritrovano note di crosta di pane e miele e in un secondo momento sfumature assimilabili a fiori, caramello, tostato, spezie ed erba tagliata.', '', { t: [['1,5 l', '17,50'], ['1 l', '12'], ['0,5 l', '6'], ['0,25 l', '3']] }],
         ['Coca-Cola', '', '', { t: [['grande', '9'], ['media', '4'], ['piccola', '3']] }],
         ['Vino frizzante bianco o rosso', '', '', { v: ['Bianco', 'Rosso'], t: [['1 l', '9,50'], ['0,5 l', '5,50'], ['quartino', '3']] }] ] },
-      { titolo: 'Bevande', piatti: [
+      { titolo: 'In bottiglia e lattina', piatti: [
         ['Acqua naturale o gassata', '0,75 l', '2,50', { v: ['Naturale', 'Gassata'] }],
         ['Coca-Cola, Coca-Cola Zero, Sprite', 'Lattina', '3', { v: ['Coca-Cola', 'Coca-Cola Zero', 'Sprite'] }],
         ['Fanta arancia', 'Lattina 0,33 l', '3'],

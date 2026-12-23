@@ -41,7 +41,7 @@ const PIATTI = new Map();               // per nome: la prima voce con quel nome
 const SCONTORNATE = new Map((typeof TONDI !== 'undefined' ? TONDI : []).map((t) => [t.nome, t.img.split('/').pop()]));
 const FOTO = new Map([...PIZZE_FIRMA, ...(typeof FOTO_PIATTI !== 'undefined' ? FOTO_PIATTI : [])].filter((x) => x.foto).map((x) => [x.nome, x.foto]));
 MENU.forEach((s) => s.sezioni.forEach((z, zi) => z.piatti.forEach((p, pi) => {
-  const v = { id: `${s.id}-${zi}-${pi}`, p, cat: s, sezione: z.titolo || s.nome };
+  const v = { id: `${s.id}-${zi}-${pi}`, p, cat: s, zona: z, sezione: z.titolo || s.nome };
   PRODOTTI.set(v.id, v);
   if (!PIATTI.has(p[0])) PIATTI.set(p[0], v);
 })));
@@ -58,7 +58,7 @@ const prezzoDa = (v) => {
   const x = v.p[3] || {};
   return x.t ? `da ${euro(Math.min(...x.t.map((t) => cent(t[1]))))}` : euro(cent(v.p[2]));
 };
-const conImpasti = (v) => !!v.cat.impasti;
+const conImpasti = (v) => !!v.cat.impasti && v.zona.impasti !== false;
 const ingredienti = (v) => (v.cat.rimozioni && v.p[1]
   ? v.p[1].split(/,\s*/).map((i) => i.replace(/^in uscita:\s*/i, '').trim()).filter(Boolean)
   : []);
@@ -249,7 +249,7 @@ function montaCucina() {
    CARRELLO — vive in localStorage, i prezzi si ricalcolano sempre dal menù.
    Riga: { k, id, q, formato, variante, impasto, senza: [], nota }
    ========================================================================== */
-const CHIAVE = 'sdo-carrello-v1';
+const CHIAVE = 'sdo-carrello-v2';
 let CARRELLO = [];
 try {
   CARRELLO = (JSON.parse(localStorage.getItem(CHIAVE) || '[]') || []).filter((r) => {
