@@ -729,7 +729,7 @@ function montaGiostra() {
     const n = t.v.p[0];
     return `<div class="giro" data-i="${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} di ${VOCI_TONDI.length}: ${esc(n)}">
       <svg viewBox="0 0 400 408" aria-hidden="true"><defs><path id="arco${i}" d="M 42 228 A 158 158 0 0 1 358 228"/></defs>
-        <g class="nome-arco"><text text-anchor="middle"><textPath href="#arco${i}" startOffset="50%">${esc(n.toUpperCase())}</textPath></text></g></svg>
+        <g class="nome-arco"><text text-anchor="middle"${n.length > 11 ? ` style="font-size:${Math.round(400 / (n.length * .62))}px"` : ''}><textPath href="#arco${i}" startOffset="50%">${esc(n.toUpperCase())}</textPath></text></g></svg>
       <div class="disco"><img src="img/${t.img}" alt="La ${esc(n)} vista dall’alto" width="1400" height="1400"${i ? ' loading="lazy"' : ''} decoding="async" draggable="false">
         <button type="button" data-prodotto="${t.v.id}" aria-label="${esc(n)}: apri la scheda"></button></div></div>`;
   }).join('');

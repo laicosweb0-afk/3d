@@ -71,6 +71,7 @@ const FOTO_PIATTI = [
    `colore`: il riflesso caldo dietro la pizza. Il nome deve essere quello del menù. */
 const TONDI = [
   { nome: 'Nocina', img: 'pizze-hd/nocina.webp', colore: '#C9851F' },
+  { nome: 'Spicchio d’oro', img: 'pizze-hd/spicchio-doro.webp', colore: '#B5782A' },
   { nome: 'Delizia', img: 'pizze-hd/delizia.webp', colore: '#C2566B' },
   { nome: 'Oasi', img: 'pizze-hd/oasi.webp', colore: '#6E8A3A' },
   { nome: 'Fico d’oro', img: 'pizze-hd/fico-doro.webp', colore: '#9B2230' },
